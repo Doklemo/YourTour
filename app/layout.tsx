@@ -14,29 +14,29 @@ export async function generateMetadata(): Promise<Metadata> {
 
   return {
     metadataBase: baseUrl,
-    title: "YourTour — Explore your world",
+    title: "YourTour — Explore the world, your way",
     description,
     icons: {
       icon: "/favicon.png",
       shortcut: "/favicon.png",
     },
     openGraph: {
-      title: "YourTour — Explore your world",
+      title: "YourTour — Explore the world, your way",
       description,
       type: "website",
       url: baseUrl,
       images: [
         {
           url: new URL("/og.png", baseUrl),
-          width: 1731,
-          height: 909,
-          alt: "YourTour interactive globe and destination discovery",
+          width: 1735,
+          height: 906,
+          alt: "YourTour realistic globe travel discovery experience",
         },
       ],
     },
     twitter: {
       card: "summary_large_image",
-      title: "YourTour — Explore your world",
+      title: "YourTour — Explore the world, your way",
       description,
       images: [new URL("/og.png", baseUrl)],
     },
