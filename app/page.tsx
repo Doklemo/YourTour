@@ -129,9 +129,25 @@ export default function Home() {
   useEffect(() => {
     if (!selectedCountry || !returningDestinationId) return;
     const frame = window.requestAnimationFrame(() => {
-      document
-        .querySelector(`[data-destination="${returningDestinationId}"]`)
-        ?.scrollIntoView({ block: "nearest", inline: "nearest" });
+      const page = document.querySelector<HTMLElement>(".globe-page");
+      const scroller = document.querySelector<HTMLElement>(
+        ".drawer-destinations",
+      );
+      const card = document.querySelector<HTMLElement>(
+        `[data-destination="${returningDestinationId}"]`,
+      );
+
+      if (page) page.scrollLeft = 0;
+      if (
+        card &&
+        scroller &&
+        window.matchMedia("(max-width: 700px)").matches
+      ) {
+        scroller.scrollTo({
+          left: Math.max(0, card.offsetLeft - 16),
+          behavior: "smooth",
+        });
+      }
     });
     return () => window.cancelAnimationFrame(frame);
   }, [returningDestinationId, selectedCountry]);
