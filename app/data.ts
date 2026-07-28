@@ -1177,6 +1177,491 @@ export const countries: Country[] = [
       },
     ],
   },
+  {
+    id: "spain",
+    name: "Spain",
+    code: "ES",
+    isoA3: "ESP",
+    isoA2: "ES",
+    tagline: "Artful cities, island coves & late dinners",
+    longitude: -3.7,
+    latitude: 40.3,
+    language: "Spanish; regional languages are also widely used",
+    currency: "Euro (EUR)",
+    mainAirport: "Madrid (MAD) or Barcelona (BCN)",
+    entryNote:
+      "Confirm Schengen entry rules, passport validity and any visa requirements for your nationality before booking.",
+    healthNote:
+      "Travel insurance is recommended; plan for strong summer heat in central and southern regions.",
+    connectivity:
+      "Local SIMs, eSIMs and reliable public Wi-Fi are widely available in cities and resort areas.",
+    destinations: [
+      {
+        id: "barcelona",
+        countryId: "spain",
+        name: "Barcelona",
+        region: "Catalonia",
+        eyebrow: "Architecture by the sea",
+        description:
+          "Gaudí landmarks, neighbourhood markets and Mediterranean afternoons within one walkable city.",
+        story:
+          "Barcelona works best when landmark reservations are balanced with unplanned neighbourhood time. Base near a metro line, book major Gaudí sites early and leave space for the waterfront and local markets.",
+        image:
+          "https://images.unsplash.com/photo-1539037116277-4db20889f2d4?auto=format&fit=crop&w=1400&q=85",
+        bestTime: "Apr — Jun",
+        duration: "4–6 days",
+        rating: "4.8",
+        dailyCost: 185000,
+        travelCost: 1380000,
+        activities: ["Gaudí route", "Gothic Quarter", "Mediterranean evening"],
+      },
+      {
+        id: "seville",
+        countryId: "spain",
+        name: "Seville",
+        region: "Andalusia",
+        eyebrow: "Courtyards & flamenco",
+        description:
+          "Orange-scented streets, royal architecture and evenings shaped by tapas and performance.",
+        story:
+          "Seville is most comfortable outside peak summer. A central base makes the cathedral, Alcázar and riverside easy to combine, while an intimate flamenco performance adds cultural context.",
+        image:
+          "https://images.unsplash.com/photo-1558642084-fd07fae5282e?auto=format&fit=crop&w=1400&q=85",
+        bestTime: "Mar — May",
+        duration: "3–5 days",
+        rating: "4.8",
+        dailyCost: 150000,
+        travelCost: 1450000,
+        activities: ["Royal Alcázar", "Santa Cruz walk", "Flamenco evening"],
+      },
+      {
+        id: "granada",
+        countryId: "spain",
+        name: "Granada",
+        region: "Andalusia",
+        eyebrow: "Moorish heritage",
+        description:
+          "The Alhambra, hillside lanes and Sierra Nevada views layered into a compact historic city.",
+        story:
+          "The Alhambra is the anchor, but Granada becomes memorable through the Albaicín, tea houses and sunset viewpoints. Timed palace tickets should be the first booking you make.",
+        image:
+          "https://images.unsplash.com/photo-1591801869796-1fddcb83c7fd?auto=format&fit=crop&w=1400&q=85",
+        bestTime: "Apr — Jun",
+        duration: "3–4 days",
+        rating: "4.9",
+        dailyCost: 135000,
+        travelCost: 1470000,
+        activities: ["Alhambra visit", "Albaicín lanes", "Mirador sunset"],
+      },
+      {
+        id: "mallorca",
+        countryId: "spain",
+        name: "Mallorca",
+        region: "Balearic Islands",
+        eyebrow: "Island coves",
+        description:
+          "Stone villages, clear-water calas and mountain roads beyond the busiest resort strips.",
+        story:
+          "Mallorca rewards travellers who look beyond a single beach base. A small car opens the Tramuntana villages and quieter coves, but summer access and parking need advance planning.",
+        image:
+          "https://images.unsplash.com/photo-1533104816931-20fa691ff6ca?auto=format&fit=crop&w=1400&q=85",
+        bestTime: "May — Jun",
+        duration: "5–7 days",
+        rating: "4.8",
+        dailyCost: 190000,
+        travelCost: 1520000,
+        activities: ["Cove hopping", "Tramuntana drive", "Palma old town"],
+      },
+    ],
+  },
+  {
+    id: "egypt",
+    name: "Egypt",
+    code: "EG",
+    isoA3: "EGY",
+    isoA2: "EG",
+    tagline: "Ancient cities, Nile journeys & desert light",
+    longitude: 30.8,
+    latitude: 26.8,
+    language: "Arabic; English is common in tourism",
+    currency: "Egyptian pound (EGP)",
+    mainAirport: "Cairo (CAI)",
+    entryNote:
+      "Check Egypt’s official visa or e-visa rules for your passport and confirm passport validity before travel.",
+    healthNote:
+      "Travel insurance, careful hydration and sun protection are important, especially on southern and desert itineraries.",
+    connectivity:
+      "Local SIMs are available at major airports; download maps before Nile and desert excursions.",
+    destinations: [
+      {
+        id: "cairo-giza",
+        countryId: "egypt",
+        name: "Cairo & Giza",
+        region: "Greater Cairo",
+        eyebrow: "Ancient capital",
+        description:
+          "Pyramids, museums and a vast modern city moving around thousands of years of history.",
+        story:
+          "Cairo needs a realistic pace. Pair the Giza plateau with an expert guide, reserve museum time separately and build generous buffers around the city’s traffic.",
+        image:
+          "https://images.unsplash.com/photo-1503177119275-0aa32b3a9368?auto=format&fit=crop&w=1400&q=85",
+        bestTime: "Oct — Apr",
+        duration: "4–6 days",
+        rating: "4.8",
+        dailyCost: 130000,
+        travelCost: 1050000,
+        activities: ["Giza plateau", "Egyptian collections", "Historic Cairo"],
+      },
+      {
+        id: "luxor",
+        countryId: "egypt",
+        name: "Luxor",
+        region: "Upper Egypt",
+        eyebrow: "Open-air history",
+        description:
+          "Temple complexes, royal tombs and Nile mornings across the ancient city of Thebes.",
+        story:
+          "Luxor is split naturally between the East and West Banks. Early starts help with heat and crowds, while a licensed guide makes the dense history of the temples and tombs far more meaningful.",
+        image:
+          "https://images.unsplash.com/photo-1568322445389-f64ac2515020?auto=format&fit=crop&w=1400&q=85",
+        bestTime: "Oct — Mar",
+        duration: "3–5 days",
+        rating: "4.9",
+        dailyCost: 115000,
+        travelCost: 1180000,
+        activities: ["Valley of the Kings", "Karnak Temple", "Nile felucca"],
+      },
+      {
+        id: "aswan",
+        countryId: "egypt",
+        name: "Aswan",
+        region: "Nile Valley",
+        eyebrow: "River calm",
+        description:
+          "Granite islands, Nubian culture and a gentler rhythm along the southern Nile.",
+        story:
+          "Aswan creates a slower counterpoint to Cairo and Luxor. Plan time on the river, approach Nubian cultural visits respectfully and treat Abu Simbel as a separate early-start excursion.",
+        image:
+          "https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?auto=format&fit=crop&w=1400&q=85",
+        bestTime: "Oct — Mar",
+        duration: "3–5 days",
+        rating: "4.8",
+        dailyCost: 120000,
+        travelCost: 1220000,
+        activities: ["Philae Temple", "Nubian village", "Island felucca"],
+      },
+      {
+        id: "red-sea-egypt",
+        countryId: "egypt",
+        name: "Red Sea Coast",
+        region: "Hurghada",
+        eyebrow: "Reef escape",
+        description:
+          "Clear-water diving, desert horizons and easy recovery days after a heritage route.",
+        story:
+          "The Red Sea works well as a restorative final stop. Choose operators with clear safety and reef-care standards, and leave enough time between diving and onward flights.",
+        image:
+          "https://images.unsplash.com/photo-1546026423-cc4642628d2b?auto=format&fit=crop&w=1400&q=85",
+        bestTime: "Mar — May",
+        duration: "4–6 days",
+        rating: "4.7",
+        dailyCost: 145000,
+        travelCost: 1160000,
+        activities: ["Reef snorkelling", "Desert sunset", "Island boat day"],
+      },
+    ],
+  },
+  {
+    id: "indonesia",
+    name: "Indonesia",
+    code: "ID",
+    isoA3: "IDN",
+    isoA2: "ID",
+    tagline: "Island rituals, volcanic trails & coral seas",
+    longitude: 117.3,
+    latitude: -2.2,
+    language: "Indonesian; English is common in major visitor areas",
+    currency: "Indonesian rupiah (IDR)",
+    mainAirport: "Jakarta (CGK) or Bali (DPS)",
+    entryNote:
+      "Confirm Indonesia’s current visa, visa-on-arrival and passport rules for your nationality before departure.",
+    healthNote:
+      "Discuss mosquito precautions and travel insurance with a clinician; use reputable operators for water and volcano activities.",
+    connectivity:
+      "Local SIMs and eSIMs are widely available, though signal can be limited on remote islands.",
+    destinations: [
+      {
+        id: "bali",
+        countryId: "indonesia",
+        name: "Bali",
+        region: "Bali Province",
+        eyebrow: "Island culture",
+        description:
+          "Temple rituals, rice landscapes, surf coasts and creative towns across one varied island.",
+        story:
+          "Bali feels more coherent when split between two bases. Pair inland culture and landscape with a coastal stay, account for traffic and choose experiences that support local communities.",
+        image:
+          "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1400&q=85",
+        bestTime: "Apr — Oct",
+        duration: "7–10 days",
+        rating: "4.8",
+        dailyCost: 125000,
+        travelCost: 1780000,
+        activities: ["Temple route", "Rice terraces", "Coastal sunset"],
+      },
+      {
+        id: "komodo",
+        countryId: "indonesia",
+        name: "Komodo",
+        region: "East Nusa Tenggara",
+        eyebrow: "Wild islands",
+        description:
+          "Dragon encounters, rugged viewpoints and brilliant water reached from Labuan Bajo.",
+        story:
+          "Komodo trips depend heavily on boat standards, park rules and weather. Compare safety equipment and itineraries carefully, and follow ranger guidance around wildlife.",
+        image:
+          "https://images.unsplash.com/photo-1516690561799-46d8f74f9abf?auto=format&fit=crop&w=1400&q=85",
+        bestTime: "Apr — Jun",
+        duration: "3–5 days",
+        rating: "4.9",
+        dailyCost: 190000,
+        travelCost: 1900000,
+        activities: ["Ranger walk", "Padar viewpoint", "Reef snorkelling"],
+      },
+      {
+        id: "yogyakarta",
+        countryId: "indonesia",
+        name: "Yogyakarta",
+        region: "Java",
+        eyebrow: "Temple heartland",
+        description:
+          "Royal heritage, creative neighbourhoods and monumental temples surrounded by volcanic country.",
+        story:
+          "Yogyakarta is a strong cultural base for Borobudur and Prambanan. Timed temple access, early starts and a local arts or food experience create a fuller visit than a day-trip checklist.",
+        image:
+          "https://images.unsplash.com/photo-1584810359583-96fc3448beaa?auto=format&fit=crop&w=1400&q=85",
+        bestTime: "May — Sep",
+        duration: "4–6 days",
+        rating: "4.8",
+        dailyCost: 95000,
+        travelCost: 1750000,
+        activities: ["Borobudur sunrise", "Prambanan", "Batik workshop"],
+      },
+      {
+        id: "raja-ampat",
+        countryId: "indonesia",
+        name: "Raja Ampat",
+        region: "Southwest Papua",
+        eyebrow: "Remote marine world",
+        description:
+          "Limestone islands and exceptional marine biodiversity at the end of a multi-stage journey.",
+        story:
+          "Raja Ampat requires more planning than most beach trips. Transfers, permits, weather and dive credentials should be confirmed well ahead, with conservation-minded local operators.",
+        image:
+          "https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?auto=format&fit=crop&w=1400&q=85",
+        bestTime: "Oct — Apr",
+        duration: "6–10 days",
+        rating: "4.9",
+        dailyCost: 280000,
+        travelCost: 2300000,
+        activities: ["Lagoon viewpoint", "Reef expedition", "Island homestay"],
+      },
+    ],
+  },
+  {
+    id: "australia",
+    name: "Australia",
+    code: "AU",
+    isoA3: "AUS",
+    isoA2: "AU",
+    tagline: "Harbour cities, ancient Country & reef horizons",
+    longitude: 133.8,
+    latitude: -25.3,
+    language: "English",
+    currency: "Australian dollar (AUD)",
+    mainAirport: "Sydney (SYD), Melbourne (MEL) or Brisbane (BNE)",
+    entryNote:
+      "Confirm the correct Australian visa or travel authority for your passport before booking flights.",
+    healthNote:
+      "Travel insurance and strong sun protection are recommended; distances and seasonal conditions vary significantly.",
+    connectivity:
+      "Mobile service is reliable in cities but can be limited across remote roads, parks and the Red Centre.",
+    destinations: [
+      {
+        id: "sydney",
+        countryId: "australia",
+        name: "Sydney",
+        region: "New South Wales",
+        eyebrow: "Harbour city",
+        description:
+          "World-known harbour architecture, ocean pools and neighbourhoods connected by ferries.",
+        story:
+          "Sydney is easiest to understand from the water. Use ferries as part of the itinerary, mix harbour landmarks with coastal walks and stay near a rail or ferry connection.",
+        image:
+          "https://images.unsplash.com/photo-1523482580672-f109ba8cb9be?auto=format&fit=crop&w=1400&q=85",
+        bestTime: "Sep — Nov",
+        duration: "5–7 days",
+        rating: "4.8",
+        dailyCost: 285000,
+        travelCost: 2450000,
+        activities: ["Harbour ferry", "Coastal walk", "Opera precinct"],
+      },
+      {
+        id: "great-barrier-reef",
+        countryId: "australia",
+        name: "Great Barrier Reef",
+        region: "Queensland",
+        eyebrow: "Living reef",
+        description:
+          "Coral gardens, tropical islands and marine encounters along an immense natural system.",
+        story:
+          "Choose a gateway based on the experience you want, from Cairns access to island stays. Use accredited reef-conscious operators and build weather flexibility into the plan.",
+        image:
+          "https://images.unsplash.com/photo-1546026423-cc4642628d2b?auto=format&fit=crop&w=1400&q=85",
+        bestTime: "Jun — Oct",
+        duration: "4–7 days",
+        rating: "4.9",
+        dailyCost: 320000,
+        travelCost: 2600000,
+        activities: ["Outer-reef day", "Island stay", "Marine interpretation"],
+      },
+      {
+        id: "uluru-kata-tjuta",
+        countryId: "australia",
+        name: "Uluru & Kata Tjuta",
+        region: "Northern Territory",
+        eyebrow: "Ancient Country",
+        description:
+          "Monumental desert forms and living Anangu culture under expansive Red Centre skies.",
+        story:
+          "This is a culturally significant landscape, not simply a photo stop. Prioritise Anangu-led interpretation, respect restricted areas and plan walks around heat and daylight.",
+        image:
+          "https://images.unsplash.com/photo-1529108190281-9a4f620bc2d8?auto=format&fit=crop&w=1400&q=85",
+        bestTime: "May — Sep",
+        duration: "3–5 days",
+        rating: "4.9",
+        dailyCost: 310000,
+        travelCost: 2750000,
+        activities: ["Cultural walk", "Kata Tjuta trail", "Desert stargazing"],
+      },
+      {
+        id: "tasmania",
+        countryId: "australia",
+        name: "Tasmania",
+        region: "Tasmania",
+        eyebrow: "Wild island",
+        description:
+          "Rugged coast, cool-climate food and wilderness routes anchored by Hobart and Launceston.",
+        story:
+          "Tasmania is made for a carefully paced road trip. Limit daily driving, prepare for fast weather changes and book popular park walks and remote stays in advance.",
+        image:
+          "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1400&q=85",
+        bestTime: "Dec — Mar",
+        duration: "7–12 days",
+        rating: "4.8",
+        dailyCost: 255000,
+        travelCost: 2550000,
+        activities: ["Coastal road trip", "Wilderness walk", "Hobart food"],
+      },
+    ],
+  },
+  {
+    id: "mexico",
+    name: "Mexico",
+    code: "MX",
+    isoA3: "MEX",
+    isoA2: "MX",
+    tagline: "Living heritage, bold food & Caribbean colour",
+    longitude: -102.5,
+    latitude: 23.6,
+    language: "Spanish; many Indigenous languages are spoken",
+    currency: "Mexican peso (MXN)",
+    mainAirport: "Mexico City (MEX) or Cancún (CUN)",
+    entryNote:
+      "Confirm Mexico’s entry, visa and onward-travel requirements for your passport before departure.",
+    healthNote:
+      "Travel insurance is recommended; use sun and mosquito protection and check local conditions for your route.",
+    connectivity:
+      "Local SIMs and eSIMs are easy to arrange in cities and resorts; coverage varies in remote areas.",
+    destinations: [
+      {
+        id: "mexico-city",
+        countryId: "mexico",
+        name: "Mexico City",
+        region: "CDMX",
+        eyebrow: "Cultural capital",
+        description:
+          "Museum-rich neighbourhoods, layered history and one of the world’s most exciting food scenes.",
+        story:
+          "Mexico City is too large for a checklist. Group days by neighbourhood, account for altitude and traffic, and reserve major museums or restaurants while leaving room for markets and parks.",
+        image:
+          "https://images.unsplash.com/photo-1518659526054-190340b32735?auto=format&fit=crop&w=1400&q=85",
+        bestTime: "Mar — May",
+        duration: "5–7 days",
+        rating: "4.9",
+        dailyCost: 150000,
+        travelCost: 1900000,
+        activities: ["Historic centre", "Museum day", "Neighbourhood food tour"],
+      },
+      {
+        id: "oaxaca",
+        countryId: "mexico",
+        name: "Oaxaca",
+        region: "Oaxaca",
+        eyebrow: "Craft & cuisine",
+        description:
+          "Markets, mezcal traditions, textile villages and ancient sites in a deeply creative region.",
+        story:
+          "Oaxaca asks for cultural curiosity and time. Combine the city with a responsibly guided village or archaeological excursion, and approach craft and food traditions through their makers.",
+        image:
+          "https://images.unsplash.com/photo-1568402102990-bc541580b59f?auto=format&fit=crop&w=1400&q=85",
+        bestTime: "Oct — Apr",
+        duration: "4–7 days",
+        rating: "4.9",
+        dailyCost: 125000,
+        travelCost: 2020000,
+        activities: ["Market breakfast", "Monte Albán", "Artisan village"],
+      },
+      {
+        id: "tulum",
+        countryId: "mexico",
+        name: "Tulum",
+        region: "Quintana Roo",
+        eyebrow: "Caribbean history",
+        description:
+          "Coastal Maya ruins, cenotes and turquoise water along the Riviera Maya.",
+        story:
+          "Tulum benefits from early starts and careful transport planning. Balance the coast with a certified cenote or nature experience, and verify seaweed conditions during warmer months.",
+        image:
+          "https://images.unsplash.com/photo-1504730655501-24c39ac53f0e?auto=format&fit=crop&w=1400&q=85",
+        bestTime: "Nov — Apr",
+        duration: "4–6 days",
+        rating: "4.7",
+        dailyCost: 205000,
+        travelCost: 1950000,
+        activities: ["Coastal ruins", "Cenote swim", "Sian Ka’an day"],
+      },
+      {
+        id: "copper-canyon",
+        countryId: "mexico",
+        name: "Copper Canyon",
+        region: "Chihuahua",
+        eyebrow: "Rail adventure",
+        description:
+          "Immense canyon country, mountain communities and a remarkable railway journey through the north.",
+        story:
+          "Copper Canyon is a route rather than a single stop. Train classes, seasonal timetables, altitude and overnight towns need advance coordination, ideally with locally informed guidance.",
+        image:
+          "https://images.unsplash.com/photo-1518638150340-f706e86654de?auto=format&fit=crop&w=1400&q=85",
+        bestTime: "Oct — Nov",
+        duration: "5–8 days",
+        rating: "4.8",
+        dailyCost: 165000,
+        travelCost: 2150000,
+        activities: ["Chepe railway", "Canyon viewpoints", "Community guide"],
+      },
+    ],
+  },
 ];
 
 export const countriesByIso = new Map(

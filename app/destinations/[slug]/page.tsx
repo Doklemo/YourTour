@@ -29,6 +29,9 @@ const currencies = {
   MAD: { label: "Moroccan dirham", rate: 0.0061 },
   THB: { label: "Thai baht", rate: 0.0228 },
   BRL: { label: "Brazilian real", rate: 0.0035 },
+  EGP: { label: "Egyptian pound", rate: 0.031 },
+  IDR: { label: "Indonesian rupiah", rate: 10.7 },
+  MXN: { label: "Mexican peso", rate: 0.0118 },
 } as const;
 
 type CurrencyCode = keyof typeof currencies;
@@ -57,6 +60,8 @@ const popularCities: Record<string, string[]> = {
   AU: ["Sydney", "Melbourne", "Brisbane", "Perth"],
   NZ: ["Auckland", "Wellington", "Christchurch"],
   EG: ["Cairo", "Alexandria", "Giza"],
+  ID: ["Jakarta", "Denpasar", "Surabaya", "Yogyakarta"],
+  MX: ["Mexico City", "Guadalajara", "Monterrey", "Cancún"],
   MA: ["Casablanca", "Marrakesh", "Rabat", "Fes"],
   GR: ["Athens", "Thessaloniki", "Heraklion", "Santorini"],
   TH: ["Bangkok", "Chiang Mai", "Phuket", "Krabi"],
@@ -106,6 +111,16 @@ export default function DestinationPage() {
   const [style, setStyle] = useState("Comfort");
   const [currency, setCurrency] = useState<CurrencyCode>("NGN");
   const [startDate, setStartDate] = useState("");
+  const [planSaved, setPlanSaved] = useState(false);
+
+  useEffect(() => {
+    if (!plannerOpen) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setPlannerOpen(false);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [plannerOpen]);
 
   useEffect(() => {
     fetch("/globe/countries.geojson")
@@ -233,6 +248,33 @@ export default function DestinationPage() {
     setCity(popularCities[isoA2]?.[0] ?? "");
   };
 
+  const returnToCountry = () =>
+    router.push(
+      `/?country=${country.id}&destination=${destination.id}`,
+    );
+
+  const savePlan = () => {
+    window.localStorage.setItem(
+      "yourtour-saved-plan",
+      JSON.stringify({
+        destinationId: destination.id,
+        destination: destination.name,
+        country: country.name,
+        originIso,
+        city,
+        startDate,
+        days,
+        adults,
+        children,
+        style,
+        currency,
+        estimatedTotal: Math.round(breakdown.total),
+        savedAt: new Date().toISOString(),
+      }),
+    );
+    setPlanSaved(true);
+  };
+
   return (
     <main
       className="destination-page"
@@ -244,10 +286,10 @@ export default function DestinationPage() {
         <button
           className="back-to-globe"
           type="button"
-          onClick={() => router.push("/")}
+          onClick={returnToCountry}
         >
           <span aria-hidden="true">←</span>
-          Back to globe
+          Back to {country.name}
         </button>
         <a className="destination-brand" href="/" aria-label="YourTour home">
           <img
@@ -581,9 +623,14 @@ export default function DestinationPage() {
           </div>
         </div>
 
-        <button className="continue-plan" type="button">
-          Save this planning snapshot
-          <span aria-hidden="true">→</span>
+        <button
+          className={`continue-plan ${planSaved ? "saved" : ""}`}
+          type="button"
+          onClick={savePlan}
+          aria-live="polite"
+        >
+          {planSaved ? "Planning snapshot saved" : "Save on this device"}
+          <span aria-hidden="true">{planSaved ? "✓" : "→"}</span>
         </button>
       </aside>
     </main>

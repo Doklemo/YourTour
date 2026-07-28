@@ -16,12 +16,12 @@ const Globe = dynamic<GlobeProps>(() => import("react-globe.gl"), {
 });
 
 const backdropDestinations = [
-  destinations.find((item) => item.id === "santorini"),
-  destinations.find((item) => item.id === "marrakech"),
-  destinations.find((item) => item.id === "krabi"),
-  destinations.find((item) => item.id === "banff"),
+  destinations.find((item) => item.id === "barcelona"),
+  destinations.find((item) => item.id === "cairo-giza"),
+  destinations.find((item) => item.id === "bali"),
+  destinations.find((item) => item.id === "sydney"),
   destinations.find((item) => item.id === "obudu"),
-  destinations.find((item) => item.id === "rio-de-janeiro"),
+  destinations.find((item) => item.id === "mexico-city"),
 ].filter(Boolean);
 
 type CountryFeature = {
@@ -43,6 +43,9 @@ export default function Home() {
   const stageRef = useRef<HTMLDivElement>(null);
   const [features, setFeatures] = useState<CountryFeature[]>([]);
   const [selectedCountry, setSelectedCountry] = useState<Country | null>(null);
+  const [returningDestinationId, setReturningDestinationId] = useState<
+    string | null
+  >(null);
   const [hoveredIso, setHoveredIso] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [size, setSize] = useState({ width: 900, height: 760 });
@@ -61,6 +64,18 @@ export default function Home() {
     return () => {
       active = false;
     };
+  }, []);
+
+  useEffect(() => {
+    const search = new URLSearchParams(window.location.search);
+    const countryId = search.get("country");
+    const destinationId = search.get("destination");
+    const country = countries.find((item) => item.id === countryId);
+
+    if (country) {
+      setSelectedCountry(country);
+      setReturningDestinationId(destinationId);
+    }
   }, []);
 
   useEffect(() => {
@@ -96,6 +111,31 @@ export default function Home() {
     setReady(true);
   }, []);
 
+  useEffect(() => {
+    const instance = globeRef.current;
+    if (!ready || !selectedCountry || !instance) return;
+
+    instance.controls().autoRotate = false;
+    instance.pointOfView(
+      {
+        lat: selectedCountry.latitude,
+        lng: selectedCountry.longitude,
+        altitude: 1.62,
+      },
+      950,
+    );
+  }, [ready, selectedCountry]);
+
+  useEffect(() => {
+    if (!selectedCountry || !returningDestinationId) return;
+    const frame = window.requestAnimationFrame(() => {
+      document
+        .querySelector(`[data-destination="${returningDestinationId}"]`)
+        ?.scrollIntoView({ block: "nearest", inline: "nearest" });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [returningDestinationId, selectedCountry]);
+
   const selectCountry = useCallback((feature: CountryFeature) => {
     const country = countriesByIso.get(feature.properties.ADM0_A3);
 
@@ -109,22 +149,18 @@ export default function Home() {
 
     setNotice(null);
     setSelectedCountry(country);
-    const instance = globeRef.current;
-    if (instance) {
-      instance.controls().autoRotate = false;
-      instance.pointOfView(
-        {
-          lat: country.latitude,
-          lng: country.longitude,
-          altitude: 1.62,
-        },
-        950,
-      );
-    }
+    setReturningDestinationId(null);
+    window.history.replaceState(
+      window.history.state,
+      "",
+      `/?country=${country.id}`,
+    );
   }, []);
 
   const closeCountry = () => {
     setSelectedCountry(null);
+    setReturningDestinationId(null);
+    window.history.replaceState(window.history.state, "", "/");
     const instance = globeRef.current;
     if (instance) {
       instance.pointOfView({ altitude: 2.15 }, 700);
@@ -133,6 +169,15 @@ export default function Home() {
       }, 700);
     }
   };
+
+  useEffect(() => {
+    if (!selectedCountry) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") closeCountry();
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [selectedCountry]);
 
   return (
     <main className={`globe-page ${selectedCountry ? "country-open" : ""}`}>
@@ -257,18 +302,49 @@ export default function Home() {
               </button>
             </div>
             <div className="drawer-heading">
-              <span>Explore</span>
+              <span>
+                {returningDestinationId
+                  ? "Continue exploring"
+                  : "Explore"}
+              </span>
               <h1>{selectedCountry.name}</h1>
               <p>{selectedCountry.tagline}</p>
+            </div>
+            <div className="drawer-country-facts" aria-label="Country essentials">
+              <span>
+                <small>Language</small>
+                {selectedCountry.language}
+              </span>
+              <span>
+                <small>Currency</small>
+                {selectedCountry.currency.match(/\(([^)]+)\)/)?.[1] ??
+                  selectedCountry.currency}
+              </span>
+              <span>
+                <small>Gateway</small>
+                {selectedCountry.mainAirport.split(" or ")[0]}
+              </span>
             </div>
             <div className="drawer-destinations">
               {selectedCountry.destinations.map((destination, index) => (
                 <button
-                  className="drawer-card"
+                  className={`drawer-card ${
+                    returningDestinationId === destination.id
+                      ? "last-viewed"
+                      : ""
+                  }`}
                   key={destination.id}
                   type="button"
+                  data-destination={destination.id}
+                  aria-current={
+                    returningDestinationId === destination.id
+                      ? "true"
+                      : undefined
+                  }
                   onClick={() =>
-                    router.push(`/destinations/${destination.id}`)
+                    router.push(
+                      `/destinations/${destination.id}?from=${selectedCountry.id}`,
+                    )
                   }
                 >
                   <img src={destination.image} alt="" />
@@ -278,9 +354,13 @@ export default function Home() {
                     <small>{destination.eyebrow}</small>
                     <strong>{destination.name}</strong>
                     <em>
-                      {destination.region} · {destination.duration}
+                      {destination.region} · {destination.duration} · ★{" "}
+                      {destination.rating}
                     </em>
                   </span>
+                  {returningDestinationId === destination.id ? (
+                    <span className="last-viewed-label">Last viewed</span>
+                  ) : null}
                   <span className="drawer-card-arrow" aria-hidden="true">
                     ↗
                   </span>

@@ -460,6 +460,35 @@ select:focus-visible {
   line-height: 1.5;
 }
 
+.drawer-country-facts {
+  display: grid;
+  grid-template-columns: 1fr 0.75fr 1.2fr;
+  gap: 0.5rem;
+  margin: -0.35rem 0 0.85rem;
+}
+
+.drawer-country-facts span {
+  min-width: 0;
+  padding: 0.62rem 0.7rem;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.075);
+  border-radius: 0.7rem;
+  background: rgba(255, 255, 255, 0.025);
+  color: rgba(242, 249, 255, 0.72);
+  font-size: 0.58rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.drawer-country-facts small {
+  display: block;
+  margin-bottom: 0.18rem;
+  color: rgba(226, 241, 250, 0.34);
+  font-size: 0.45rem;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
 .drawer-destinations {
   display: grid;
   min-height: 0;
@@ -511,6 +540,29 @@ select:focus-visible {
 .drawer-card:hover {
   border-color: rgba(145, 219, 224, 0.3);
   transform: translateY(-2px);
+}
+
+.drawer-card.last-viewed {
+  border-color: rgba(121, 231, 255, 0.52);
+  box-shadow:
+    inset 0 0 0 1px rgba(121, 231, 255, 0.12),
+    0 12px 30px rgba(0, 0, 0, 0.2);
+}
+
+.last-viewed-label {
+  position: absolute;
+  top: 0.68rem;
+  right: 0.68rem;
+  padding: 0.32rem 0.5rem;
+  border: 1px solid rgba(121, 231, 255, 0.28);
+  border-radius: 99px;
+  background: rgba(4, 16, 29, 0.68);
+  color: var(--sky);
+  font-size: 0.44rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  backdrop-filter: blur(12px);
 }
 
 .drawer-card-index {
@@ -1448,6 +1500,12 @@ select:focus-visible {
   border-radius: 0.8rem;
 }
 
+.continue-plan.saved {
+  border-color: rgba(121, 231, 255, 0.34);
+  background: rgba(121, 231, 255, 0.14);
+  color: var(--sky);
+}
+
 .destination-missing {
   display: grid;
   min-height: 100svh;
@@ -1528,12 +1586,8 @@ select:focus-visible {
   }
 
   .pilot-status {
-    font-size: 0;
-  }
-
-  .pilot-status::after {
-    content: "3 live";
-    font-size: 0.56rem;
+    padding: 0.55rem 0.7rem;
+    font-size: 0.5rem;
   }
 
   .globe-stage,
@@ -1580,6 +1634,10 @@ select:focus-visible {
   .drawer-heading p {
     display: inline;
     font-size: 0.65rem;
+  }
+
+  .drawer-country-facts {
+    display: none;
   }
 
   .drawer-destinations {
