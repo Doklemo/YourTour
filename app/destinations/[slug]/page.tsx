@@ -331,16 +331,19 @@ export default function DestinationPage() {
             <div className="planner-fields">
               <label className="field-wide">
                 <span>Starting country</span>
-                <select
-                  value={originIso}
-                  onChange={(event) => changeOrigin(event.target.value)}
-                >
-                  {origins.map((item) => (
-                    <option key={item.isoA2} value={item.isoA2}>
-                      {flagFromIso(item.isoA2)} {item.name}
-                    </option>
-                  ))}
-                </select>
+                <span className="select-control">
+                  <select
+                    value={originIso}
+                    onChange={(event) => changeOrigin(event.target.value)}
+                  >
+                    {origins.map((item) => (
+                      <option key={item.isoA2} value={item.isoA2}>
+                        {flagFromIso(item.isoA2)} {item.name}
+                      </option>
+                    ))}
+                  </select>
+                  <i aria-hidden="true" />
+                </span>
               </label>
               <label className="field-wide">
                 <span>Starting city</span>
@@ -405,29 +408,35 @@ export default function DestinationPage() {
               </label>
               <label>
                 <span>Travel style</span>
-                <select
-                  value={style}
-                  onChange={(event) => setStyle(event.target.value)}
-                >
-                  <option>Essential</option>
-                  <option>Comfort</option>
-                  <option>Premium</option>
-                </select>
+                <span className="select-control">
+                  <select
+                    value={style}
+                    onChange={(event) => setStyle(event.target.value)}
+                  >
+                    <option>Essential</option>
+                    <option>Comfort</option>
+                    <option>Premium</option>
+                  </select>
+                  <i aria-hidden="true" />
+                </span>
               </label>
               <label>
                 <span>Show cost in</span>
-                <select
-                  value={currency}
-                  onChange={(event) =>
-                    setCurrency(event.target.value as CurrencyCode)
-                  }
-                >
-                  {Object.entries(currencies).map(([code, item]) => (
-                    <option key={code} value={code}>
-                      {code} · {item.label}
-                    </option>
-                  ))}
-                </select>
+                <span className="select-control">
+                  <select
+                    value={currency}
+                    onChange={(event) =>
+                      setCurrency(event.target.value as CurrencyCode)
+                    }
+                  >
+                    {Object.entries(currencies).map(([code, item]) => (
+                      <option key={code} value={code}>
+                        {code} · {item.label}
+                      </option>
+                    ))}
+                  </select>
+                  <i aria-hidden="true" />
+                </span>
               </label>
             </div>
           </section>

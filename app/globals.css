@@ -89,8 +89,8 @@ select:focus-visible {
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 1.45rem;
   box-shadow: 0 30px 90px rgba(0, 0, 0, 0.32);
-  opacity: 0.42;
-  filter: saturate(0.72) contrast(0.92);
+  opacity: 0.62;
+  filter: saturate(0.82) contrast(0.96);
   transform: rotate(-5deg);
 }
 
@@ -162,9 +162,8 @@ select:focus-visible {
 .backdrop-wash {
   position: absolute;
   inset: 0;
-  background:
-    rgba(8, 19, 26, 0.52);
-  backdrop-filter: blur(5px);
+  background: rgba(8, 19, 26, 0.38);
+  backdrop-filter: blur(3px);
 }
 
 .globe-header {
@@ -927,7 +926,7 @@ select:focus-visible {
   grid-column: 1 / -1;
 }
 
-.planner-fields label > span {
+.planner-fields label > span:first-child {
   color: rgba(230, 242, 243, 0.58);
   font-size: 0.6rem;
   font-weight: 600;
@@ -950,6 +949,49 @@ select:focus-visible {
     border-color 180ms ease,
     background 180ms ease,
     box-shadow 180ms ease;
+}
+
+.planner-fields select {
+  appearance: none;
+  padding-right: 3.5rem;
+  cursor: pointer;
+}
+
+.select-control {
+  position: relative;
+  display: block;
+  width: 100%;
+}
+
+.select-control::after {
+  content: "";
+  position: absolute;
+  top: 0.45rem;
+  right: 2.75rem;
+  bottom: 0.45rem;
+  width: 1px;
+  background: rgba(214, 234, 237, 0.12);
+  pointer-events: none;
+}
+
+.select-control > i {
+  position: absolute;
+  top: 50%;
+  right: 1.15rem;
+  width: 0.48rem;
+  height: 0.48rem;
+  border-right: 1.5px solid rgba(232, 245, 246, 0.68);
+  border-bottom: 1.5px solid rgba(232, 245, 246, 0.68);
+  pointer-events: none;
+  transform: translateY(-70%) rotate(45deg);
+  transition:
+    border-color 180ms ease,
+    transform 180ms ease;
+}
+
+.select-control:focus-within > i {
+  border-color: var(--sky);
+  transform: translateY(-48%) rotate(225deg);
 }
 
 .planner-fields input:hover,
@@ -1231,7 +1273,7 @@ select:focus-visible {
 
 @media (max-width: 700px) {
   .backdrop-location-card {
-    opacity: 0.32;
+    opacity: 0.46;
   }
 
   .backdrop-location-card:nth-child(1),
