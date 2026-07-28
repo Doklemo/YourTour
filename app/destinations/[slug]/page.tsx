@@ -3,6 +3,10 @@
 import { useEffect, useMemo, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { getCountry, getDestination } from "../../data";
+import {
+  Dropdown,
+  type DropdownOption,
+} from "../../components/Dropdown";
 
 type OriginCountry = {
   name: string;
@@ -22,6 +26,9 @@ const currencies = {
   ZAR: { label: "South African rand", rate: 0.0114 },
   AED: { label: "UAE dirham", rate: 0.00239 },
   JPY: { label: "Japanese yen", rate: 0.101 },
+  MAD: { label: "Moroccan dirham", rate: 0.0061 },
+  THB: { label: "Thai baht", rate: 0.0228 },
+  BRL: { label: "Brazilian real", rate: 0.0035 },
 } as const;
 
 type CurrencyCode = keyof typeof currencies;
@@ -51,6 +58,8 @@ const popularCities: Record<string, string[]> = {
   NZ: ["Auckland", "Wellington", "Christchurch"],
   EG: ["Cairo", "Alexandria", "Giza"],
   MA: ["Casablanca", "Marrakesh", "Rabat", "Fes"],
+  GR: ["Athens", "Thessaloniki", "Heraklion", "Santorini"],
+  TH: ["Bangkok", "Chiang Mai", "Phuket", "Krabi"],
   TZ: ["Dar es Salaam", "Arusha", "Zanzibar City"],
   RW: ["Kigali"],
   SN: ["Dakar"],
@@ -138,6 +147,24 @@ export default function DestinationPage() {
   const selectedOrigin = origins.find((item) => item.isoA2 === originIso);
   const citySuggestions = popularCities[originIso] ?? [];
   const travellers = adults + children * 0.65;
+  const originOptions: DropdownOption<string>[] = origins.map((item) => ({
+    value: item.isoA2,
+    label: item.name,
+    leading: flagFromIso(item.isoA2),
+    meta: item.continent,
+  }));
+  const styleOptions: DropdownOption<string>[] = [
+    { value: "Essential", label: "Essential", meta: "Value-led choices" },
+    { value: "Comfort", label: "Comfort", meta: "Balanced everyday travel" },
+    { value: "Premium", label: "Premium", meta: "Elevated stays & access" },
+  ];
+  const currencyOptions: DropdownOption<CurrencyCode>[] = Object.entries(
+    currencies,
+  ).map(([code, item]) => ({
+    value: code as CurrencyCode,
+    label: code,
+    meta: item.label,
+  }));
 
   const breakdown = useMemo(() => {
     if (!destination || !country) {
@@ -329,22 +356,17 @@ export default function DestinationPage() {
               <h3>Your trip</h3>
             </div>
             <div className="planner-fields">
-              <label className="field-wide">
+              <div className="planner-field field-wide">
                 <span>Starting country</span>
-                <span className="select-control">
-                  <select
-                    value={originIso}
-                    onChange={(event) => changeOrigin(event.target.value)}
-                  >
-                    {origins.map((item) => (
-                      <option key={item.isoA2} value={item.isoA2}>
-                        {flagFromIso(item.isoA2)} {item.name}
-                      </option>
-                    ))}
-                  </select>
-                  <i aria-hidden="true" />
-                </span>
-              </label>
+                <Dropdown
+                  ariaLabel="Starting country"
+                  value={originIso}
+                  options={originOptions}
+                  onChange={changeOrigin}
+                  searchable
+                  searchPlaceholder="Search countries"
+                />
+              </div>
               <label className="field-wide">
                 <span>Starting city</span>
                 <input
@@ -406,38 +428,24 @@ export default function DestinationPage() {
                   }
                 />
               </label>
-              <label>
+              <div className="planner-field">
                 <span>Travel style</span>
-                <span className="select-control">
-                  <select
-                    value={style}
-                    onChange={(event) => setStyle(event.target.value)}
-                  >
-                    <option>Essential</option>
-                    <option>Comfort</option>
-                    <option>Premium</option>
-                  </select>
-                  <i aria-hidden="true" />
-                </span>
-              </label>
-              <label>
+                <Dropdown
+                  ariaLabel="Travel style"
+                  value={style}
+                  options={styleOptions}
+                  onChange={setStyle}
+                />
+              </div>
+              <div className="planner-field">
                 <span>Show cost in</span>
-                <span className="select-control">
-                  <select
-                    value={currency}
-                    onChange={(event) =>
-                      setCurrency(event.target.value as CurrencyCode)
-                    }
-                  >
-                    {Object.entries(currencies).map(([code, item]) => (
-                      <option key={code} value={code}>
-                        {code} · {item.label}
-                      </option>
-                    ))}
-                  </select>
-                  <i aria-hidden="true" />
-                </span>
-              </label>
+                <Dropdown
+                  ariaLabel="Display currency"
+                  value={currency}
+                  options={currencyOptions}
+                  onChange={setCurrency}
+                />
+              </div>
             </div>
           </section>
 

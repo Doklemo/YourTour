@@ -697,6 +697,486 @@ export const countries: Country[] = [
       },
     ],
   },
+  {
+    id: "greece",
+    name: "Greece",
+    code: "GR",
+    isoA3: "GRC",
+    isoA2: "GR",
+    tagline: "Ancient stories, island light & mountain monasteries",
+    longitude: 22,
+    latitude: 39,
+    language: "Greek",
+    currency: "Euro (EUR)",
+    mainAirport: "Athens International (ATH)",
+    entryNote:
+      "Confirm Schengen visa and entry requirements for your nationality before booking.",
+    healthNote:
+      "Travel insurance is recommended, especially when island-hopping or planning outdoor activities.",
+    connectivity: "Local SIMs, eSIMs and reliable Wi-Fi are widely available.",
+    destinations: [
+      {
+        id: "santorini",
+        countryId: "greece",
+        name: "Santorini",
+        region: "Cyclades",
+        eyebrow: "Volcanic island",
+        description:
+          "Cliffside villages, caldera walks and Aegean evenings shaped by extraordinary light.",
+        story:
+          "Santorini is most rewarding beyond the sunset viewpoint. Walking between villages, visiting vineyards and choosing a quieter base reveal the island’s volcanic character without rushing.",
+        image:
+          "https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?auto=format&fit=crop&w=1400&q=85",
+        bestTime: "Apr — Jun",
+        duration: "3–5 days",
+        rating: "4.8",
+        dailyCost: 245000,
+        travelCost: 1450000,
+        activities: ["Caldera walk", "Village sunset", "Volcanic wine tasting"],
+      },
+      {
+        id: "athens",
+        countryId: "greece",
+        name: "Athens",
+        region: "Attica",
+        eyebrow: "Ancient city",
+        description:
+          "Classical landmarks, creative neighbourhoods and food culture beneath the Acropolis.",
+        story:
+          "Athens works best when the archaeological sites are paired with the city’s contemporary life. Early monument visits leave room for markets, galleries and long evenings in neighbourhood squares.",
+        image:
+          "https://images.unsplash.com/photo-1555993539-1732b0258235?auto=format&fit=crop&w=1400&q=85",
+        bestTime: "Mar — May",
+        duration: "3–4 days",
+        rating: "4.7",
+        dailyCost: 205000,
+        travelCost: 1430000,
+        activities: ["Acropolis morning", "Agora walk", "Neighbourhood dining"],
+      },
+      {
+        id: "meteora",
+        countryId: "greece",
+        name: "Meteora",
+        region: "Thessaly",
+        eyebrow: "Sacred landscape",
+        description:
+          "Centuries-old monasteries balanced above a dramatic landscape of stone pillars.",
+        story:
+          "Meteora’s scale becomes clear over two days, when changing light and quieter paths reveal more than a quick tour. Modest clothing and respectful timing matter when entering active monasteries.",
+        image:
+          "https://images.unsplash.com/photo-1529260830199-42c24126f198?auto=format&fit=crop&w=1400&q=85",
+        bestTime: "Apr — Jun",
+        duration: "2–3 days",
+        rating: "4.9",
+        dailyCost: 175000,
+        travelCost: 1480000,
+        activities: ["Monastery circuit", "Sunset viewpoint", "Valley hike"],
+      },
+      {
+        id: "crete",
+        countryId: "greece",
+        name: "Crete",
+        region: "Southern Aegean",
+        eyebrow: "Island journey",
+        description:
+          "Minoan history, mountain villages and beaches that reward a slower road trip.",
+        story:
+          "Crete is large enough to be a journey of its own. Choosing one or two regions prevents long daily drives and leaves time for archaeological sites, gorges, village food and the coast.",
+        image:
+          "https://images.unsplash.com/photo-1530841377377-3ff06c0ca713?auto=format&fit=crop&w=1400&q=85",
+        bestTime: "May — Oct",
+        duration: "6–9 days",
+        rating: "4.8",
+        dailyCost: 190000,
+        travelCost: 1500000,
+        activities: ["Minoan heritage", "Village road trip", "Coastal hiking"],
+      },
+    ],
+  },
+  {
+    id: "morocco",
+    name: "Morocco",
+    code: "MA",
+    isoA3: "MAR",
+    isoA2: "MA",
+    tagline: "Medinas, Atlantic air & desert horizons",
+    longitude: -7,
+    latitude: 32,
+    language: "Arabic, Amazigh & French",
+    currency: "Moroccan dirham (MAD)",
+    mainAirport: "Casablanca (CMN) or Marrakech (RAK)",
+    entryNote:
+      "Check Morocco’s visa rules for your passport and confirm accommodation details before departure.",
+    healthNote:
+      "Travel insurance is recommended; plan for sun, hydration and changing desert temperatures.",
+    connectivity: "Tourist SIMs are easy to arrange in airports and major cities.",
+    destinations: [
+      {
+        id: "marrakech",
+        countryId: "morocco",
+        name: "Marrakech",
+        region: "Marrakech-Safi",
+        eyebrow: "Medina energy",
+        description:
+          "Courtyard riads, fragrant markets and a historic city built around colour and craft.",
+        story:
+          "Marrakech can feel intense without a thoughtful rhythm. A central riad, guided first morning and deliberate breaks make the medina easier to understand and far more enjoyable.",
+        image:
+          "https://images.unsplash.com/photo-1597212618440-806262de4f6b?auto=format&fit=crop&w=1400&q=85",
+        bestTime: "Mar — May",
+        duration: "3–5 days",
+        rating: "4.7",
+        dailyCost: 150000,
+        travelCost: 1050000,
+        activities: ["Medina guide", "Riad stay", "Atlas day trip"],
+      },
+      {
+        id: "chefchaouen",
+        countryId: "morocco",
+        name: "Chefchaouen",
+        region: "Rif Mountains",
+        eyebrow: "Blue mountain town",
+        description:
+          "Blue-washed lanes, mountain air and a compact old town made for quiet wandering.",
+        story:
+          "Chefchaouen is most atmospheric early and late in the day. Staying overnight gives its lanes room to settle after day visitors leave and makes nearby Rif walks easier to arrange.",
+        image:
+          "https://images.unsplash.com/photo-1539020140153-e479b8c22e70?auto=format&fit=crop&w=1400&q=85",
+        bestTime: "Apr — Jun",
+        duration: "2–3 days",
+        rating: "4.7",
+        dailyCost: 115000,
+        travelCost: 1100000,
+        activities: ["Medina walk", "Rif viewpoint", "Local craft visit"],
+      },
+      {
+        id: "sahara-merzouga",
+        countryId: "morocco",
+        name: "Merzouga",
+        region: "Sahara",
+        eyebrow: "Desert horizon",
+        description:
+          "Sculpted dunes, cold clear nights and a slow desert journey beyond the road.",
+        story:
+          "A Sahara visit needs more planning than the photographs suggest. Long transfers, temperature shifts and camp quality matter, so a two-night route is calmer than a rushed overnight excursion.",
+        image:
+          "https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=1400&q=85",
+        bestTime: "Oct — Apr",
+        duration: "3–4 days",
+        rating: "4.8",
+        dailyCost: 170000,
+        travelCost: 1130000,
+        activities: ["Dune sunset", "Desert camp", "Oasis route"],
+      },
+      {
+        id: "essaouira",
+        countryId: "morocco",
+        name: "Essaouira",
+        region: "Atlantic Coast",
+        eyebrow: "Coastal medina",
+        description:
+          "Sea walls, blue fishing boats and a breezy creative city on the Atlantic.",
+        story:
+          "Essaouira offers a softer pace after Marrakech. Its compact medina, harbour and wide beach are easy to explore on foot, with wind and seafood defining the daily rhythm.",
+        image:
+          "https://images.unsplash.com/photo-1489493512598-d08130f49bea?auto=format&fit=crop&w=1400&q=85",
+        bestTime: "Apr — Oct",
+        duration: "2–4 days",
+        rating: "4.6",
+        dailyCost: 125000,
+        travelCost: 1080000,
+        activities: ["Harbour walk", "Medina studios", "Atlantic seafood"],
+      },
+    ],
+  },
+  {
+    id: "thailand",
+    name: "Thailand",
+    code: "TH",
+    isoA3: "THA",
+    isoA2: "TH",
+    tagline: "Temple cities, tropical coasts & generous food culture",
+    longitude: 101,
+    latitude: 15,
+    language: "Thai",
+    currency: "Thai baht (THB)",
+    mainAirport: "Bangkok Suvarnabhumi (BKK)",
+    entryNote:
+      "Confirm Thailand’s visa or visa-exemption rules and any digital arrival requirements before travel.",
+    healthNote:
+      "Travel insurance is recommended; check regional mosquito and heat guidance for your itinerary.",
+    connectivity: "Fast tourist SIMs and eSIMs are widely available at airports and convenience stores.",
+    destinations: [
+      {
+        id: "bangkok",
+        countryId: "thailand",
+        name: "Bangkok",
+        region: "Central Thailand",
+        eyebrow: "River metropolis",
+        description:
+          "Temple mornings, neighbourhood food and a fast-moving city connected by river and rail.",
+        story:
+          "Bangkok becomes easier when each day stays within one part of the city. River boats and rail reduce traffic time, while early temple visits leave the evenings for food and neighbourhood life.",
+        image:
+          "https://images.unsplash.com/photo-1508009603885-50cf7c579365?auto=format&fit=crop&w=1400&q=85",
+        bestTime: "Nov — Feb",
+        duration: "4–6 days",
+        rating: "4.8",
+        dailyCost: 125000,
+        travelCost: 1750000,
+        activities: ["Temple circuit", "Canal journey", "Night food walk"],
+      },
+      {
+        id: "chiang-mai",
+        countryId: "thailand",
+        name: "Chiang Mai",
+        region: "Northern Thailand",
+        eyebrow: "Northern culture",
+        description:
+          "Mountain temples, craft communities and a calmer city framed by green hills.",
+        story:
+          "Chiang Mai suits a slower stay with time divided between the old city, nearby mountains and local craft traditions. Ethical wildlife choices and air-quality seasons deserve advance research.",
+        image:
+          "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=1400&q=85",
+        bestTime: "Nov — Jan",
+        duration: "4–6 days",
+        rating: "4.8",
+        dailyCost: 105000,
+        travelCost: 1800000,
+        activities: ["Mountain temple", "Craft workshop", "Northern food"],
+      },
+      {
+        id: "krabi",
+        countryId: "thailand",
+        name: "Krabi",
+        region: "Andaman Coast",
+        eyebrow: "Limestone coast",
+        description:
+          "Towering karsts, island water and beach bases with easy access to the Andaman Sea.",
+        story:
+          "Krabi is a useful base for choosing between island days, climbing, quieter beaches and inland nature. Weather and sea conditions should shape the order of activities.",
+        image:
+          "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=85",
+        bestTime: "Nov — Mar",
+        duration: "4–7 days",
+        rating: "4.8",
+        dailyCost: 135000,
+        travelCost: 1830000,
+        activities: ["Island boat day", "Railay coast", "Mangrove kayaking"],
+      },
+      {
+        id: "ayutthaya",
+        countryId: "thailand",
+        name: "Ayutthaya",
+        region: "Phra Nakhon Si Ayutthaya",
+        eyebrow: "Historic capital",
+        description:
+          "Temple ruins, river landscapes and the remains of a powerful former capital.",
+        story:
+          "Ayutthaya works as a day trip but becomes calmer with one overnight stay. Cycling between temple areas early or late avoids the strongest heat and makes the historic scale easier to appreciate.",
+        image:
+          "https://images.unsplash.com/photo-1563492065599-3520f775eeed?auto=format&fit=crop&w=1400&q=85",
+        bestTime: "Nov — Feb",
+        duration: "1–2 days",
+        rating: "4.7",
+        dailyCost: 90000,
+        travelCost: 1760000,
+        activities: ["Temple cycling", "River evening", "Historic park"],
+      },
+    ],
+  },
+  {
+    id: "canada",
+    name: "Canada",
+    code: "CA",
+    isoA3: "CAN",
+    isoA2: "CA",
+    tagline: "Wild landscapes, creative cities & great road journeys",
+    longitude: -106,
+    latitude: 56,
+    language: "English & French",
+    currency: "Canadian dollar (CAD)",
+    mainAirport: "Toronto (YYZ), Vancouver (YVR) or Montreal (YUL)",
+    entryNote:
+      "Confirm visitor-visa or electronic travel authorisation requirements for your passport.",
+    healthNote:
+      "Travel insurance is strongly recommended; weather and wilderness plans require suitable preparation.",
+    connectivity: "Reliable city coverage is common, but service can disappear on remote roads and trails.",
+    destinations: [
+      {
+        id: "banff",
+        countryId: "canada",
+        name: "Banff & Lake Louise",
+        region: "Alberta",
+        eyebrow: "Rocky Mountain",
+        description:
+          "Turquoise lakes, alpine roads and trail systems beneath the Canadian Rockies.",
+        story:
+          "Banff requires advance planning in peak months. Shuttle reservations, changing mountain weather and realistic driving times matter as much as the list of lakes and trails.",
+        image:
+          "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1400&q=85",
+        bestTime: "Jun — Sep",
+        duration: "5–7 days",
+        rating: "4.9",
+        dailyCost: 280000,
+        travelCost: 1900000,
+        activities: ["Lake Louise", "Icefields drive", "Alpine trail"],
+      },
+      {
+        id: "vancouver",
+        countryId: "canada",
+        name: "Vancouver",
+        region: "British Columbia",
+        eyebrow: "Pacific city",
+        description:
+          "Coastal neighbourhoods, mountain access and an exceptional mix of global food cultures.",
+        story:
+          "Vancouver balances urban days with immediate outdoor access. Public transport works well in the centre, while nearby mountains, islands and coastal roads reward a longer stay.",
+        image:
+          "https://images.unsplash.com/photo-1559511260-66a654ae982a?auto=format&fit=crop&w=1400&q=85",
+        bestTime: "May — Sep",
+        duration: "4–6 days",
+        rating: "4.8",
+        dailyCost: 265000,
+        travelCost: 2050000,
+        activities: ["Stanley Park", "Granville food", "North Shore day"],
+      },
+      {
+        id: "quebec-city",
+        countryId: "canada",
+        name: "Québec City",
+        region: "Québec",
+        eyebrow: "Historic winter city",
+        description:
+          "Fortified streets, French-speaking culture and a dramatic setting above the St Lawrence.",
+        story:
+          "Québec City is compact enough for walking but changes character with the season. Winter brings atmosphere and serious cold; warmer months make regional drives and river experiences easier.",
+        image:
+          "https://images.unsplash.com/photo-1519178614-68673b201f36?auto=format&fit=crop&w=1400&q=85",
+        bestTime: "Jun — Oct",
+        duration: "3–5 days",
+        rating: "4.8",
+        dailyCost: 235000,
+        travelCost: 1930000,
+        activities: ["Old Québec walk", "St Lawrence views", "Regional food"],
+      },
+      {
+        id: "niagara-falls",
+        countryId: "canada",
+        name: "Niagara Falls",
+        region: "Ontario",
+        eyebrow: "Water & wine country",
+        description:
+          "Immense waterfalls, river viewpoints and an easy route into Ontario wine country.",
+        story:
+          "Niagara is more satisfying when the falls are paired with the gorge, Niagara-on-the-Lake and local wineries. One overnight stay reveals a calmer side after day-tour traffic leaves.",
+        image:
+          "https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=1400&q=85",
+        bestTime: "May — Oct",
+        duration: "2–3 days",
+        rating: "4.7",
+        dailyCost: 225000,
+        travelCost: 1880000,
+        activities: ["Falls boat view", "River trail", "Wine-country drive"],
+      },
+    ],
+  },
+  {
+    id: "brazil",
+    name: "Brazil",
+    code: "BR",
+    isoA3: "BRA",
+    isoA2: "BR",
+    tagline: "Ocean cities, living culture & extraordinary nature",
+    longitude: -52,
+    latitude: -10,
+    language: "Portuguese",
+    currency: "Brazilian real (BRL)",
+    mainAirport: "São Paulo Guarulhos (GRU) or Rio de Janeiro (GIG)",
+    entryNote:
+      "Confirm Brazil’s visa or electronic-visa rules for your passport and intended travel dates.",
+    healthNote:
+      "Insurance is recommended; check vaccination and mosquito guidance for the regions you will visit.",
+    connectivity: "Local SIMs and eSIMs work well in cities; remote nature regions require offline planning.",
+    destinations: [
+      {
+        id: "rio-de-janeiro",
+        countryId: "brazil",
+        name: "Rio de Janeiro",
+        region: "Rio de Janeiro State",
+        eyebrow: "Ocean metropolis",
+        description:
+          "Mountain viewpoints, long beaches and neighbourhoods shaped by music and movement.",
+        story:
+          "Rio’s landscape is inseparable from the city experience. A well-located base, planned transport and locally informed safety choices make it easier to connect beaches, viewpoints and cultural districts.",
+        image:
+          "https://images.unsplash.com/photo-1483729558449-99ef09a8c325?auto=format&fit=crop&w=1400&q=85",
+        bestTime: "May — Oct",
+        duration: "5–7 days",
+        rating: "4.8",
+        dailyCost: 165000,
+        travelCost: 1950000,
+        activities: ["Sugarloaf sunrise", "Historic centre", "Beach neighbourhoods"],
+      },
+      {
+        id: "iguacu-falls",
+        countryId: "brazil",
+        name: "Iguaçu Falls",
+        region: "Paraná",
+        eyebrow: "Immense waterfalls",
+        description:
+          "A vast system of waterfalls surrounded by subtropical forest and powerful river mist.",
+        story:
+          "Iguaçu deserves at least two full days when both the Brazilian and Argentine perspectives are included. Border timing, weather and waterproof preparation can shape the experience.",
+        image:
+          "https://images.unsplash.com/photo-1521292270410-a8c4d716d518?auto=format&fit=crop&w=1400&q=85",
+        bestTime: "Mar — May",
+        duration: "2–4 days",
+        rating: "4.9",
+        dailyCost: 145000,
+        travelCost: 2050000,
+        activities: ["Falls walkways", "Forest birding", "River experience"],
+      },
+      {
+        id: "salvador-bahia",
+        countryId: "brazil",
+        name: "Salvador",
+        region: "Bahia",
+        eyebrow: "Afro-Brazilian heritage",
+        description:
+          "Colourful historic streets, Atlantic beaches and a culture shaped by music, faith and food.",
+        story:
+          "Salvador carries layers of Afro-Brazilian history through its architecture, cuisine and living traditions. A thoughtful guide adds important context beyond the city’s visual energy.",
+        image:
+          "https://images.unsplash.com/photo-1489493512598-d08130f49bea?auto=format&fit=crop&w=1400&q=85",
+        bestTime: "Sep — Mar",
+        duration: "4–6 days",
+        rating: "4.7",
+        dailyCost: 135000,
+        travelCost: 2000000,
+        activities: ["Pelourinho walk", "Bahian food", "Coastal day"],
+      },
+      {
+        id: "amazon-manaus",
+        countryId: "brazil",
+        name: "Amazon from Manaus",
+        region: "Amazonas",
+        eyebrow: "Rainforest journey",
+        description:
+          "Immense rivers, flooded forests and wildlife experiences shaped by expert local guides.",
+        story:
+          "An Amazon trip depends heavily on the operator, season and lodge location. Responsible guiding, realistic wildlife expectations and light packing create a better experience than an overloaded schedule.",
+        image:
+          "https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1400&q=85",
+        bestTime: "Jun — Nov",
+        duration: "4–7 days",
+        rating: "4.8",
+        dailyCost: 230000,
+        travelCost: 2100000,
+        activities: ["River lodge", "Forest guide", "Meeting of the Waters"],
+      },
+    ],
+  },
 ];
 
 export const countriesByIso = new Map(

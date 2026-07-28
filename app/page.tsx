@@ -16,12 +16,12 @@ const Globe = dynamic<GlobeProps>(() => import("react-globe.gl"), {
 });
 
 const backdropDestinations = [
-  destinations.find((item) => item.id === "amalfi"),
-  destinations.find((item) => item.id === "maasai-mara"),
-  destinations.find((item) => item.id === "kyoto"),
-  destinations.find((item) => item.id === "cape-town"),
+  destinations.find((item) => item.id === "santorini"),
+  destinations.find((item) => item.id === "marrakech"),
+  destinations.find((item) => item.id === "krabi"),
+  destinations.find((item) => item.id === "banff"),
   destinations.find((item) => item.id === "obudu"),
-  destinations.find((item) => item.id === "paris"),
+  destinations.find((item) => item.id === "rio-de-janeiro"),
 ].filter(Boolean);
 
 type CountryFeature = {
