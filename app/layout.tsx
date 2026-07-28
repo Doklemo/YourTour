@@ -10,7 +10,7 @@ export async function generateMetadata(): Promise<Metadata> {
     (host.startsWith("localhost") ? "http" : "https");
   const baseUrl = new URL(`${protocol}://${host}`);
   const description =
-    "Discover remarkable destinations on an interactive globe, understand what makes them special, and sketch a realistic trip budget.";
+    "Explore remarkable destinations on an interactive globe, then build a practical vacation plan with costs, entry guidance and travel essentials.";
 
   return {
     metadataBase: baseUrl,
@@ -28,9 +28,9 @@ export async function generateMetadata(): Promise<Metadata> {
       images: [
         {
           url: new URL("/og.png", baseUrl),
-          width: 1735,
-          height: 906,
-          alt: "YourTour realistic globe travel discovery experience",
+          width: 1732,
+          height: 908,
+          alt: "YourTour globe, worldwide destinations and vacation planning",
         },
       ],
     },
