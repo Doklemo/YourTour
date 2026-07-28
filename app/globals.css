@@ -1,13 +1,16 @@
 @import "tailwindcss";
 
 :root {
-  --night: #010711;
-  --panel: rgba(5, 15, 28, 0.94);
-  --line: rgba(191, 226, 247, 0.16);
+  --night: #071119;
+  --panel: rgba(9, 22, 31, 0.92);
+  --line: rgba(207, 228, 233, 0.14);
   --white: #f6fbff;
-  --muted: rgba(228, 243, 252, 0.58);
-  --sky: #79e7ff;
-  --coral: #ff6b83;
+  --muted: rgba(225, 238, 240, 0.6);
+  --sky: #91dbe0;
+  --coral: #ef8090;
+  --surface: rgba(255, 255, 255, 0.055);
+  --surface-hover: rgba(255, 255, 255, 0.085);
+  --control-height: 3rem;
 }
 
 * {
@@ -55,18 +58,113 @@ select:focus-visible {
   height: 100svh;
   overflow: hidden;
   isolation: isolate;
-  background: #010711;
+  background: #0a171e;
 }
 
 .globe-page::after {
   content: "";
   position: absolute;
   inset: 0;
-  z-index: 1;
+  z-index: 2;
   pointer-events: none;
   background:
-    linear-gradient(180deg, rgba(1, 7, 17, 0.48), transparent 19%, transparent 78%, rgba(1, 7, 17, 0.55)),
-    radial-gradient(circle at 50% 50%, transparent 36%, rgba(1, 7, 17, 0.34) 100%);
+    linear-gradient(180deg, rgba(7, 17, 24, 0.42), transparent 22%, transparent 74%, rgba(7, 17, 24, 0.64)),
+    radial-gradient(circle at 50% 49%, rgba(7, 17, 24, 0.05) 20%, rgba(7, 17, 24, 0.45) 72%, rgba(7, 17, 24, 0.76) 100%);
+}
+
+.travel-backdrop {
+  position: absolute;
+  inset: -4%;
+  z-index: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(182, 219, 216, 0.22), transparent 34%),
+    linear-gradient(135deg, #1a2d35, #0a171e 56%, #152a30);
+}
+
+.backdrop-location-card {
+  position: absolute;
+  display: block;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 1.45rem;
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.32);
+  opacity: 0.42;
+  filter: saturate(0.72) contrast(0.92);
+  transform: rotate(-5deg);
+}
+
+.backdrop-location-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.backdrop-location-card i {
+  position: absolute;
+  right: 0.8rem;
+  bottom: 0.7rem;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.55rem;
+  font-style: normal;
+  letter-spacing: 0.12em;
+}
+
+.backdrop-location-card:nth-child(1) {
+  top: 5%;
+  left: 5%;
+  width: 18vw;
+  height: 26vh;
+  transform: rotate(-6deg);
+}
+
+.backdrop-location-card:nth-child(2) {
+  top: 2%;
+  right: 7%;
+  width: 20vw;
+  height: 25vh;
+  transform: rotate(5deg);
+}
+
+.backdrop-location-card:nth-child(3) {
+  top: 38%;
+  left: -3%;
+  width: 20vw;
+  height: 28vh;
+  transform: rotate(4deg);
+}
+
+.backdrop-location-card:nth-child(4) {
+  top: 36%;
+  right: -2%;
+  width: 19vw;
+  height: 30vh;
+  transform: rotate(-5deg);
+}
+
+.backdrop-location-card:nth-child(5) {
+  bottom: -4%;
+  left: 8%;
+  width: 22vw;
+  height: 29vh;
+  transform: rotate(5deg);
+}
+
+.backdrop-location-card:nth-child(6) {
+  right: 9%;
+  bottom: -6%;
+  width: 21vw;
+  height: 30vh;
+  transform: rotate(-4deg);
+}
+
+.backdrop-wash {
+  position: absolute;
+  inset: 0;
+  background:
+    rgba(8, 19, 26, 0.52);
+  backdrop-filter: blur(5px);
 }
 
 .globe-header {
@@ -118,7 +216,7 @@ select:focus-visible {
 .globe-stage {
   position: absolute;
   inset: 0;
-  z-index: 0;
+  z-index: 1;
   width: 100%;
   height: 100%;
   overflow: hidden;
@@ -199,6 +297,11 @@ select:focus-visible {
   line-height: 1.65;
   text-transform: uppercase;
   pointer-events: none;
+  padding: 0.62rem 0.8rem;
+  border: 1px solid rgba(223, 239, 241, 0.12);
+  border-radius: 999px;
+  background: rgba(10, 23, 30, 0.38);
+  backdrop-filter: blur(14px);
   transition:
     left 850ms cubic-bezier(0.22, 1, 0.36, 1),
     opacity 300ms ease;
@@ -272,10 +375,10 @@ select:focus-visible {
   width: min(36vw, 510px);
   height: 100%;
   flex-direction: column;
-  padding: 1.9rem clamp(1.25rem, 2.2vw, 2.25rem) 1.3rem;
+  padding: 2rem clamp(1.4rem, 2.4vw, 2.4rem) 1.45rem;
   border-left: 1px solid var(--line);
   background:
-    linear-gradient(135deg, rgba(121, 231, 255, 0.035), transparent 42%),
+    linear-gradient(145deg, rgba(145, 219, 224, 0.045), transparent 46%),
     var(--panel);
   box-shadow: -30px 0 80px rgba(0, 0, 0, 0.24);
   transform: translateX(102%);
@@ -370,12 +473,16 @@ select:focus-visible {
   min-height: 0;
   overflow: hidden;
   border: 0;
-  border-radius: 0.85rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 1rem;
   background: #0a1827;
   color: white;
   cursor: pointer;
   text-align: left;
   isolation: isolate;
+  transition:
+    border-color 200ms ease,
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .drawer-card img {
@@ -400,6 +507,11 @@ select:focus-visible {
 
 .drawer-card:hover img {
   transform: scale(1.055);
+}
+
+.drawer-card:hover {
+  border-color: rgba(145, 219, 224, 0.3);
+  transform: translateY(-2px);
 }
 
 .drawer-card-index {
@@ -717,9 +829,11 @@ select:focus-visible {
   width: min(94vw, 590px);
   height: 100svh;
   flex-direction: column;
-  padding: 1.7rem 2rem 1.4rem;
+  padding: 1.8rem 2.2rem 1.5rem;
   border-left: 1px solid var(--line);
-  background: #061421;
+  background:
+    linear-gradient(145deg, rgba(145, 219, 224, 0.04), transparent 35%),
+    #0b1b24;
   box-shadow: -30px 0 80px rgba(0, 0, 0, 0.35);
   transform: translateX(102%);
   visibility: hidden;
@@ -769,7 +883,7 @@ select:focus-visible {
 .planner-fields {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 0.8rem;
+  gap: 1rem;
 }
 
 .planner-section {
@@ -806,7 +920,7 @@ select:focus-visible {
 
 .planner-fields label {
   display: grid;
-  gap: 0.5rem;
+  gap: 0.55rem;
 }
 
 .planner-fields .field-wide {
@@ -814,20 +928,41 @@ select:focus-visible {
 }
 
 .planner-fields label > span {
-  color: rgba(229, 244, 253, 0.48);
-  font-size: 0.57rem;
-  letter-spacing: 0.09em;
+  color: rgba(230, 242, 243, 0.58);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.075em;
   text-transform: uppercase;
 }
 
 .planner-fields input,
 .planner-fields select {
   width: 100%;
-  padding: 0.8rem;
-  border: 1px solid rgba(211, 237, 252, 0.15);
-  border-radius: 0.55rem;
-  background: rgba(255, 255, 255, 0.04);
+  min-height: var(--control-height);
+  padding: 0.78rem 0.9rem;
+  border: 1px solid rgba(214, 234, 237, 0.14);
+  border-radius: 0.75rem;
+  background: var(--surface);
   color: var(--white);
+  color-scheme: dark;
+  outline: none;
+  transition:
+    border-color 180ms ease,
+    background 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.planner-fields input:hover,
+.planner-fields select:hover {
+  border-color: rgba(145, 219, 224, 0.28);
+  background: var(--surface-hover);
+}
+
+.planner-fields input:focus,
+.planner-fields select:focus {
+  border-color: rgba(145, 219, 224, 0.72);
+  background: rgba(255, 255, 255, 0.075);
+  box-shadow: 0 0 0 3px rgba(145, 219, 224, 0.1);
 }
 
 .planner-fields select option {
@@ -859,7 +994,7 @@ select:focus-visible {
   margin: 1.5rem 0;
   padding: 1.2rem;
   border: 1px solid rgba(121, 231, 255, 0.2);
-  border-radius: 0.8rem;
+  border-radius: 1rem;
   background: rgba(121, 231, 255, 0.05);
 }
 
@@ -893,9 +1028,9 @@ select:focus-visible {
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  padding: 0.75rem;
+  padding: 0.85rem;
   border: 1px solid rgba(211, 237, 252, 0.1);
-  border-radius: 0.55rem;
+  border-radius: 0.75rem;
   background: rgba(255, 255, 255, 0.025);
 }
 
@@ -924,9 +1059,9 @@ select:focus-visible {
 }
 
 .readiness-grid article {
-  padding: 0.85rem;
+  padding: 1rem;
   border: 1px solid rgba(211, 237, 252, 0.1);
-  border-radius: 0.65rem;
+  border-radius: 0.85rem;
   background: rgba(255, 255, 255, 0.025);
 }
 
@@ -1005,7 +1140,8 @@ select:focus-visible {
   gap: 0.65rem;
   margin-top: 1.8rem;
   padding: 1rem;
-  border-radius: 0.7rem;
+  border: 1px solid rgba(145, 219, 224, 0.1);
+  border-radius: 0.9rem;
   background: rgba(121, 231, 255, 0.055);
 }
 
@@ -1033,8 +1169,9 @@ select:focus-visible {
 
 .continue-plan {
   width: 100%;
-  margin-top: 0.8rem;
-  border-radius: 0.6rem;
+  min-height: 3.1rem;
+  margin-top: 0.9rem;
+  border-radius: 0.8rem;
 }
 
 .destination-missing {
@@ -1093,6 +1230,25 @@ select:focus-visible {
 }
 
 @media (max-width: 700px) {
+  .backdrop-location-card {
+    opacity: 0.32;
+  }
+
+  .backdrop-location-card:nth-child(1),
+  .backdrop-location-card:nth-child(5) {
+    width: 42vw;
+  }
+
+  .backdrop-location-card:nth-child(2),
+  .backdrop-location-card:nth-child(4) {
+    width: 38vw;
+  }
+
+  .backdrop-location-card:nth-child(3),
+  .backdrop-location-card:nth-child(6) {
+    display: none;
+  }
+
   .globe-header {
     padding: 1.15rem 1rem;
   }
@@ -1233,7 +1389,7 @@ select:focus-visible {
 
   .planner-drawer {
     width: 100%;
-    padding: 1.25rem 1rem;
+    padding: 1.25rem 1.05rem 1rem;
   }
 
   .readiness-grid,

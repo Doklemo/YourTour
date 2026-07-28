@@ -4,11 +4,25 @@ import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { GlobeMethods, GlobeProps } from "react-globe.gl";
-import { countries, countriesByIso, type Country } from "./data";
+import {
+  countries,
+  countriesByIso,
+  destinations,
+  type Country,
+} from "./data";
 
 const Globe = dynamic<GlobeProps>(() => import("react-globe.gl"), {
   ssr: false,
 });
+
+const backdropDestinations = [
+  destinations.find((item) => item.id === "amalfi"),
+  destinations.find((item) => item.id === "maasai-mara"),
+  destinations.find((item) => item.id === "kyoto"),
+  destinations.find((item) => item.id === "cape-town"),
+  destinations.find((item) => item.id === "obudu"),
+  destinations.find((item) => item.id === "paris"),
+].filter(Boolean);
 
 type CountryFeature = {
   properties: {
@@ -122,6 +136,18 @@ export default function Home() {
 
   return (
     <main className={`globe-page ${selectedCountry ? "country-open" : ""}`}>
+      <div className="travel-backdrop" aria-hidden="true">
+        {backdropDestinations.map((destination, index) =>
+          destination ? (
+            <span className="backdrop-location-card" key={destination.id}>
+              <img src={destination.image} alt="" />
+              <i>0{index + 1}</i>
+            </span>
+          ) : null,
+        )}
+        <span className="backdrop-wash" />
+      </div>
+
       <header className="globe-header">
         <a className="globe-brand" href="/" aria-label="YourTour home">
           <img
@@ -147,11 +173,10 @@ export default function Home() {
           height={size.height}
           globeImageUrl="/globe/earth-blue-marble.jpg"
           bumpImageUrl="/globe/earth-topology.png"
-          backgroundImageUrl="/globe/night-sky.png"
-          backgroundColor="#010711"
+          backgroundColor="rgba(4, 14, 23, 0)"
           showAtmosphere
-          atmosphereColor="#67d7ff"
-          atmosphereAltitude={0.17}
+          atmosphereColor="#b7e3e5"
+          atmosphereAltitude={0.12}
           globeCurvatureResolution={3}
           polygonsData={features}
           polygonLabel={(polygon) => {
