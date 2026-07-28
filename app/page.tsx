@@ -124,10 +124,11 @@ export default function Home() {
     <main className={`globe-page ${selectedCountry ? "country-open" : ""}`}>
       <header className="globe-header">
         <a className="globe-brand" href="/" aria-label="YourTour home">
-          <span className="globe-brand-mark" aria-hidden="true">
-            Y
-          </span>
-          <span>YourTour</span>
+          <img
+            className="brand-logo-image"
+            src="/brand/yourtour-logo.png"
+            alt="YourTour"
+          />
         </a>
         <div className="pilot-status">
           <span />

@@ -223,10 +223,11 @@ export default function DestinationPage() {
           Back to globe
         </button>
         <a className="destination-brand" href="/" aria-label="YourTour home">
-          <span className="globe-brand-mark" aria-hidden="true">
-            Y
-          </span>
-          YourTour
+          <img
+            className="brand-logo-image"
+            src="/brand/yourtour-logo.png"
+            alt="YourTour"
+          />
         </a>
         <span className="destination-location">
           {country.name} · {destination.region}
