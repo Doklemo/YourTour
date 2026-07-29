@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { getCountry, getDestination } from "../../data";
 import {
@@ -12,6 +12,13 @@ type OriginCountry = {
   name: string;
   isoA2: string;
   continent: string;
+};
+
+type GalleryImage = {
+  url: string;
+  alt: string;
+  credit: string;
+  source: string;
 };
 
 const currencies = {
@@ -118,6 +125,11 @@ export default function DestinationPage() {
   const [currency, setCurrency] = useState<CurrencyCode>("NGN");
   const [startDate, setStartDate] = useState("");
   const [planSaved, setPlanSaved] = useState(false);
+  const [galleryImages, setGalleryImages] = useState<GalleryImage[]>([]);
+  const [galleryLoading, setGalleryLoading] = useState(true);
+  const [activeGalleryIndex, setActiveGalleryIndex] = useState<number | null>(
+    null,
+  );
 
   useEffect(() => {
     if (!plannerOpen) return;
@@ -127,6 +139,56 @@ export default function DestinationPage() {
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [plannerOpen]);
+
+  useEffect(() => {
+    let cancelled = false;
+    setGalleryLoading(true);
+    fetch(`/api/destination-gallery/${params.slug}`)
+      .then((response) => response.json())
+      .then((payload: { images?: GalleryImage[] }) => {
+        if (!cancelled) setGalleryImages(payload.images?.slice(0, 6) ?? []);
+      })
+      .catch(() => {
+        if (!cancelled) setGalleryImages([]);
+      })
+      .finally(() => {
+        if (!cancelled) setGalleryLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [params.slug]);
+
+  const showPreviousImage = useCallback(() => {
+    setActiveGalleryIndex((current) =>
+      current === null
+        ? null
+        : (current - 1 + galleryImages.length) % galleryImages.length,
+    );
+  }, [galleryImages.length]);
+
+  const showNextImage = useCallback(() => {
+    setActiveGalleryIndex((current) =>
+      current === null ? null : (current + 1) % galleryImages.length,
+    );
+  }, [galleryImages.length]);
+
+  useEffect(() => {
+    if (activeGalleryIndex === null) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setActiveGalleryIndex(null);
+      if (event.key === "ArrowLeft") showPreviousImage();
+      if (event.key === "ArrowRight") showNextImage();
+    };
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [activeGalleryIndex, showNextImage, showPreviousImage]);
 
   useEffect(() => {
     fetch("/globe/countries.geojson")
@@ -314,6 +376,37 @@ export default function DestinationPage() {
           <span className="story-kicker">{destination.eyebrow}</span>
           <h1>{destination.name}</h1>
           <p>{destination.description}</p>
+          <section className="destination-gallery" aria-label={`${destination.name} photo highlights`}>
+            <div className="destination-gallery-heading">
+              <span>Photo highlights</span>
+              <small>
+                {galleryLoading
+                  ? "Finding local views"
+                  : `${galleryImages.length} community photographs`}
+              </small>
+            </div>
+            <div className="destination-gallery-grid">
+              {galleryLoading
+                ? Array.from({ length: 6 }, (_, index) => (
+                    <span
+                      className="gallery-image-skeleton"
+                      key={index}
+                      aria-hidden="true"
+                    />
+                  ))
+                : galleryImages.map((image, index) => (
+                    <button
+                      type="button"
+                      key={image.url}
+                      onClick={() => setActiveGalleryIndex(index)}
+                      aria-label={`Open photo ${index + 1} of ${galleryImages.length}`}
+                    >
+                      <img src={image.url} alt={image.alt} />
+                      <span>{String(index + 1).padStart(2, "0")}</span>
+                    </button>
+                  ))}
+            </div>
+          </section>
           <div className="destination-actions">
             <button
               className="primary-journey-action"
@@ -366,6 +459,65 @@ export default function DestinationPage() {
         <i />
         <span>Visit plan</span>
       </div>
+
+      {activeGalleryIndex !== null && galleryImages[activeGalleryIndex] ? (
+        <div
+          className="gallery-lightbox"
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${destination.name} photo gallery`}
+          onClick={() => setActiveGalleryIndex(null)}
+        >
+          <div
+            className="gallery-lightbox-content"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div className="gallery-lightbox-topline">
+              <span>
+                {destination.name} ·{" "}
+                {String(activeGalleryIndex + 1).padStart(2, "0")} /{" "}
+                {String(galleryImages.length).padStart(2, "0")}
+              </span>
+              <button
+                type="button"
+                onClick={() => setActiveGalleryIndex(null)}
+                aria-label="Close photo gallery"
+              >
+                ×
+              </button>
+            </div>
+            <img
+              src={galleryImages[activeGalleryIndex].url}
+              alt={galleryImages[activeGalleryIndex].alt}
+            />
+            <div className="gallery-lightbox-footer">
+              <a
+                href={galleryImages[activeGalleryIndex].source}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Photo: {galleryImages[activeGalleryIndex].credit}
+              </a>
+              <div>
+                <button
+                  type="button"
+                  onClick={showPreviousImage}
+                  aria-label="Previous photo"
+                >
+                  ←
+                </button>
+                <button
+                  type="button"
+                  onClick={showNextImage}
+                  aria-label="Next photo"
+                >
+                  →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      ) : null}
 
       <div
         className={`planner-backdrop ${plannerOpen ? "visible" : ""}`}

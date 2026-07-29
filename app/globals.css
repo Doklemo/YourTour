@@ -843,11 +843,189 @@ select:focus-visible {
   line-height: 1.65;
 }
 
+.destination-gallery {
+  width: min(100%, 620px);
+  margin-top: 1.4rem;
+}
+
+.destination-gallery-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.55rem;
+  color: rgba(239, 249, 255, 0.8);
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.destination-gallery-heading small {
+  color: rgba(225, 242, 252, 0.42);
+  font-size: 0.5rem;
+  letter-spacing: 0.08em;
+}
+
+.destination-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+.destination-gallery-grid button,
+.gallery-image-skeleton {
+  position: relative;
+  display: block;
+  aspect-ratio: 1.25;
+  overflow: hidden;
+  border: 1px solid rgba(226, 243, 252, 0.18);
+  border-radius: 0.42rem;
+  background: rgba(8, 22, 32, 0.65);
+}
+
+.destination-gallery-grid button {
+  padding: 0;
+  cursor: zoom-in;
+  transition:
+    border-color 180ms ease,
+    transform 180ms ease;
+}
+
+.destination-gallery-grid button:hover {
+  z-index: 1;
+  border-color: rgba(102, 219, 233, 0.8);
+  transform: translateY(-3px);
+}
+
+.destination-gallery-grid img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 260ms ease;
+}
+
+.destination-gallery-grid button:hover img {
+  transform: scale(1.06);
+}
+
+.destination-gallery-grid button span {
+  position: absolute;
+  right: 0.35rem;
+  bottom: 0.3rem;
+  color: white;
+  font-size: 0.46rem;
+  letter-spacing: 0.1em;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
+}
+
+.gallery-image-skeleton {
+  animation: gallery-pulse 1.5s ease-in-out infinite;
+  background:
+    linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.08) 45%, transparent 65%),
+    rgba(106, 151, 170, 0.14);
+  background-size: 220% 100%;
+}
+
+@keyframes gallery-pulse {
+  from {
+    background-position: 180% 0;
+  }
+  to {
+    background-position: -80% 0;
+  }
+}
+
 .destination-actions {
   display: flex;
   align-items: center;
   gap: 1.3rem;
   margin-top: 2rem;
+}
+
+.gallery-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: clamp(1rem, 4vw, 3rem);
+  background: rgba(0, 6, 12, 0.91);
+  backdrop-filter: blur(16px);
+  animation: gallery-fade-in 180ms ease both;
+}
+
+.gallery-lightbox-content {
+  width: min(1120px, 94vw);
+}
+
+.gallery-lightbox-topline,
+.gallery-lightbox-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.gallery-lightbox-topline {
+  margin-bottom: 0.75rem;
+  color: rgba(238, 249, 255, 0.65);
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.gallery-lightbox-topline button,
+.gallery-lightbox-footer button {
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border: 1px solid rgba(228, 246, 255, 0.22);
+  border-radius: 50%;
+  background: rgba(9, 25, 35, 0.72);
+  color: white;
+  cursor: pointer;
+  font-size: 1.15rem;
+}
+
+.gallery-lightbox-content > img {
+  display: block;
+  width: 100%;
+  height: min(70svh, 760px);
+  border-radius: 0.7rem;
+  background: #06111a;
+  object-fit: contain;
+}
+
+.gallery-lightbox-footer {
+  margin-top: 0.8rem;
+}
+
+.gallery-lightbox-footer > a {
+  max-width: min(70vw, 720px);
+  overflow: hidden;
+  color: rgba(228, 244, 252, 0.52);
+  font-size: 0.57rem;
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gallery-lightbox-footer > a:hover {
+  color: var(--sky);
+}
+
+.gallery-lightbox-footer > div {
+  display: flex;
+  gap: 0.55rem;
+}
+
+@keyframes gallery-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 .primary-journey-action,
@@ -1679,6 +1857,10 @@ select:focus-visible {
   .story-main h1 {
     font-size: clamp(4rem, 9vw, 6.5rem);
   }
+
+  .destination-gallery-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 700px) {
@@ -1842,6 +2024,22 @@ select:focus-visible {
   .destination-actions {
     align-items: flex-start;
     flex-direction: column;
+  }
+
+  .destination-gallery {
+    margin-top: 1.25rem;
+  }
+
+  .destination-gallery-heading small {
+    display: none;
+  }
+
+  .gallery-lightbox {
+    padding: 0.85rem;
+  }
+
+  .gallery-lightbox-content > img {
+    height: 68svh;
   }
 
   .story-detail {
