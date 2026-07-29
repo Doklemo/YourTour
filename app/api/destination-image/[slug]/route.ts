@@ -83,10 +83,6 @@ for (const country of countries) {
 type CommonsPage = {
   index?: number;
   title?: string;
-  pageimage?: string;
-  thumbnail?: {
-    source?: string;
-  };
   imageinfo?: Array<{
     width?: number;
     height?: number;
@@ -104,6 +100,20 @@ const unsuitableImage =
 const imageOverrides: Record<string, string> = {
   "douro-valley":
     "https://commons.wikimedia.org/wiki/Special:Redirect/file/The_Douro_Valley_vineyards.jpg?width=1400",
+  "gashaka-gumti":
+    "https://commons.wikimedia.org/wiki/Special:Redirect/file/Gashaka-Gumti_National_Park%2C_Taraba%2C_Nigeria.jpg?width=1400",
+  "idane-hills":
+    "https://commons.wikimedia.org/wiki/Special:Redirect/file/Idanre_Hills%2C_Ondo_state_01.jpg?width=1400",
+  "kajuru-castle":
+    "https://commons.wikimedia.org/wiki/Special:Redirect/file/Kajuru_Castle.jpg?width=1400",
+  lekki:
+    "https://commons.wikimedia.org/wiki/Special:Redirect/file/Boardwalking.jpg?width=1400",
+  olumo:
+    "https://commons.wikimedia.org/wiki/Special:Redirect/file/Olumo_Rock%2C_Abeokuta.jpg?width=1400",
+  yankari:
+    "https://commons.wikimedia.org/wiki/Special:Redirect/file/Yankari_Game_Reserve.jpg?width=1400",
+  "zuma-rock":
+    "https://commons.wikimedia.org/wiki/Special:Redirect/file/ZUMA_ROCK.jpg?width=1400",
 };
 
 const stripMarkup = (value = "") =>
@@ -261,48 +271,7 @@ export async function GET(
     const primaryName =
       destination.name.split("&").at(-1)?.trim() ?? destination.name;
     const directTitle = pageTitleOverrides[destination.id] ?? primaryName;
-    const directParameters = new URLSearchParams({
-      action: "query",
-      titles: directTitle,
-      redirects: "1",
-      prop: "pageimages",
-      piprop: "name|thumbnail",
-      pithumbsize: "1400",
-      format: "json",
-      origin: "*",
-    });
-    const directResponse = await fetch(
-      `https://en.wikipedia.org/w/api.php?${directParameters.toString()}`,
-      {
-        headers: {
-          "User-Agent": "YourTour/1.0 (destination imagery)",
-        },
-        cf: {
-          cacheEverything: true,
-          cacheTtl: 604800,
-        },
-      } as RequestInit,
-    );
     let imageUrl: string | undefined;
-
-    if (directResponse.ok) {
-      const directPayload = (await directResponse.json()) as {
-        query?: { pages?: Record<string, CommonsPage> };
-      };
-      const directPage = Object.values(
-        directPayload.query?.pages ?? {},
-      )[0];
-      const candidate = directPage?.thumbnail?.source;
-      if (
-        candidate &&
-        /\.(jpe?g|png|webp)$/i.test(candidate) &&
-        !unsuitableImage.test(
-          `${candidate} ${directPage?.pageimage ?? ""}`,
-        )
-      ) {
-        imageUrl = candidate;
-      }
-    }
 
     const landscapeHint =
       destination.theme === "city"
@@ -311,10 +280,11 @@ export async function GET(
           ? "tourism heritage"
           : "landscape travel";
     const searches = [
+      `"${directTitle}" ${destination.country} ${landscapeHint}`,
       `"${destination.name}" ${destination.country} ${landscapeHint}`,
       `"${primaryName}" ${destination.region} ${destination.country}`,
     ];
-    for (const search of imageUrl ? [] : searches) {
+    for (const search of searches) {
       const parameters = new URLSearchParams({
         action: "query",
         generator: "search",
