@@ -274,14 +274,106 @@ select:focus-visible {
 }
 
 .scene-tooltip {
-  padding: 0.52rem 0.72rem !important;
-  border: 1px solid rgba(121, 231, 255, 0.28) !important;
-  border-radius: 99px !important;
-  background: rgba(2, 11, 22, 0.82) !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0.9rem !important;
+  background: transparent !important;
   color: var(--white) !important;
-  font-size: 0.65rem !important;
-  letter-spacing: 0.08em;
   backdrop-filter: blur(12px);
+}
+
+.globe-tooltip {
+  display: flex;
+  min-width: 10.5rem;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.72rem 0.82rem;
+  border: 1px solid rgba(162, 174, 181, 0.22);
+  border-radius: 0.85rem;
+  background: rgba(5, 16, 22, 0.9);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.36);
+}
+
+.globe-tooltip.live {
+  border-color: rgba(112, 247, 225, 0.38);
+  background: rgba(4, 24, 27, 0.92);
+}
+
+.globe-tooltip-dot {
+  width: 0.48rem;
+  height: 0.48rem;
+  margin-top: 0.18rem;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #8e979d;
+}
+
+.globe-tooltip.live .globe-tooltip-dot {
+  background: #70f7e1;
+  box-shadow: 0 0 14px rgba(112, 247, 225, 0.72);
+}
+
+.globe-tooltip > span:last-child {
+  display: grid;
+  gap: 0.12rem;
+}
+
+.globe-tooltip small,
+.globe-tooltip em {
+  color: rgba(230, 240, 244, 0.48);
+  font-size: 0.52rem;
+  font-style: normal;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.globe-tooltip.live small,
+.globe-tooltip.live em {
+  color: rgba(112, 247, 225, 0.7);
+}
+
+.globe-tooltip strong {
+  color: rgba(250, 253, 255, 0.96);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.globe-legend {
+  position: absolute;
+  z-index: 6;
+  right: clamp(1.5rem, 4vw, 4rem);
+  bottom: 2.35rem;
+  display: flex;
+  gap: 1rem;
+  color: rgba(230, 242, 247, 0.54);
+  font-size: 0.56rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  pointer-events: none;
+  transition: opacity 250ms ease;
+}
+
+.globe-legend span {
+  display: flex;
+  align-items: center;
+  gap: 0.42rem;
+}
+
+.globe-legend i {
+  width: 0.44rem;
+  height: 0.44rem;
+  border-radius: 50%;
+  background: #8e979d;
+}
+
+.globe-legend i.live {
+  background: #70f7e1;
+  box-shadow: 0 0 12px rgba(112, 247, 225, 0.64);
+}
+
+.country-open .globe-legend {
+  opacity: 0;
 }
 
 .globe-instruction {
@@ -1591,6 +1683,14 @@ select:focus-visible {
   .pilot-status {
     padding: 0.55rem 0.7rem;
     font-size: 0.5rem;
+  }
+
+  .globe-legend {
+    right: 1rem;
+    bottom: 1rem;
+    flex-direction: column;
+    gap: 0.45rem;
+    font-size: 0.48rem;
   }
 
   .globe-stage,

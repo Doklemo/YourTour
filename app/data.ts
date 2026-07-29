@@ -1662,6 +1662,486 @@ export const countries: Country[] = [
       },
     ],
   },
+  {
+    id: "portugal",
+    name: "Portugal",
+    code: "PT",
+    isoA3: "PRT",
+    isoA2: "PT",
+    tagline: "Atlantic light, tiled cities & island trails",
+    longitude: -8.2,
+    latitude: 39.6,
+    language: "Portuguese",
+    currency: "Euro (EUR)",
+    mainAirport: "Lisbon (LIS) or Porto (OPO)",
+    entryNote:
+      "Check current Schengen entry and visa requirements for your passport before booking.",
+    healthNote:
+      "Travel insurance is recommended, especially for island hikes and outdoor activities.",
+    connectivity: "Fast mobile data, local SIMs and eSIMs are widely available.",
+    destinations: [
+      {
+        id: "lisbon",
+        countryId: "portugal",
+        name: "Lisbon",
+        region: "Lisbon",
+        eyebrow: "Hillside capital",
+        description:
+          "Tiled streets, river light, neighbourhood cafés and viewpoints above the Tagus.",
+        story:
+          "Lisbon rewards travellers who slow down between its hills. Pair the historic centre with Belém, a neighbourhood evening and a day trip only if your schedule leaves room to wander.",
+        image:
+          "https://images.unsplash.com/photo-1555881400-74d7acaacd8b?auto=format&fit=crop&w=1400&q=85",
+        bestTime: "Mar — Jun",
+        duration: "3–5 days",
+        rating: "4.8",
+        dailyCost: 180000,
+        travelCost: 1450000,
+        activities: ["Alfama walk", "Belém morning", "Tagus sunset"],
+      },
+      {
+        id: "porto",
+        countryId: "portugal",
+        name: "Porto",
+        region: "Northern Portugal",
+        eyebrow: "Riverside character",
+        description:
+          "Steep lanes, blue-tiled halls and golden evenings beside the Douro.",
+        story:
+          "Porto is compact but layered. Cross the river for cellar visits, explore beyond Ribeira and leave time for a rail or boat journey into the Douro Valley.",
+        image:
+          "https://images.unsplash.com/photo-1555881400-69f1f1b6c021?auto=format&fit=crop&w=1400&q=85",
+        bestTime: "Apr — Oct",
+        duration: "3–5 days",
+        rating: "4.8",
+        dailyCost: 165000,
+        travelCost: 1510000,
+        activities: ["Ribeira evening", "Douro day trip", "Tile architecture"],
+      },
+      {
+        id: "madeira",
+        countryId: "portugal",
+        name: "Madeira",
+        region: "Madeira",
+        eyebrow: "Island adventure",
+        description:
+          "Volcanic peaks, levada trails and dramatic Atlantic viewpoints.",
+        story:
+          "Madeira combines comfortable island stays with serious mountain terrain. Weather changes quickly at altitude, so build flexibility into hiking days and use local guidance for exposed routes.",
+        image:
+          "https://images.unsplash.com/photo-1570222094114-d054a817e56b?auto=format&fit=crop&w=1400&q=85",
+        bestTime: "Apr — Oct",
+        duration: "5–7 days",
+        rating: "4.9",
+        dailyCost: 195000,
+        travelCost: 1680000,
+        activities: ["Levada hike", "Pico sunrise", "Funchal market"],
+      },
+      {
+        id: "algarve",
+        countryId: "portugal",
+        name: "The Algarve",
+        region: "Southern Portugal",
+        eyebrow: "Atlantic coast",
+        description:
+          "Honey-coloured cliffs, sea caves and quieter fishing towns beyond the resorts.",
+        story:
+          "The Algarve is best explored as a coastline rather than one beach. Early boat trips, cliff walks and smaller inland towns make a more balanced journey.",
+        image:
+          "https://images.unsplash.com/photo-1525968561557-b3d3c823fee2?auto=format&fit=crop&w=1400&q=85",
+        bestTime: "May — Oct",
+        duration: "4–6 days",
+        rating: "4.8",
+        dailyCost: 185000,
+        travelCost: 1530000,
+        activities: ["Coastal trail", "Sea-cave boat", "Old-town dinner"],
+      },
+    ],
+  },
+  {
+    id: "turkiye",
+    name: "Türkiye",
+    code: "TR",
+    isoA3: "TUR",
+    isoA2: "TR",
+    tagline: "Ancient routes, layered cities & surreal valleys",
+    longitude: 35.2,
+    latitude: 39,
+    language: "Turkish",
+    currency: "Turkish lira (TRY)",
+    mainAirport: "Istanbul (IST) or Sabiha Gökçen (SAW)",
+    entryNote:
+      "Confirm Türkiye’s current visa or e-visa rules for your nationality before travel.",
+    healthNote:
+      "Carry travel insurance and prepare for heat and uneven terrain at archaeological sites.",
+    connectivity: "Local SIMs and eSIMs are easy to arrange in major gateways.",
+    destinations: [
+      {
+        id: "istanbul",
+        countryId: "turkiye",
+        name: "Istanbul",
+        region: "Marmara",
+        eyebrow: "Two-continent city",
+        description:
+          "Domes, ferries, bazaars and neighbourhood life across Europe and Asia.",
+        story:
+          "Istanbul becomes manageable when divided by neighbourhood and shoreline. Combine the historic peninsula with a Bosphorus crossing and time on the Asian side.",
+        image:
+          "https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=1400&q=85",
+        bestTime: "Apr — Jun",
+        duration: "4–6 days",
+        rating: "4.9",
+        dailyCost: 150000,
+        travelCost: 1250000,
+        activities: ["Old city walk", "Bosphorus ferry", "Kadıköy food trail"],
+      },
+      {
+        id: "cappadocia",
+        countryId: "turkiye",
+        name: "Cappadocia",
+        region: "Central Anatolia",
+        eyebrow: "Surreal landscape",
+        description:
+          "Rock-cut valleys, cave settlements and sunrise skies filled with balloons.",
+        story:
+          "Cappadocia is more than its famous sunrise. Guided valley walks and underground cities reveal the landscape’s human history; balloon flights always depend on safe weather.",
+        image:
+          "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=1400&q=85",
+        bestTime: "Apr — Jun",
+        duration: "3–4 days",
+        rating: "4.9",
+        dailyCost: 175000,
+        travelCost: 1390000,
+        activities: ["Valley hike", "Underground city", "Sunrise viewpoint"],
+      },
+      {
+        id: "ephesus",
+        countryId: "turkiye",
+        name: "Ephesus",
+        region: "İzmir Province",
+        eyebrow: "Classical world",
+        description:
+          "Monumental streets and remarkably preserved ruins near the Aegean coast.",
+        story:
+          "Ephesus is most rewarding with an early start and a guide who can bring the ancient city’s civic and domestic life into focus.",
+        image:
+          "https://images.unsplash.com/photo-1602001375424-21bcd81a7f70?auto=format&fit=crop&w=1400&q=85",
+        bestTime: "Apr — May",
+        duration: "2–3 days",
+        rating: "4.8",
+        dailyCost: 130000,
+        travelCost: 1380000,
+        activities: ["Ancient city tour", "Terrace houses", "Şirince visit"],
+      },
+      {
+        id: "antalya",
+        countryId: "turkiye",
+        name: "Antalya",
+        region: "Mediterranean Coast",
+        eyebrow: "Coast & antiquity",
+        description:
+          "Turquoise coves, old-town lanes and ancient theatres beside the sea.",
+        story:
+          "Antalya works as both a city break and a base for the wider coast. Balance beach time with Kaleiçi and one carefully chosen archaeological day trip.",
+        image:
+          "https://images.unsplash.com/photo-1602001375424-21bcd81a7f70?auto=format&fit=crop&w=1400&q=85",
+        bestTime: "Apr — Jun",
+        duration: "4–6 days",
+        rating: "4.7",
+        dailyCost: 145000,
+        travelCost: 1350000,
+        activities: ["Kaleiçi walk", "Coastal boat", "Aspendos day trip"],
+      },
+    ],
+  },
+  {
+    id: "tanzania",
+    name: "Tanzania",
+    code: "TZ",
+    isoA3: "TZA",
+    isoA2: "TZ",
+    tagline: "Great migrations, volcanic heights & island calm",
+    longitude: 34.9,
+    latitude: -6.4,
+    language: "Swahili and English",
+    currency: "Tanzanian shilling (TZS)",
+    mainAirport: "Dar es Salaam (DAR), Kilimanjaro (JRO) or Zanzibar (ZNZ)",
+    entryNote:
+      "Check current visa, passport and onward-travel requirements for your nationality.",
+    healthNote:
+      "Seek current advice on malaria, yellow fever documentation and altitude before travel.",
+    connectivity: "Local SIMs are widely available; coverage is limited in remote parks.",
+    destinations: [
+      {
+        id: "serengeti",
+        countryId: "tanzania",
+        name: "Serengeti",
+        region: "Northern Tanzania",
+        eyebrow: "Wildlife epic",
+        description:
+          "Immense plains, big-cat country and seasonal wildlife movements on a dramatic scale.",
+        story:
+          "The Serengeti changes with the seasons. Choose the park region and camp around the wildlife pattern you hope to see, while allowing enough time for unhurried drives.",
+        image:
+          "https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=1400&q=85",
+        bestTime: "Jun — Oct",
+        duration: "4–6 days",
+        rating: "4.9",
+        dailyCost: 390000,
+        travelCost: 1180000,
+        activities: ["Guided game drives", "Sunrise safari", "Conservation talk"],
+      },
+      {
+        id: "zanzibar",
+        countryId: "tanzania",
+        name: "Zanzibar",
+        region: "Zanzibar Archipelago",
+        eyebrow: "Indian Ocean",
+        description:
+          "Coral beaches, spice history and the layered lanes of Stone Town.",
+        story:
+          "Zanzibar is strongest when beach time is paired with its cultural context. Stay in Stone Town before moving to the coast, and choose marine activities with responsible operators.",
+        image:
+          "https://images.unsplash.com/photo-1586861635167-e5223aadc9fe?auto=format&fit=crop&w=1400&q=85",
+        bestTime: "Jun — Oct",
+        duration: "5–8 days",
+        rating: "4.8",
+        dailyCost: 205000,
+        travelCost: 1050000,
+        activities: ["Stone Town walk", "Spice farm", "Reef day"],
+      },
+      {
+        id: "kilimanjaro",
+        countryId: "tanzania",
+        name: "Mount Kilimanjaro",
+        region: "Kilimanjaro",
+        eyebrow: "High-altitude trek",
+        description:
+          "A multi-day ascent through rainforest, alpine desert and glacial summit terrain.",
+        story:
+          "Kilimanjaro requires preparation, acclimatisation and a licensed guiding team. A longer route generally provides a better adjustment to altitude than a rushed itinerary.",
+        image:
+          "https://images.unsplash.com/photo-1609198092458-38a293c7ac4b?auto=format&fit=crop&w=1400&q=85",
+        bestTime: "Jan — Mar",
+        duration: "7–10 days",
+        rating: "4.9",
+        dailyCost: 420000,
+        travelCost: 1200000,
+        activities: ["Guided ascent", "Acclimatisation", "Moshi recovery"],
+      },
+      {
+        id: "ngorongoro",
+        countryId: "tanzania",
+        name: "Ngorongoro",
+        region: "Arusha Region",
+        eyebrow: "Crater wilderness",
+        description:
+          "A vast volcanic caldera sheltering dense wildlife and sweeping highland views.",
+        story:
+          "Ngorongoro works beautifully as part of a northern circuit. Early descent times reduce congestion, while highland stays add cultural and landscape context.",
+        image:
+          "https://images.unsplash.com/photo-1535338454770-8be927b5a00b?auto=format&fit=crop&w=1400&q=85",
+        bestTime: "Jun — Oct",
+        duration: "2–3 days",
+        rating: "4.9",
+        dailyCost: 365000,
+        travelCost: 1160000,
+        activities: ["Crater drive", "Highland viewpoint", "Local guide"],
+      },
+    ],
+  },
+  {
+    id: "south-korea",
+    name: "South Korea",
+    code: "KR",
+    isoA3: "KOR",
+    isoA2: "KR",
+    tagline: "Night markets, mountain temples & island horizons",
+    longitude: 127.8,
+    latitude: 36.4,
+    language: "Korean",
+    currency: "South Korean won (KRW)",
+    mainAirport: "Seoul Incheon (ICN)",
+    entryNote:
+      "Check current visa or electronic travel-authorisation rules for your passport.",
+    healthNote:
+      "Travel insurance is recommended; seasonal air quality may affect sensitive travellers.",
+    connectivity: "Excellent public Wi-Fi, local SIMs and eSIM coverage nationwide.",
+    destinations: [
+      {
+        id: "seoul",
+        countryId: "south-korea",
+        name: "Seoul",
+        region: "Seoul",
+        eyebrow: "Future meets tradition",
+        description:
+          "Royal palaces, design districts, mountain trails and food streets that run late.",
+        story:
+          "Seoul is best planned by neighbourhood. Pair a palace morning with nearby historic lanes, then use the city’s excellent metro for a contrasting contemporary district.",
+        image:
+          "https://images.unsplash.com/photo-1538485399081-7c8974e37e18?auto=format&fit=crop&w=1400&q=85",
+        bestTime: "Apr — May",
+        duration: "4–6 days",
+        rating: "4.9",
+        dailyCost: 190000,
+        travelCost: 1880000,
+        activities: ["Palace circuit", "Market dinner", "Han River evening"],
+      },
+      {
+        id: "busan",
+        countryId: "south-korea",
+        name: "Busan",
+        region: "Busan",
+        eyebrow: "Coastal city",
+        description:
+          "Beaches, hillside neighbourhoods, seafood markets and temples above the sea.",
+        story:
+          "Busan has several centres rather than one. Group the coast, markets and hillside communities into separate days to avoid spending the trip in transit.",
+        image:
+          "https://images.unsplash.com/photo-1578469645742-46cae010e5d4?auto=format&fit=crop&w=1400&q=85",
+        bestTime: "May — Oct",
+        duration: "3–5 days",
+        rating: "4.8",
+        dailyCost: 165000,
+        travelCost: 1920000,
+        activities: ["Haedong temple", "Seafood market", "Coastal train"],
+      },
+      {
+        id: "jeju",
+        countryId: "south-korea",
+        name: "Jeju Island",
+        region: "Jeju",
+        eyebrow: "Volcanic island",
+        description:
+          "Lava coastlines, waterfalls, forest paths and Korea’s highest mountain.",
+        story:
+          "Jeju’s sights are spread across the island. Choose a coast as a base, check trail conditions and allow weather flexibility for Hallasan.",
+        image:
+          "https://images.unsplash.com/photo-1578469645742-46cae010e5d4?auto=format&fit=crop&w=1400&q=85",
+        bestTime: "Apr — Jun",
+        duration: "4–6 days",
+        rating: "4.8",
+        dailyCost: 180000,
+        travelCost: 1990000,
+        activities: ["Hallasan trail", "Olle walk", "Waterfall circuit"],
+      },
+      {
+        id: "gyeongju",
+        countryId: "south-korea",
+        name: "Gyeongju",
+        region: "North Gyeongsang",
+        eyebrow: "Ancient capital",
+        description:
+          "Royal tombs, temple landscapes and centuries of Silla history.",
+        story:
+          "Gyeongju’s heritage is woven into the modern city. A bicycle or guided route connects central tombs, museums and evening-lit historic areas.",
+        image:
+          "https://images.unsplash.com/photo-1538669715315-155098f0fb1d?auto=format&fit=crop&w=1400&q=85",
+        bestTime: "Apr — May",
+        duration: "2–3 days",
+        rating: "4.8",
+        dailyCost: 145000,
+        travelCost: 1910000,
+        activities: ["Tumuli park", "Bulguksa visit", "Night heritage walk"],
+      },
+    ],
+  },
+  {
+    id: "new-zealand",
+    name: "New Zealand",
+    code: "NZ",
+    isoA3: "NZL",
+    isoA2: "NZ",
+    tagline: "Fiords, geothermal valleys & cinematic roads",
+    longitude: 172.5,
+    latitude: -41.2,
+    language: "English and Māori",
+    currency: "New Zealand dollar (NZD)",
+    mainAirport: "Auckland (AKL) or Christchurch (CHC)",
+    entryNote:
+      "Check current visa or NZeTA rules and onward-travel requirements before departure.",
+    healthNote:
+      "Travel insurance is strongly recommended for hiking, driving and adventure activities.",
+    connectivity: "Reliable in towns and cities; coverage can be limited on remote roads and trails.",
+    destinations: [
+      {
+        id: "auckland",
+        countryId: "new-zealand",
+        name: "Auckland",
+        region: "North Island",
+        eyebrow: "Harbour gateway",
+        description:
+          "Volcanic viewpoints, island vineyards and a city shaped by two harbours.",
+        story:
+          "Auckland makes a flexible arrival point. Use ferries to reach islands and waterfront neighbourhoods, then continue south once you have adjusted to the journey.",
+        image:
+          "https://images.unsplash.com/photo-1507699622108-4be3abd695ad?auto=format&fit=crop&w=1400&q=85",
+        bestTime: "Nov — Apr",
+        duration: "3–4 days",
+        rating: "4.7",
+        dailyCost: 245000,
+        travelCost: 2450000,
+        activities: ["Harbour ferry", "Volcanic summit", "Waiheke day"],
+      },
+      {
+        id: "rotorua",
+        countryId: "new-zealand",
+        name: "Rotorua",
+        region: "Bay of Plenty",
+        eyebrow: "Geothermal heart",
+        description:
+          "Steaming valleys, forest trails and Māori cultural experiences.",
+        story:
+          "Rotorua brings landscape and living culture together. Choose community-led cultural experiences and balance geothermal sites with the surrounding lakes and forest.",
+        image:
+          "https://images.unsplash.com/photo-1469521669194-babb45599def?auto=format&fit=crop&w=1400&q=85",
+        bestTime: "Nov — Apr",
+        duration: "3–4 days",
+        rating: "4.8",
+        dailyCost: 230000,
+        travelCost: 2490000,
+        activities: ["Geothermal valley", "Cultural evening", "Redwoods trail"],
+      },
+      {
+        id: "queenstown",
+        countryId: "new-zealand",
+        name: "Queenstown",
+        region: "Otago",
+        eyebrow: "Alpine energy",
+        description:
+          "A lakeside mountain base for scenic roads, hikes and carefully chosen adventures.",
+        story:
+          "Queenstown can be energetic or unhurried. Reserve weather-dependent activities early, but leave space for lakeside walks and a day exploring nearby valleys.",
+        image:
+          "https://images.unsplash.com/photo-1507699622108-4be3abd695ad?auto=format&fit=crop&w=1400&q=85",
+        bestTime: "Dec — Mar",
+        duration: "4–6 days",
+        rating: "4.9",
+        dailyCost: 285000,
+        travelCost: 2570000,
+        activities: ["Lake cruise", "Alpine hike", "Glenorchy drive"],
+      },
+      {
+        id: "milford-sound",
+        countryId: "new-zealand",
+        name: "Milford Sound",
+        region: "Fiordland",
+        eyebrow: "Fiord wilderness",
+        description:
+          "Rain-fed waterfalls, sheer mountain walls and dark water deep in Fiordland.",
+        story:
+          "Milford Sound is a full journey, not a quick stop. Stay nearby where possible, prepare for rain and choose a smaller cruise or guided paddle for a quieter view of the fiord.",
+        image:
+          "https://images.unsplash.com/photo-1469521669194-babb45599def?auto=format&fit=crop&w=1400&q=85",
+        bestTime: "Nov — Mar",
+        duration: "2–3 days",
+        rating: "4.9",
+        dailyCost: 275000,
+        travelCost: 2590000,
+        activities: ["Fiord cruise", "Rainforest walk", "Scenic road"],
+      },
+    ],
+  },
 ];
 
 export const countriesByIso = new Map(

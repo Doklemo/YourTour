@@ -32,6 +32,10 @@ const currencies = {
   EGP: { label: "Egyptian pound", rate: 0.031 },
   IDR: { label: "Indonesian rupiah", rate: 10.7 },
   MXN: { label: "Mexican peso", rate: 0.0118 },
+  TRY: { label: "Turkish lira", rate: 0.028 },
+  TZS: { label: "Tanzanian shilling", rate: 1.7 },
+  KRW: { label: "South Korean won", rate: 0.89 },
+  NZD: { label: "New Zealand dollar", rate: 0.00105 },
 } as const;
 
 type CurrencyCode = keyof typeof currencies;
@@ -66,6 +70,8 @@ const popularCities: Record<string, string[]> = {
   GR: ["Athens", "Thessaloniki", "Heraklion", "Santorini"],
   TH: ["Bangkok", "Chiang Mai", "Phuket", "Krabi"],
   TZ: ["Dar es Salaam", "Arusha", "Zanzibar City"],
+  TR: ["Istanbul", "Ankara", "Izmir", "Antalya"],
+  KR: ["Seoul", "Busan", "Incheon", "Daegu", "Jeju City"],
   RW: ["Kigali"],
   SN: ["Dakar"],
   CI: ["Abidjan", "Yamoussoukro"],

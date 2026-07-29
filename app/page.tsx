@@ -16,12 +16,12 @@ const Globe = dynamic<GlobeProps>(() => import("react-globe.gl"), {
 });
 
 const backdropDestinations = [
-  destinations.find((item) => item.id === "barcelona"),
-  destinations.find((item) => item.id === "cairo-giza"),
-  destinations.find((item) => item.id === "bali"),
-  destinations.find((item) => item.id === "sydney"),
+  destinations.find((item) => item.id === "lisbon"),
+  destinations.find((item) => item.id === "cappadocia"),
+  destinations.find((item) => item.id === "serengeti"),
+  destinations.find((item) => item.id === "seoul"),
+  destinations.find((item) => item.id === "queenstown"),
   destinations.find((item) => item.id === "obudu"),
-  destinations.find((item) => item.id === "mexico-city"),
 ].filter(Boolean);
 
 type CountryFeature = {
@@ -157,7 +157,7 @@ export default function Home() {
 
     if (!country) {
       setNotice(
-        `${feature.properties.ADMIN} is mapped, but its travel collection is still being curated. Try Nigeria, Italy or Japan.`,
+        `${feature.properties.ADMIN} is coming soon. Countries glowing teal are ready to explore.`,
       );
       window.setTimeout(() => setNotice(null), 4200);
       return;
@@ -243,39 +243,74 @@ export default function Home() {
           polygonLabel={(polygon) => {
             const feature = polygon as CountryFeature;
             const isLive = countriesByIso.has(feature.properties.ADM0_A3);
-            return `${feature.properties.ADMIN}${isLive ? " · Explore" : ""}`;
+            return `
+              <div class="globe-tooltip ${isLive ? "live" : "soon"}">
+                <span class="globe-tooltip-dot"></span>
+                <span>
+                  <small>${isLive ? "Available now" : "Coming soon"}</small>
+                  <strong>${feature.properties.ADMIN}</strong>
+                  <em>${isLive ? "Click to explore" : "Collection in progress"}</em>
+                </span>
+              </div>
+            `;
           }}
           polygonCapColor={(polygon) => {
             const iso = (polygon as CountryFeature).properties.ADM0_A3;
-            if (selectedCountry?.isoA3 === iso) return "rgba(255, 95, 122, .42)";
-            if (hoveredIso === iso) return "rgba(103, 215, 255, .24)";
-            return "rgba(255, 255, 255, .006)";
+            const isLive = countriesByIso.has(iso);
+            if (selectedCountry?.isoA3 === iso) return "rgba(255, 95, 122, .52)";
+            if (hoveredIso === iso && isLive) return "rgba(73, 235, 215, .5)";
+            if (hoveredIso === iso) return "rgba(150, 158, 166, .22)";
+            return isLive
+              ? "rgba(45, 196, 190, .24)"
+              : "rgba(103, 111, 119, .15)";
           }}
-          polygonSideColor={() => "rgba(38, 103, 151, .08)"}
+          polygonSideColor={(polygon) =>
+            countriesByIso.has(
+              (polygon as CountryFeature).properties.ADM0_A3,
+            )
+              ? "rgba(30, 184, 178, .16)"
+              : "rgba(72, 78, 84, .08)"
+          }
           polygonStrokeColor={(polygon) => {
             const iso = (polygon as CountryFeature).properties.ADM0_A3;
             return countriesByIso.has(iso)
-              ? "rgba(121, 231, 255, .82)"
-              : "rgba(205, 235, 255, .32)";
+              ? "rgba(112, 247, 225, .92)"
+              : "rgba(172, 179, 184, .22)";
           }}
           polygonAltitude={(polygon) => {
             const iso = (polygon as CountryFeature).properties.ADM0_A3;
-            if (selectedCountry?.isoA3 === iso) return 0.016;
-            if (hoveredIso === iso) return 0.01;
-            return 0.003;
+            const isLive = countriesByIso.has(iso);
+            if (selectedCountry?.isoA3 === iso) return 0.022;
+            if (hoveredIso === iso && isLive) return 0.018;
+            if (hoveredIso === iso) return 0.004;
+            return isLive ? 0.007 : 0.002;
           }}
           polygonTransitionDuration={280}
           onPolygonHover={(polygon) => {
-            setHoveredIso(
-              polygon
-                ? (polygon as CountryFeature).properties.ADM0_A3
-                : null,
-            );
+            const iso = polygon
+              ? (polygon as CountryFeature).properties.ADM0_A3
+              : null;
+            setHoveredIso(iso);
+            const instance = globeRef.current;
+            if (instance && !selectedCountry) {
+              instance.controls().autoRotate =
+                !iso || !countriesByIso.has(iso);
+            }
           }}
           onPolygonClick={(polygon) =>
             selectCountry(polygon as CountryFeature)
           }
-          showPointerCursor={(objectType) => objectType === "polygon"}
+          showPointerCursor={(object) => {
+            const pointerObject = object as {
+              type?: string;
+              data?: CountryFeature;
+            };
+            return (
+              pointerObject.type === "polygon" &&
+              !!pointerObject.data &&
+              countriesByIso.has(pointerObject.data.properties.ADM0_A3)
+            );
+          }}
           onGlobeReady={onGlobeReady}
         />
       </div>
@@ -288,6 +323,11 @@ export default function Home() {
           <strong>Drag to explore</strong>
           Hover to identify · Click a country
         </span>
+      </div>
+
+      <div className="globe-legend" aria-label="Map availability">
+        <span><i className="live" />Available to explore</span>
+        <span><i />Coming soon</span>
       </div>
 
       {notice ? (
