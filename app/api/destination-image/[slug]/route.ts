@@ -4,6 +4,7 @@ import {
   type DestinationTheme,
   type ExtraDestinationSeed,
 } from "../../../extra-destinations";
+import { countries } from "../../../data";
 
 const countrySearchNames: Record<string, string> = {
   nigeria: "Nigeria",
@@ -53,15 +54,115 @@ for (const [countryId, seeds] of Object.entries(extraDestinationSeeds)) {
   }
 }
 
+const inferTheme = (eyebrow: string): DestinationTheme => {
+  const value = eyebrow.toLowerCase();
+  if (/wildlife|safari/.test(value)) return "wildlife";
+  if (/desert|oasis/.test(value)) return "desert";
+  if (/island/.test(value)) return "island";
+  if (/coast|beach|sea|river/.test(value)) return "coast";
+  if (/mountain|highland|alpine|volcan/.test(value)) return "mountain";
+  if (/heritage|history|ancient|temple|culture/.test(value)) return "heritage";
+  if (/nature|forest|lake|landscape/.test(value)) return "nature";
+  return "city";
+};
+
+for (const country of countries) {
+  for (const destination of country.destinations) {
+    imageDestinations.set(destination.id, {
+      id: destination.id,
+      name: destination.name,
+      region: destination.region,
+      theme:
+        imageDestinations.get(destination.id)?.theme ??
+        inferTheme(destination.eyebrow),
+      country: country.name,
+    });
+  }
+}
+
 type CommonsPage = {
+  index?: number;
   title?: string;
+  pageimage?: string;
   thumbnail?: {
     source?: string;
   };
+  imageinfo?: Array<{
+    width?: number;
+    height?: number;
+    mime?: string;
+    thumburl?: string;
+    url?: string;
+    extmetadata?: Record<string, { value?: string }>;
+  }>;
 };
 
 const unsuitablePage = /(disambiguation|list of|flag|map|administrative division)/i;
-const unsuitableImage = /(BMNG|location_map|locator|flag|coat_of_arms|logo|\.svg\/)/i;
+const unsuitableImage =
+  /(BMNG|location[_ -]?map|locator|flag|coat[_ -]?of[_ -]?arms|logo|montage|collage|composite|contact[_ -]?sheet|photo[_ -]?grid|image[_ -]?grid|gallery|multiple[_ -]?views?|panels?|comparison|before[_ -]?and[_ -]?after|diagram|infographic|annotated|poster|brochure|\.svg(?:\/|$)|\.pdf(?:\/|$)|\.djvu(?:\/|$))/i;
+
+const imageOverrides: Record<string, string> = {
+  "douro-valley":
+    "https://commons.wikimedia.org/wiki/Special:Redirect/file/The_Douro_Valley_vineyards.jpg?width=1400",
+};
+
+const stripMarkup = (value = "") =>
+  value
+    .replace(/<[^>]*>/g, " ")
+    .replace(/&[a-z]+;/gi, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+
+const normalizedWords = (value: string) =>
+  value
+    .normalize("NFD")
+    .replace(/\p{Diacritic}/gu, "")
+    .toLowerCase()
+    .match(/[a-z0-9]+/g) ?? [];
+
+const matchesDestination = (title: string, destinationName: string) => {
+  const ignoredWords = new Set([
+    "the",
+    "and",
+    "city",
+    "island",
+    "islands",
+    "valley",
+    "national",
+    "park",
+    "region",
+  ]);
+  const titleWords = new Set(normalizedWords(title));
+  const destinationWords = normalizedWords(destinationName).filter(
+    (word) => word.length > 3 && !ignoredWords.has(word),
+  );
+
+  return (
+    destinationWords.length === 0 ||
+    destinationWords.some((word) => titleWords.has(word))
+  );
+};
+
+const isSinglePhotograph = (page: CommonsPage) => {
+  const info = page.imageinfo?.[0];
+  const metadataText = Object.values(info?.extmetadata ?? {})
+    .map((entry) => stripMarkup(entry.value))
+    .join(" ");
+  const inspectionText = `${page.title ?? ""} ${metadataText}`;
+  const width = info?.width ?? 0;
+  const height = info?.height ?? 0;
+  const ratio = height ? width / height : 0;
+
+  return (
+    !!info &&
+    info.mime === "image/jpeg" &&
+    width >= 900 &&
+    height >= 500 &&
+    ratio >= 1.15 &&
+    ratio <= 2.35 &&
+    !unsuitableImage.test(inspectionText)
+  );
+};
 
 const pageTitleOverrides: Record<string, string> = {
   "gurara-falls": "Gurara Falls",
@@ -146,6 +247,17 @@ export async function GET(
   }
 
   try {
+    const imageOverride = imageOverrides[destination.id];
+    if (imageOverride) {
+      return new Response(null, {
+        status: 307,
+        headers: {
+          Location: imageOverride,
+          "Cache-Control": "public, max-age=2592000, s-maxage=31536000",
+        },
+      });
+    }
+
     const primaryName =
       destination.name.split("&").at(-1)?.trim() ?? destination.name;
     const directTitle = pageTitleOverrides[destination.id] ?? primaryName;
@@ -154,7 +266,7 @@ export async function GET(
       titles: directTitle,
       redirects: "1",
       prop: "pageimages",
-      piprop: "thumbnail",
+      piprop: "name|thumbnail",
       pithumbsize: "1400",
       format: "json",
       origin: "*",
@@ -184,7 +296,9 @@ export async function GET(
       if (
         candidate &&
         /\.(jpe?g|png|webp)$/i.test(candidate) &&
-        !unsuitableImage.test(candidate)
+        !unsuitableImage.test(
+          `${candidate} ${directPage?.pageimage ?? ""}`,
+        )
       ) {
         imageUrl = candidate;
       }
@@ -197,23 +311,24 @@ export async function GET(
           ? "tourism heritage"
           : "landscape travel";
     const searches = [
-      `intitle:"${destination.name}" ${destination.country} ${landscapeHint}`,
-      `"${destination.name}" ${destination.region} ${destination.country} ${landscapeHint}`,
+      `"${destination.name}" ${destination.country} ${landscapeHint}`,
+      `"${primaryName}" ${destination.region} ${destination.country}`,
     ];
     for (const search of imageUrl ? [] : searches) {
       const parameters = new URLSearchParams({
         action: "query",
         generator: "search",
         gsrsearch: search,
-        gsrlimit: "8",
-        prop: "pageimages",
-        piprop: "thumbnail",
-        pithumbsize: "1400",
+        gsrnamespace: "6",
+        gsrlimit: "20",
+        prop: "imageinfo",
+        iiprop: "url|size|mime",
+        iiurlwidth: "1400",
         format: "json",
         origin: "*",
       });
       const response = await fetch(
-        `https://en.wikipedia.org/w/api.php?${parameters.toString()}`,
+        `https://commons.wikimedia.org/w/api.php?${parameters.toString()}`,
         {
           headers: {
             "User-Agent": "YourTour/1.0 (destination imagery)",
@@ -230,16 +345,22 @@ export async function GET(
       const payload = (await response.json()) as {
         query?: { pages?: Record<string, CommonsPage> };
       };
-      const pages = Object.values(payload.query?.pages ?? {});
-      const match = pages.find(
-        (page) =>
-          !unsuitablePage.test(page.title ?? "") &&
-          /\.(jpe?g|png|webp)$/i.test(page.thumbnail?.source ?? "") &&
-          !unsuitableImage.test(
-            page.thumbnail?.source ?? "",
-          ),
+      const pages = Object.values(payload.query?.pages ?? {}).sort(
+        (left, right) =>
+          (left.index ?? Number.MAX_SAFE_INTEGER) -
+          (right.index ?? Number.MAX_SAFE_INTEGER),
       );
-      imageUrl = match?.thumbnail?.source;
+      const match = pages.find((page) => {
+        const title = page.title ?? "";
+        return (
+          !unsuitablePage.test(title) &&
+          !unsuitableImage.test(title) &&
+          matchesDestination(title, destination.name) &&
+          isSinglePhotograph(page)
+        );
+      });
+      imageUrl =
+        match?.imageinfo?.[0]?.thumburl ?? match?.imageinfo?.[0]?.url;
       if (imageUrl) break;
     }
 

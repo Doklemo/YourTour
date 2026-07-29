@@ -273,14 +273,21 @@ select:focus-visible {
   }
 }
 
-.scene-tooltip {
+/*
+ * float-tooltip is injected by the globe renderer. Its default style adds the
+ * black rectangle that previously appeared behind our country hover card.
+ */
+.float-tooltip-kap {
   padding: 0 !important;
   border: 0 !important;
   border-radius: 0 !important;
   background: transparent !important;
   box-shadow: none !important;
   color: var(--white) !important;
+  font: inherit !important;
   backdrop-filter: none !important;
+  filter: none !important;
+  overflow: visible !important;
   pointer-events: none;
 }
 

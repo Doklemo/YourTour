@@ -27,10 +27,10 @@ export async function generateMetadata(): Promise<Metadata> {
       url: baseUrl,
       images: [
         {
-          url: new URL("/og.png", baseUrl),
-          width: 1732,
-          height: 908,
-          alt: "YourTour globe, worldwide destinations and vacation planning",
+          url: new URL("/yourtour-social-v2.png", baseUrl),
+          width: 1672,
+          height: 941,
+          alt: "YourTour globe overlooking Portugal and Western Europe",
         },
       ],
     },
@@ -38,7 +38,7 @@ export async function generateMetadata(): Promise<Metadata> {
       card: "summary_large_image",
       title: "YourTour — Explore the world, your way",
       description,
-      images: [new URL("/og.png", baseUrl)],
+      images: [new URL("/yourtour-social-v2.png", baseUrl)],
     },
   };
 }
