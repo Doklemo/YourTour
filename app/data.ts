@@ -1,6 +1,5 @@
 import {
   extraDestinationSeeds,
-  themeImages,
 } from "./extra-destinations";
 
 export type Destination = {
@@ -2195,7 +2194,7 @@ for (const country of countries) {
         }[theme],
         description,
         story: `${name} adds ${description.charAt(0).toLowerCase()}${description.slice(1)} to a wider ${country.name} journey. Allow ${duration} so the experience is not reduced to a rushed stop, and confirm seasonal conditions and locally guided options before you go.`,
-        image: themeImages[theme],
+        image: `/api/destination-image/${id}?v=2`,
         bestTime,
         duration,
         rating: (4.7 + (index % 3) * 0.1).toFixed(1),

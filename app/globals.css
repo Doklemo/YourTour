@@ -293,7 +293,7 @@ select:focus-visible {
   border: 1px solid rgba(162, 174, 181, 0.2);
   border-radius: 0.42rem;
   background: rgba(34, 44, 47, 0.94);
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+  box-shadow: none;
   backdrop-filter: blur(10px);
 }
 
