@@ -2194,7 +2194,7 @@ for (const country of countries) {
         }[theme],
         description,
         story: `${name} adds ${description.charAt(0).toLowerCase()}${description.slice(1)} to a wider ${country.name} journey. Allow ${duration} so the experience is not reduced to a rushed stop, and confirm seasonal conditions and locally guided options before you go.`,
-        image: `/api/destination-image/${id}?v=9`,
+        image: `/api/destination-image/${id}?v=10`,
         bestTime,
         duration,
         rating: (4.7 + (index % 3) * 0.1).toFixed(1),
@@ -2208,7 +2208,7 @@ for (const country of countries) {
 
 for (const country of countries) {
   for (const destination of country.destinations) {
-    destination.image = `/api/destination-image/${destination.id}?v=9`;
+    destination.image = `/api/destination-image/${destination.id}?v=10`;
   }
 }
 

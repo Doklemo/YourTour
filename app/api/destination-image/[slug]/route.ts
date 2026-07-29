@@ -5,6 +5,7 @@ import {
   type ExtraDestinationSeed,
 } from "../../../extra-destinations";
 import { countries } from "../../../data";
+import { destinationImageManifest } from "../../../destination-image-manifest";
 
 const countrySearchNames: Record<string, string> = {
   nigeria: "Nigeria",
@@ -95,7 +96,65 @@ type CommonsPage = {
 
 const unsuitablePage = /(disambiguation|list of|flag|map|administrative division)/i;
 const unsuitableImage =
-  /(BMNG|location[_ -]?map|locator|flag|coat[_ -]?of[_ -]?arms|logo|montage|collage|composite|contact[_ -]?sheet|photo[_ -]?grid|image[_ -]?grid|gallery|multiple[_ -]?views?|panels?|comparison|before[_ -]?and[_ -]?after|diagram|infographic|annotated|poster|brochure|\.svg(?:\/|$)|\.pdf(?:\/|$)|\.djvu(?:\/|$))/i;
+  /(BMNG|location[_ -]?map|locator|flag|coat[_ -]?of[_ -]?arms|logo|montage|collage|composite|contact[_ -]?sheet|photo[_ -]?grid|image[_ -]?grid|gallery|multiple[_ -]?views?|panels?|comparison|before[_ -]?and[_ -]?after|diagram|infographic|annotated|poster|brochure|et[_ -]?al|zoosystematics|taxonomy|holotype|specimen|journal|scientific[_ -]?plate|figure[_ -]?\d+|satellite[_ -]?image|scan|\.svg(?:\/|$)|\.pdf(?:\/|$)|\.djvu(?:\/|$))/i;
+
+const resolvedImageUrls = new Map<string, string>();
+const imageSearchWaiters: Array<() => void> = [];
+let activeImageSearches = 0;
+const maxConcurrentImageSearches = 2;
+
+const wait = (milliseconds: number) =>
+  new Promise((resolve) => setTimeout(resolve, milliseconds));
+
+async function withImageSearchSlot<T>(task: () => Promise<T>) {
+  if (activeImageSearches >= maxConcurrentImageSearches) {
+    await new Promise<void>((resolve) => imageSearchWaiters.push(resolve));
+  }
+
+  activeImageSearches += 1;
+  try {
+    return await task();
+  } finally {
+    activeImageSearches -= 1;
+    imageSearchWaiters.shift()?.();
+  }
+}
+
+async function fetchCommonsPages(parameters: URLSearchParams) {
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    try {
+      const response = await fetch(
+        `https://commons.wikimedia.org/w/api.php?${parameters.toString()}`,
+        {
+          headers: {
+            "User-Agent": "YourTour/1.0 (destination imagery)",
+          },
+          cf: {
+            cacheEverything: true,
+            cacheTtl: 604800,
+          },
+        } as RequestInit,
+      );
+
+      if (response.ok) {
+        const payload = (await response.json()) as {
+          query?: { pages?: Record<string, CommonsPage> };
+        };
+        return Object.values(payload.query?.pages ?? {}).sort(
+          (left, right) =>
+            (left.index ?? Number.MAX_SAFE_INTEGER) -
+            (right.index ?? Number.MAX_SAFE_INTEGER),
+        );
+      }
+    } catch {
+      // A later attempt handles temporary network and parsing failures.
+    }
+
+    await wait(300 + attempt * 450);
+  }
+
+  return [];
+}
 
 const imageOverrides: Record<string, string> = {
   "douro-valley":
@@ -268,11 +327,31 @@ export async function GET(
       });
     }
 
+    const manifestImage = destinationImageManifest[destination.id];
+    if (manifestImage) {
+      return new Response(null, {
+        status: 307,
+        headers: {
+          Location: manifestImage,
+          "Cache-Control": "public, max-age=2592000, s-maxage=31536000",
+        },
+      });
+    }
+
+    const resolvedImageUrl = resolvedImageUrls.get(destination.id);
+    if (resolvedImageUrl) {
+      return new Response(null, {
+        status: 307,
+        headers: {
+          Location: resolvedImageUrl,
+          "Cache-Control": "public, max-age=604800, s-maxage=2592000",
+        },
+      });
+    }
+
     const primaryName =
       destination.name.split("&").at(-1)?.trim() ?? destination.name;
     const directTitle = pageTitleOverrides[destination.id] ?? primaryName;
-    let imageUrl: string | undefined;
-
     const landscapeHint =
       destination.theme === "city"
         ? "city"
@@ -280,61 +359,44 @@ export async function GET(
           ? "tourism heritage"
           : "landscape travel";
     const searches = [
-      `"${directTitle}" ${destination.country} ${landscapeHint}`,
-      `"${destination.name}" ${destination.country} ${landscapeHint}`,
-      `"${primaryName}" ${destination.region} ${destination.country}`,
+      `"${directTitle}" ${destination.country} ${landscapeHint} filetype:bitmap -montage -collage -diagram -map`,
+      `"${destination.name}" ${destination.country} ${landscapeHint} filetype:bitmap -montage -collage -diagram -map`,
+      `"${primaryName}" ${destination.region} ${destination.country} filetype:bitmap -montage -collage -diagram -map`,
     ];
-    for (const search of searches) {
-      const parameters = new URLSearchParams({
-        action: "query",
-        generator: "search",
-        gsrsearch: search,
-        gsrnamespace: "6",
-        gsrlimit: "20",
-        prop: "imageinfo",
-        iiprop: "url|size|mime",
-        iiurlwidth: "1400",
-        format: "json",
-        origin: "*",
-      });
-      const response = await fetch(
-        `https://commons.wikimedia.org/w/api.php?${parameters.toString()}`,
-        {
-          headers: {
-            "User-Agent": "YourTour/1.0 (destination imagery)",
-          },
-          cf: {
-            cacheEverything: true,
-            cacheTtl: 604800,
-          },
-        } as RequestInit,
-      );
+    const imageUrl = await withImageSearchSlot(async () => {
+      for (const search of searches) {
+        const parameters = new URLSearchParams({
+          action: "query",
+          generator: "search",
+          gsrsearch: search,
+          gsrnamespace: "6",
+          gsrlimit: "20",
+          prop: "imageinfo",
+          iiprop: "url|size|mime",
+          iiurlwidth: "1400",
+          format: "json",
+          origin: "*",
+        });
+        const pages = await fetchCommonsPages(parameters);
+        const match = pages.find((page) => {
+          const title = page.title ?? "";
+          return (
+            !unsuitablePage.test(title) &&
+            !unsuitableImage.test(title) &&
+            matchesDestination(title, destination.name) &&
+            isSinglePhotograph(page)
+          );
+        });
+        const candidate =
+          match?.imageinfo?.[0]?.thumburl ?? match?.imageinfo?.[0]?.url;
+        if (candidate) return candidate;
+      }
 
-      if (!response.ok) continue;
-
-      const payload = (await response.json()) as {
-        query?: { pages?: Record<string, CommonsPage> };
-      };
-      const pages = Object.values(payload.query?.pages ?? {}).sort(
-        (left, right) =>
-          (left.index ?? Number.MAX_SAFE_INTEGER) -
-          (right.index ?? Number.MAX_SAFE_INTEGER),
-      );
-      const match = pages.find((page) => {
-        const title = page.title ?? "";
-        return (
-          !unsuitablePage.test(title) &&
-          !unsuitableImage.test(title) &&
-          matchesDestination(title, destination.name) &&
-          isSinglePhotograph(page)
-        );
-      });
-      imageUrl =
-        match?.imageinfo?.[0]?.thumburl ?? match?.imageinfo?.[0]?.url;
-      if (imageUrl) break;
-    }
+      return undefined;
+    });
 
     if (imageUrl) {
+      resolvedImageUrls.set(destination.id, imageUrl);
       return new Response(null, {
         status: 307,
         headers: {
