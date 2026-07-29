@@ -1,3 +1,8 @@
+import {
+  extraDestinationSeeds,
+  themeImages,
+} from "./extra-destinations";
+
 export type Destination = {
   id: string;
   countryId: string;
@@ -2143,6 +2148,64 @@ export const countries: Country[] = [
     ],
   },
 ];
+
+for (const country of countries) {
+  const extras = extraDestinationSeeds[country.id] ?? [];
+  const averageDailyCost = Math.round(
+    country.destinations.reduce(
+      (total, destination) => total + destination.dailyCost,
+      0,
+    ) / country.destinations.length,
+  );
+  const averageTravelCost = Math.round(
+    country.destinations.reduce(
+      (total, destination) => total + destination.travelCost,
+      0,
+    ) / country.destinations.length,
+  );
+
+  country.destinations.push(
+    ...extras.map(
+      (
+        [
+          id,
+          name,
+          region,
+          theme,
+          description,
+          bestTime,
+          duration,
+          activities,
+        ],
+        index,
+      ): Destination => ({
+        id,
+        countryId: country.id,
+        name,
+        region,
+        eyebrow: {
+          city: "City discovery",
+          heritage: "Living heritage",
+          coast: "Coastal escape",
+          mountain: "Highland adventure",
+          wildlife: "Wildlife encounter",
+          desert: "Desert journey",
+          island: "Island escape",
+          nature: "Nature immersion",
+        }[theme],
+        description,
+        story: `${name} adds ${description.charAt(0).toLowerCase()}${description.slice(1)} to a wider ${country.name} journey. Allow ${duration} so the experience is not reduced to a rushed stop, and confirm seasonal conditions and locally guided options before you go.`,
+        image: themeImages[theme],
+        bestTime,
+        duration,
+        rating: (4.7 + (index % 3) * 0.1).toFixed(1),
+        dailyCost: Math.round(averageDailyCost * (0.82 + index * 0.055)),
+        travelCost: averageTravelCost,
+        activities,
+      }),
+    ),
+  );
+}
 
 export const countriesByIso = new Map(
   countries.map((country) => [country.isoA3, country]),

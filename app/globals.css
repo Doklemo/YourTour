@@ -276,10 +276,12 @@ select:focus-visible {
 .scene-tooltip {
   padding: 0 !important;
   border: 0 !important;
-  border-radius: 0.9rem !important;
+  border-radius: 0 !important;
   background: transparent !important;
+  box-shadow: none !important;
   color: var(--white) !important;
-  backdrop-filter: blur(12px);
+  backdrop-filter: none !important;
+  pointer-events: none;
 }
 
 .globe-tooltip {
@@ -288,15 +290,16 @@ select:focus-visible {
   align-items: flex-start;
   gap: 0.65rem;
   padding: 0.72rem 0.82rem;
-  border: 1px solid rgba(162, 174, 181, 0.22);
-  border-radius: 0.85rem;
-  background: rgba(5, 16, 22, 0.9);
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.36);
+  border: 1px solid rgba(162, 174, 181, 0.2);
+  border-radius: 0.42rem;
+  background: rgba(34, 44, 47, 0.94);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+  backdrop-filter: blur(10px);
 }
 
 .globe-tooltip.live {
-  border-color: rgba(112, 247, 225, 0.38);
-  background: rgba(4, 24, 27, 0.92);
+  border-color: rgba(112, 247, 225, 0.3);
+  background: rgba(24, 49, 50, 0.94);
 }
 
 .globe-tooltip-dot {
@@ -588,7 +591,22 @@ select:focus-visible {
   display: grid;
   min-height: 0;
   flex: 1;
+  grid-auto-rows: minmax(8.2rem, 1fr);
   gap: 0.65rem;
+  padding-right: 0.28rem;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scrollbar-color: rgba(121, 231, 255, 0.22) transparent;
+  scrollbar-width: thin;
+}
+
+.drawer-destinations::-webkit-scrollbar {
+  width: 4px;
+}
+
+.drawer-destinations::-webkit-scrollbar-thumb {
+  border-radius: 99px;
+  background: rgba(121, 231, 255, 0.22);
 }
 
 .drawer-card {
@@ -1746,8 +1764,11 @@ select:focus-visible {
   .drawer-destinations {
     grid-auto-columns: minmax(190px, 1fr);
     grid-auto-flow: column;
+    grid-auto-rows: 1fr;
     grid-template-columns: none;
+    padding-right: 0;
     overflow-x: auto;
+    overflow-y: hidden;
     overscroll-behavior-x: contain;
     scrollbar-width: none;
   }
