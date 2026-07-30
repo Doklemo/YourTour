@@ -2,7 +2,13 @@
 
 import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type MutableRefObject,
+} from "react";
 import type { GlobeMethods, GlobeProps } from "react-globe.gl";
 import {
   countries,
@@ -11,9 +17,16 @@ import {
   type Country,
 } from "./data";
 
-const Globe = dynamic<GlobeProps>(() => import("react-globe.gl"), {
-  ssr: false,
-});
+type GlobeWithRefProps = GlobeProps & {
+  ref?: MutableRefObject<GlobeMethods | undefined>;
+};
+
+const Globe = dynamic<GlobeWithRefProps>(
+  () => import("react-globe.gl").then((module) => module.default),
+  {
+    ssr: false,
+  },
+);
 
 const backdropDestinations = [
   destinations.find((item) => item.id === "lisbon"),
@@ -290,7 +303,7 @@ export default function Home() {
             if (hoveredIso === iso) return 0.004;
             return isLive ? 0.007 : 0.002;
           }}
-          polygonTransitionDuration={280}
+          polygonsTransitionDuration={280}
           onPolygonHover={(polygon) => {
             const iso = polygon
               ? (polygon as CountryFeature).properties.ADM0_A3
