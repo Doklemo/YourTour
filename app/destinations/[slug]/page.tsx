@@ -7,11 +7,24 @@ import {
   Dropdown,
   type DropdownOption,
 } from "../../components/Dropdown";
+import majorCityData from "../../major-cities.json";
 
 type OriginCountry = {
   name: string;
   isoA2: string;
   continent: string;
+};
+
+type MajorCity = {
+  name: string;
+  latitude: number;
+  longitude: number;
+  population: number;
+};
+
+type Coordinate = {
+  latitude: number;
+  longitude: number;
 };
 
 type GalleryImage = {
@@ -47,53 +60,52 @@ const currencies = {
 
 type CurrencyCode = keyof typeof currencies;
 
-const popularCities: Record<string, string[]> = {
-  NG: [
-    "Lagos",
-    "Abuja",
-    "Port Harcourt",
-    "Kano",
-    "Enugu",
-    "Ibadan",
-    "Benin City",
-    "Calabar",
-    "Kaduna",
-    "Jos",
-  ],
-  GH: ["Accra", "Kumasi", "Takoradi", "Tamale", "Cape Coast", "Tema"],
-  GB: ["London", "Manchester", "Birmingham", "Edinburgh", "Glasgow"],
-  US: ["New York", "Atlanta", "Los Angeles", "Chicago", "Houston", "Miami"],
-  CA: ["Toronto", "Vancouver", "Montreal", "Calgary", "Ottawa"],
-  FR: ["Paris", "Lyon", "Marseille", "Nice", "Toulouse"],
-  IT: ["Rome", "Milan", "Venice", "Naples", "Florence"],
-  JP: ["Tokyo", "Osaka", "Kyoto", "Fukuoka", "Sapporo"],
-  KE: ["Nairobi", "Mombasa", "Kisumu", "Eldoret"],
-  ZA: ["Johannesburg", "Cape Town", "Durban", "Pretoria"],
-  AE: ["Dubai", "Abu Dhabi", "Sharjah", "Al Ain"],
-  DE: ["Berlin", "Frankfurt", "Munich", "Hamburg"],
-  ES: ["Madrid", "Barcelona", "Valencia", "Seville"],
-  NL: ["Amsterdam", "Rotterdam", "The Hague"],
-  BE: ["Brussels", "Antwerp", "Ghent"],
-  PT: ["Lisbon", "Porto", "Faro"],
-  IE: ["Dublin", "Cork", "Galway"],
-  BR: ["São Paulo", "Rio de Janeiro", "Brasília"],
-  IN: ["Delhi", "Mumbai", "Bengaluru", "Chennai", "Hyderabad"],
-  CN: ["Beijing", "Shanghai", "Guangzhou", "Shenzhen"],
-  AU: ["Sydney", "Melbourne", "Brisbane", "Perth"],
-  NZ: ["Auckland", "Wellington", "Christchurch"],
-  EG: ["Cairo", "Alexandria", "Giza"],
-  ID: ["Jakarta", "Denpasar", "Surabaya", "Yogyakarta"],
-  MX: ["Mexico City", "Guadalajara", "Monterrey", "Cancún"],
-  MA: ["Casablanca", "Marrakesh", "Rabat", "Fes"],
-  GR: ["Athens", "Thessaloniki", "Heraklion", "Santorini"],
-  TH: ["Bangkok", "Chiang Mai", "Phuket", "Krabi"],
-  TZ: ["Dar es Salaam", "Arusha", "Zanzibar City"],
-  TR: ["Istanbul", "Ankara", "Izmir", "Antalya"],
-  KR: ["Seoul", "Busan", "Incheon", "Daegu", "Jeju City"],
-  RW: ["Kigali", "Musanze", "Huye", "Rubavu", "Rusizi"],
-  SN: ["Dakar", "Saint-Louis", "Thiès", "Ziguinchor", "Touba"],
-  CI: ["Abidjan", "Yamoussoukro", "Bouaké", "San-Pédro", "Korhogo"],
+const majorCities = majorCityData as Record<string, MajorCity[]>;
+const lagosCoordinate = { latitude: 6.455, longitude: 3.384 };
+const destinationCoordinateOverrides: Record<string, Coordinate> = {
+  obudu: { latitude: 6.668, longitude: 9.164 },
+  olumo: { latitude: 7.155, longitude: 3.346 },
+  lekki: { latitude: 6.441, longitude: 3.535 },
+  yankari: { latitude: 9.753, longitude: 10.505 },
+  calabar: { latitude: 4.975, longitude: 8.342 },
+  "gurara-falls": { latitude: 9.302, longitude: 7.579 },
+  "kajuru-castle": { latitude: 10.322, longitude: 7.684 },
+  "zuma-rock": { latitude: 9.131, longitude: 7.234 },
+  "gashaka-gumti": { latitude: 6.91, longitude: 11.22 },
+  "idane-hills": { latitude: 7.1, longitude: 5.1 },
 };
+
+function normalizePlaceName(value: string) {
+  return value
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/&/g, "and")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+}
+
+function haversineDistanceKm(from: Coordinate, to: Coordinate) {
+  const earthRadiusKm = 6371;
+  const toRadians = (degrees: number) => (degrees * Math.PI) / 180;
+  const latitudeDelta = toRadians(to.latitude - from.latitude);
+  const longitudeDelta = toRadians(to.longitude - from.longitude);
+  const fromLatitude = toRadians(from.latitude);
+  const toLatitude = toRadians(to.latitude);
+  const value =
+    Math.sin(latitudeDelta / 2) ** 2 +
+    Math.cos(fromLatitude) *
+      Math.cos(toLatitude) *
+      Math.sin(longitudeDelta / 2) ** 2;
+  return earthRadiusKm * 2 * Math.atan2(Math.sqrt(value), Math.sqrt(1 - value));
+}
+
+function formatPopulation(population: number) {
+  if (population >= 1_000_000) {
+    return `${(population / 1_000_000).toFixed(1)}m people`;
+  }
+  return `${Math.round(population / 1_000)}k people`;
+}
 
 function flagFromIso(isoA2: string) {
   if (isoA2.length !== 2) return "🌍";
@@ -244,7 +256,8 @@ export default function DestinationPage() {
   }, []);
 
   const selectedOrigin = origins.find((item) => item.isoA2 === originIso);
-  const citySuggestions = popularCities[originIso] ?? [];
+  const citySuggestions = majorCities[originIso] ?? [];
+  const selectedCity = citySuggestions.find((item) => item.name === city);
   const travellers = adults + children * 0.65;
   const originOptions: DropdownOption<string>[] = origins.map((item) => ({
     value: item.isoA2,
@@ -265,16 +278,26 @@ export default function DestinationPage() {
     meta: item.label,
   }));
   const cityOptions: DropdownOption<string>[] = citySuggestions.map(
-    (cityName) => ({
-      value: cityName,
-      label: cityName,
-      meta: selectedOrigin?.name,
+    (cityItem) => ({
+      value: cityItem.name,
+      label: cityItem.name,
+      meta: `${selectedOrigin?.name ?? originIso} · ${formatPopulation(cityItem.population)}`,
     }),
   );
 
   const breakdown = useMemo(() => {
     if (!destination || !country) {
-      return { transport: 0, stay: 0, food: 0, local: 0, experiences: 0, buffer: 0, total: 0 };
+      return {
+        transport: 0,
+        stay: 0,
+        food: 0,
+        local: 0,
+        experiences: 0,
+        buffer: 0,
+        total: 0,
+        travelDistanceKm: 0,
+        transportMode: "Estimated travel",
+      };
     }
 
     const styleMultiplier: Record<string, number> = {
@@ -282,10 +305,77 @@ export default function DestinationPage() {
       Comfort: 1,
       Premium: 1.68,
     };
-    const transport =
-      destination.travelCost *
-      originMultiplier(selectedOrigin, country.isoA2) *
-      (adults + children * 0.72);
+    const destinationCities = majorCities[country.isoA2] ?? [];
+    const normalizedDestination = normalizePlaceName(destination.name);
+    const normalizedRegion = normalizePlaceName(destination.region);
+    const matchedDestinationCity = destinationCities.find((item) => {
+      const normalizedCity = normalizePlaceName(item.name);
+      return (
+        normalizedDestination === normalizedCity ||
+        normalizedDestination.startsWith(`${normalizedCity} `) ||
+        normalizedRegion === normalizedCity ||
+        normalizedRegion.startsWith(`${normalizedCity} `)
+      );
+    });
+    const destinationCoordinate =
+      destinationCoordinateOverrides[destination.id] ??
+      matchedDestinationCity ?? {
+        latitude: country.latitude,
+        longitude: country.longitude,
+      };
+    const originCoordinate = selectedCity
+      ? {
+          latitude: selectedCity.latitude,
+          longitude: selectedCity.longitude,
+        }
+      : undefined;
+    const travelDistanceKm = originCoordinate
+      ? Math.round(haversineDistanceKm(originCoordinate, destinationCoordinate))
+      : 0;
+    const passengerUnits = adults + children * 0.72;
+    let transportMode = "Estimated return travel";
+    let transport: number;
+
+    if (
+      originCoordinate &&
+      selectedOrigin?.isoA2 === country.isoA2
+    ) {
+      let perPassengerCost: number;
+      if (travelDistanceKm <= 40) {
+        transportMode = "Local road transfer";
+        perPassengerCost = 12_000 + travelDistanceKm * 100;
+      } else if (travelDistanceKm <= 180) {
+        transportMode = "Regional road transfer";
+        perPassengerCost = 18_000 + travelDistanceKm * 120;
+      } else if (travelDistanceKm <= 550) {
+        transportMode = "Intercity road or rail";
+        perPassengerCost = 32_000 + travelDistanceKm * 150;
+      } else {
+        transportMode = "Domestic return flight";
+        perPassengerCost = 70_000 + travelDistanceKm * 135;
+      }
+      const domesticPriceIndex = Math.min(
+        4,
+        Math.max(0.55, destination.dailyCost / 95_000),
+      );
+      transport = perPassengerCost * domesticPriceIndex * passengerUnits;
+    } else {
+      const referenceDistanceKm = haversineDistanceKm(
+        lagosCoordinate,
+        destinationCoordinate,
+      );
+      const routeRatio =
+        originCoordinate && referenceDistanceKm > 0
+          ? travelDistanceKm / referenceDistanceKm
+          : 1;
+      const routeFactor = Math.min(1.65, Math.max(0.65, 0.65 + routeRatio * 0.35));
+      transportMode = "International return flight";
+      transport =
+        destination.travelCost *
+        originMultiplier(selectedOrigin, country.isoA2) *
+        routeFactor *
+        passengerUnits;
+    }
     const dailyBase =
       destination.dailyCost * days * travellers * styleMultiplier[style];
     const stay = dailyBase * 0.45;
@@ -303,6 +393,8 @@ export default function DestinationPage() {
       experiences,
       buffer,
       total: subtotal + buffer,
+      travelDistanceKm,
+      transportMode,
     };
   }, [
     adults,
@@ -310,6 +402,7 @@ export default function DestinationPage() {
     country,
     days,
     destination,
+    selectedCity,
     selectedOrigin,
     style,
     travellers,
@@ -336,7 +429,7 @@ export default function DestinationPage() {
 
   const changeOrigin = (isoA2: string) => {
     setOriginIso(isoA2);
-    setCity(popularCities[isoA2]?.[0] ?? "");
+    setCity(majorCities[isoA2]?.[0]?.name ?? "");
   };
 
   const returnToCountry = () =>
@@ -688,8 +781,16 @@ export default function DestinationPage() {
               </small>
             </div>
             <div className="cost-breakdown">
-              <span>
-                <i>Return travel</i>
+              <span className="route-cost">
+                <i>
+                  Return travel
+                  <small>
+                    {breakdown.transportMode}
+                    {breakdown.travelDistanceKm
+                      ? ` · about ${breakdown.travelDistanceKm.toLocaleString()} km`
+                      : ""}
+                  </small>
+                </i>
                 <strong>{formatMoney(breakdown.transport)}</strong>
               </span>
               <span>
@@ -714,9 +815,19 @@ export default function DestinationPage() {
               </span>
             </div>
             <p className="estimate-note">
-              This is a planning guide—not a live quote. Exchange rates,
-              seasonality, visa charges and flight availability can change the
-              final cost.
+              This is a planning guide—not a live quote. The travel estimate
+              now responds to the selected departure city, approximate
+              straight-line distance and likely travel mode. Road conditions,
+              live fares, seasonality and flight availability can change the
+              final cost. City coordinates use{" "}
+              <a
+                href="https://www.geonames.org/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                GeoNames
+              </a>{" "}
+              data.
             </p>
           </section>
 

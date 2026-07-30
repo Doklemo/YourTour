@@ -1,0 +1,5566 @@
+{
+  "NG": [
+    {
+      "name": "Lagos",
+      "latitude": 6.45407,
+      "longitude": 3.39467,
+      "population": 15388000
+    },
+    {
+      "name": "Kano",
+      "latitude": 12.00012,
+      "longitude": 8.51672,
+      "population": 4910000
+    },
+    {
+      "name": "Ibadan",
+      "latitude": 7.37756,
+      "longitude": 3.90591,
+      "population": 3649000
+    },
+    {
+      "name": "Abuja",
+      "latitude": 9.05785,
+      "longitude": 7.49508,
+      "population": 2690000
+    },
+    {
+      "name": "Port Harcourt",
+      "latitude": 4.77742,
+      "longitude": 7.0134,
+      "population": 2120000
+    },
+    {
+      "name": "Kaduna",
+      "latitude": 10.52641,
+      "longitude": 7.43879,
+      "population": 1850000
+    },
+    {
+      "name": "Benin City",
+      "latitude": 6.33815,
+      "longitude": 5.62575,
+      "population": 1782000
+    },
+    {
+      "name": "Onitsha",
+      "latitude": 6.14978,
+      "longitude": 6.78569,
+      "population": 1553000
+    },
+    {
+      "name": "Aba",
+      "latitude": 5.10658,
+      "longitude": 7.36667,
+      "population": 1160000
+    },
+    {
+      "name": "Maiduguri",
+      "latitude": 11.84692,
+      "longitude": 13.15712,
+      "population": 1110000
+    },
+    {
+      "name": "Ilorin",
+      "latitude": 8.49664,
+      "longitude": 4.54214,
+      "population": 1080000
+    },
+    {
+      "name": "Sokoto",
+      "latitude": 13.06269,
+      "longitude": 5.24322,
+      "population": 1040000
+    },
+    {
+      "name": "Jos",
+      "latitude": 9.92849,
+      "longitude": 8.89212,
+      "population": 1040000
+    },
+    {
+      "name": "Zaria",
+      "latitude": 11.11128,
+      "longitude": 7.7227,
+      "population": 980000
+    },
+    {
+      "name": "Enugu",
+      "latitude": 6.44132,
+      "longitude": 7.49883,
+      "population": 950000
+    },
+    {
+      "name": "Warri",
+      "latitude": 5.51737,
+      "longitude": 5.75006,
+      "population": 910000
+    },
+    {
+      "name": "Oyo",
+      "latitude": 7.85367,
+      "longitude": 3.93235,
+      "population": 736072
+    },
+    {
+      "name": "Abeokuta",
+      "latitude": 7.15571,
+      "longitude": 3.34509,
+      "population": 735000
+    },
+    {
+      "name": "Akure",
+      "latitude": 7.25256,
+      "longitude": 5.19312,
+      "population": 730000
+    },
+    {
+      "name": "Bauchi",
+      "latitude": 10.31032,
+      "longitude": 9.84388,
+      "population": 693700
+    },
+    {
+      "name": "Agege",
+      "latitude": 6.61563,
+      "longitude": 3.33337,
+      "population": 683600
+    },
+    {
+      "name": "Katsina",
+      "latitude": 12.99082,
+      "longitude": 7.60177,
+      "population": 670000
+    },
+    {
+      "name": "Osogbo",
+      "latitude": 7.77104,
+      "longitude": 4.55698,
+      "population": 645000
+    },
+    {
+      "name": "Ile-Ife",
+      "latitude": 7.4824,
+      "longitude": 4.56032,
+      "population": 560000
+    },
+    {
+      "name": "Gombe",
+      "latitude": 10.28969,
+      "longitude": 11.16729,
+      "population": 560000
+    },
+    {
+      "name": "Ajegunle",
+      "latitude": 6.45197,
+      "longitude": 3.33115,
+      "population": 550000
+    },
+    {
+      "name": "Owerri",
+      "latitude": 5.48363,
+      "longitude": 7.03325,
+      "population": 545000
+    },
+    {
+      "name": "Calabar",
+      "latitude": 4.95893,
+      "longitude": 8.32695,
+      "population": 540000
+    },
+    {
+      "name": "Ebute Ikorodu",
+      "latitude": 6.60086,
+      "longitude": 3.48818,
+      "population": 535619
+    },
+    {
+      "name": "Okene",
+      "latitude": 7.55122,
+      "longitude": 6.23589,
+      "population": 479178
+    },
+    {
+      "name": "Ikare",
+      "latitude": 7.52591,
+      "longitude": 5.75342,
+      "population": 465000
+    },
+    {
+      "name": "Yola",
+      "latitude": 9.20839,
+      "longitude": 12.48146,
+      "population": 460000
+    },
+    {
+      "name": "Uyo",
+      "latitude": 5.05127,
+      "longitude": 7.9335,
+      "population": 436606
+    },
+    {
+      "name": "Ado-Ekiti",
+      "latitude": 7.62329,
+      "longitude": 5.22087,
+      "population": 435000
+    },
+    {
+      "name": "Ogbomoso",
+      "latitude": 8.13373,
+      "longitude": 4.24014,
+      "population": 433030
+    },
+    {
+      "name": "Minna",
+      "latitude": 9.61524,
+      "longitude": 6.54776,
+      "population": 425000
+    },
+    {
+      "name": "Lekki",
+      "latitude": 6.44632,
+      "longitude": 3.47717,
+      "population": 401272
+    },
+    {
+      "name": "Bida",
+      "latitude": 9.08044,
+      "longitude": 6.0099,
+      "population": 400000
+    },
+    {
+      "name": "Makurdi",
+      "latitude": 7.73375,
+      "longitude": 8.52139,
+      "population": 390000
+    },
+    {
+      "name": "Ondo",
+      "latitude": 7.09316,
+      "longitude": 4.83528,
+      "population": 375000
+    },
+    {
+      "name": "Umuahia",
+      "latitude": 5.52491,
+      "longitude": 7.49461,
+      "population": 370000
+    },
+    {
+      "name": "Iseyin",
+      "latitude": 7.97022,
+      "longitude": 3.59626,
+      "population": 365300
+    },
+    {
+      "name": "Yenagoa",
+      "latitude": 4.92675,
+      "longitude": 6.26764,
+      "population": 365000
+    },
+    {
+      "name": "Gboko",
+      "latitude": 7.32275,
+      "longitude": 9.00108,
+      "population": 365000
+    },
+    {
+      "name": "Ijebu Ode",
+      "latitude": 6.81944,
+      "longitude": 3.91731,
+      "population": 360000
+    },
+    {
+      "name": "Obalende",
+      "latitude": 6.44694,
+      "longitude": 3.41528,
+      "population": 342000
+    },
+    {
+      "name": "Ilesa",
+      "latitude": 7.62789,
+      "longitude": 4.74161,
+      "population": 325000
+    },
+    {
+      "name": "Ikeja",
+      "latitude": 6.59651,
+      "longitude": 3.34205,
+      "population": 313196
+    },
+    {
+      "name": "Akowonjo",
+      "latitude": 6.61012,
+      "longitude": 3.30968,
+      "population": 308900
+    },
+    {
+      "name": "Alimosho",
+      "latitude": 6.60656,
+      "longitude": 3.30235,
+      "population": 308290
+    }
+  ],
+  "IT": [
+    {
+      "name": "Rome",
+      "latitude": 41.89193,
+      "longitude": 12.51133,
+      "population": 2318895
+    },
+    {
+      "name": "Milan",
+      "latitude": 45.46427,
+      "longitude": 9.18951,
+      "population": 1371498
+    },
+    {
+      "name": "Naples",
+      "latitude": 40.85216,
+      "longitude": 14.26811,
+      "population": 909048
+    },
+    {
+      "name": "Turin",
+      "latitude": 45.07049,
+      "longitude": 7.68682,
+      "population": 847287
+    },
+    {
+      "name": "Palermo",
+      "latitude": 38.1166,
+      "longitude": 13.3636,
+      "population": 648260
+    },
+    {
+      "name": "Genoa",
+      "latitude": 44.40478,
+      "longitude": 8.94439,
+      "population": 580097
+    },
+    {
+      "name": "Bologna",
+      "latitude": 44.49381,
+      "longitude": 11.33875,
+      "population": 394843
+    },
+    {
+      "name": "Florence",
+      "latitude": 43.77925,
+      "longitude": 11.24626,
+      "population": 367150
+    },
+    {
+      "name": "Bari",
+      "latitude": 41.12066,
+      "longitude": 16.86982,
+      "population": 316491
+    },
+    {
+      "name": "Catania",
+      "latitude": 37.49223,
+      "longitude": 15.07041,
+      "population": 311584
+    },
+    {
+      "name": "Verona",
+      "latitude": 45.43854,
+      "longitude": 10.9938,
+      "population": 258031
+    },
+    {
+      "name": "Messina",
+      "latitude": 38.19394,
+      "longitude": 15.55256,
+      "population": 219948
+    },
+    {
+      "name": "Trieste",
+      "latitude": 45.64953,
+      "longitude": 13.77678,
+      "population": 204338
+    },
+    {
+      "name": "Padua",
+      "latitude": 45.40797,
+      "longitude": 11.88586,
+      "population": 203725
+    },
+    {
+      "name": "Brescia",
+      "latitude": 45.53558,
+      "longitude": 10.21472,
+      "population": 200423
+    },
+    {
+      "name": "Taranto",
+      "latitude": 40.46438,
+      "longitude": 17.24707,
+      "population": 198585
+    },
+    {
+      "name": "Parma",
+      "latitude": 44.79935,
+      "longitude": 10.32618,
+      "population": 198292
+    },
+    {
+      "name": "Prato",
+      "latitude": 43.8805,
+      "longitude": 11.09699,
+      "population": 195089
+    },
+    {
+      "name": "Modena",
+      "latitude": 44.64783,
+      "longitude": 10.92539,
+      "population": 184732
+    },
+    {
+      "name": "Reggio Calabria",
+      "latitude": 38.11047,
+      "longitude": 15.66129,
+      "population": 182455
+    },
+    {
+      "name": "Reggio nell'Emilia",
+      "latitude": 44.69825,
+      "longitude": 10.63125,
+      "population": 171944
+    },
+    {
+      "name": "Livorno",
+      "latitude": 43.54427,
+      "longitude": 10.32615,
+      "population": 157017
+    },
+    {
+      "name": "Cagliari",
+      "latitude": 39.23054,
+      "longitude": 9.11917,
+      "population": 149257
+    },
+    {
+      "name": "Rimini",
+      "latitude": 44.05755,
+      "longitude": 12.56528,
+      "population": 148688
+    },
+    {
+      "name": "Mestre",
+      "latitude": 45.49167,
+      "longitude": 12.24538,
+      "population": 147662
+    },
+    {
+      "name": "Foggia",
+      "latitude": 41.45845,
+      "longitude": 15.55188,
+      "population": 137032
+    },
+    {
+      "name": "Ferrara",
+      "latitude": 44.83804,
+      "longitude": 11.62057,
+      "population": 132009
+    },
+    {
+      "name": "Acilia-Castel Fusano-Ostia Antica",
+      "latitude": 41.76337,
+      "longitude": 12.33078,
+      "population": 129362
+    },
+    {
+      "name": "Salerno",
+      "latitude": 40.67545,
+      "longitude": 14.79328,
+      "population": 125797
+    },
+    {
+      "name": "Monza",
+      "latitude": 45.58005,
+      "longitude": 9.27246,
+      "population": 124398
+    },
+    {
+      "name": "Siracusa",
+      "latitude": 37.07542,
+      "longitude": 15.28664,
+      "population": 121605
+    },
+    {
+      "name": "Bergamo",
+      "latitude": 45.69601,
+      "longitude": 9.66721,
+      "population": 121200
+    },
+    {
+      "name": "Trento",
+      "latitude": 46.06787,
+      "longitude": 11.12108,
+      "population": 120709
+    },
+    {
+      "name": "Perugia",
+      "latitude": 43.1122,
+      "longitude": 12.38878,
+      "population": 120137
+    },
+    {
+      "name": "Pescara",
+      "latitude": 42.4584,
+      "longitude": 14.20283,
+      "population": 119554
+    },
+    {
+      "name": "Forlì",
+      "latitude": 44.22177,
+      "longitude": 12.04144,
+      "population": 116696
+    },
+    {
+      "name": "Vicenza",
+      "latitude": 45.54672,
+      "longitude": 11.5475,
+      "population": 111980
+    },
+    {
+      "name": "Terni",
+      "latitude": 42.56335,
+      "longitude": 12.64329,
+      "population": 111189
+    },
+    {
+      "name": "Pisa",
+      "latitude": 43.70853,
+      "longitude": 10.4036,
+      "population": 109960
+    },
+    {
+      "name": "Bolzano",
+      "latitude": 46.49067,
+      "longitude": 11.33982,
+      "population": 107436
+    },
+    {
+      "name": "Piacenza",
+      "latitude": 45.05242,
+      "longitude": 9.69342,
+      "population": 103607
+    },
+    {
+      "name": "Novara",
+      "latitude": 45.44694,
+      "longitude": 8.62118,
+      "population": 101916
+    },
+    {
+      "name": "Arezzo",
+      "latitude": 43.46276,
+      "longitude": 11.88068,
+      "population": 100734
+    },
+    {
+      "name": "Udine",
+      "latitude": 46.0693,
+      "longitude": 13.23715,
+      "population": 100170
+    },
+    {
+      "name": "Ancona",
+      "latitude": 43.60717,
+      "longitude": 13.5103,
+      "population": 89994
+    },
+    {
+      "name": "Catanzaro",
+      "latitude": 38.88247,
+      "longitude": 16.60086,
+      "population": 78970
+    },
+    {
+      "name": "Potenza",
+      "latitude": 40.64175,
+      "longitude": 15.80794,
+      "population": 56433
+    },
+    {
+      "name": "Venice",
+      "latitude": 45.43713,
+      "longitude": 12.33265,
+      "population": 51298
+    },
+    {
+      "name": "Campobasso",
+      "latitude": 41.55947,
+      "longitude": 14.66737,
+      "population": 49230
+    },
+    {
+      "name": "Aosta",
+      "latitude": 45.73764,
+      "longitude": 7.31722,
+      "population": 35261
+    }
+  ],
+  "JP": [
+    {
+      "name": "Tokyo",
+      "latitude": 35.6895,
+      "longitude": 139.69171,
+      "population": 9733276
+    },
+    {
+      "name": "Yokohama",
+      "latitude": 35.43333,
+      "longitude": 139.65,
+      "population": 3777491
+    },
+    {
+      "name": "Osaka",
+      "latitude": 34.69379,
+      "longitude": 135.50107,
+      "population": 2753862
+    },
+    {
+      "name": "Nagoya",
+      "latitude": 35.18147,
+      "longitude": 136.90641,
+      "population": 2332176
+    },
+    {
+      "name": "Sapporo",
+      "latitude": 43.06667,
+      "longitude": 141.35,
+      "population": 1973832
+    },
+    {
+      "name": "Fukuoka",
+      "latitude": 33.6,
+      "longitude": 130.41667,
+      "population": 1612392
+    },
+    {
+      "name": "Kawasaki",
+      "latitude": 35.52056,
+      "longitude": 139.71722,
+      "population": 1538262
+    },
+    {
+      "name": "Kobe",
+      "latitude": 34.6913,
+      "longitude": 135.183,
+      "population": 1525152
+    },
+    {
+      "name": "Kyoto",
+      "latitude": 35.02107,
+      "longitude": 135.75385,
+      "population": 1463723
+    },
+    {
+      "name": "Saitama",
+      "latitude": 35.90807,
+      "longitude": 139.65657,
+      "population": 1324854
+    },
+    {
+      "name": "Hiroshima",
+      "latitude": 34.4,
+      "longitude": 132.45,
+      "population": 1200754
+    },
+    {
+      "name": "Sendai",
+      "latitude": 38.26667,
+      "longitude": 140.86667,
+      "population": 1096704
+    },
+    {
+      "name": "Chiba",
+      "latitude": 35.6,
+      "longitude": 140.11667,
+      "population": 979768
+    },
+    {
+      "name": "Kitakyushu",
+      "latitude": 33.85181,
+      "longitude": 130.85034,
+      "population": 940978
+    },
+    {
+      "name": "Sakai",
+      "latitude": 34.58216,
+      "longitude": 135.46653,
+      "population": 826161
+    },
+    {
+      "name": "Niigata",
+      "latitude": 37.92259,
+      "longitude": 139.04125,
+      "population": 797591
+    },
+    {
+      "name": "Hamamatsu",
+      "latitude": 34.7,
+      "longitude": 137.73333,
+      "population": 791707
+    },
+    {
+      "name": "Ōta",
+      "latitude": 35.56126,
+      "longitude": 139.71605,
+      "population": 748081
+    },
+    {
+      "name": "Kumamoto",
+      "latitude": 32.80589,
+      "longitude": 130.69181,
+      "population": 738907
+    },
+    {
+      "name": "Aihara",
+      "latitude": 35.6,
+      "longitude": 139.31667,
+      "population": 725493
+    },
+    {
+      "name": "Okayama",
+      "latitude": 34.65,
+      "longitude": 133.93333,
+      "population": 724691
+    },
+    {
+      "name": "Sagamihara",
+      "latitude": 35.56707,
+      "longitude": 139.24167,
+      "population": 720780
+    },
+    {
+      "name": "Shizuoka",
+      "latitude": 34.98333,
+      "longitude": 138.38333,
+      "population": 693389
+    },
+    {
+      "name": "Kawaguchi",
+      "latitude": 35.80521,
+      "longitude": 139.71072,
+      "population": 607373
+    },
+    {
+      "name": "Kagoshima",
+      "latitude": 31.56667,
+      "longitude": 130.55,
+      "population": 595049
+    },
+    {
+      "name": "Hachiōji",
+      "latitude": 35.65583,
+      "longitude": 139.32389,
+      "population": 579355
+    },
+    {
+      "name": "Kotō",
+      "latitude": 32.77856,
+      "longitude": 130.74537,
+      "population": 543730
+    },
+    {
+      "name": "Himeji",
+      "latitude": 34.81667,
+      "longitude": 134.7,
+      "population": 530495
+    },
+    {
+      "name": "Utsunomiya",
+      "latitude": 36.56667,
+      "longitude": 139.88333,
+      "population": 518757
+    },
+    {
+      "name": "Matsuyama",
+      "latitude": 33.83916,
+      "longitude": 132.76574,
+      "population": 511192
+    },
+    {
+      "name": "Matsudo",
+      "latitude": 35.77995,
+      "longitude": 139.90144,
+      "population": 498575
+    },
+    {
+      "name": "Higashiosaka",
+      "latitude": 34.66667,
+      "longitude": 135.58333,
+      "population": 493940
+    },
+    {
+      "name": "Nishinomiya",
+      "latitude": 34.71562,
+      "longitude": 135.33199,
+      "population": 485587
+    },
+    {
+      "name": "Kurashiki",
+      "latitude": 34.58333,
+      "longitude": 133.76667,
+      "population": 483576
+    },
+    {
+      "name": "Ōita",
+      "latitude": 33.23333,
+      "longitude": 131.6,
+      "population": 477715
+    },
+    {
+      "name": "Fukuyama",
+      "latitude": 34.48333,
+      "longitude": 133.36667,
+      "population": 468812
+    },
+    {
+      "name": "Kanazawa",
+      "latitude": 36.6,
+      "longitude": 136.61667,
+      "population": 466029
+    },
+    {
+      "name": "Amagasaki",
+      "latitude": 34.71667,
+      "longitude": 135.41667,
+      "population": 459593
+    },
+    {
+      "name": "Katsushika",
+      "latitude": 35.73333,
+      "longitude": 139.85,
+      "population": 453093
+    },
+    {
+      "name": "Fujisawa",
+      "latitude": 35.34926,
+      "longitude": 139.47666,
+      "population": 439728
+    },
+    {
+      "name": "Kashiwa",
+      "latitude": 35.86224,
+      "longitude": 139.97732,
+      "population": 433436
+    },
+    {
+      "name": "Machida",
+      "latitude": 35.54028,
+      "longitude": 139.45083,
+      "population": 431079
+    },
+    {
+      "name": "Toyota",
+      "latitude": 35.08333,
+      "longitude": 137.15,
+      "population": 426162
+    },
+    {
+      "name": "Shinagawa",
+      "latitude": 33.63627,
+      "longitude": 133.00572,
+      "population": 422488
+    },
+    {
+      "name": "Takamatsu",
+      "latitude": 34.33333,
+      "longitude": 134.05,
+      "population": 418994
+    },
+    {
+      "name": "Toyama",
+      "latitude": 36.7,
+      "longitude": 137.21667,
+      "population": 415844
+    },
+    {
+      "name": "Yokosuka",
+      "latitude": 35.28361,
+      "longitude": 139.66722,
+      "population": 409478
+    },
+    {
+      "name": "Nagasaki",
+      "latitude": 32.75,
+      "longitude": 129.88333,
+      "population": 409118
+    },
+    {
+      "name": "Hirakata",
+      "latitude": 34.81352,
+      "longitude": 135.64914,
+      "population": 406331
+    },
+    {
+      "name": "Gifu",
+      "latitude": 35.42291,
+      "longitude": 136.76039,
+      "population": 402557
+    }
+  ],
+  "FR": [
+    {
+      "name": "Paris",
+      "latitude": 48.85341,
+      "longitude": 2.3488,
+      "population": 2138551
+    },
+    {
+      "name": "Marseille",
+      "latitude": 43.29695,
+      "longitude": 5.38107,
+      "population": 877215
+    },
+    {
+      "name": "Lyon",
+      "latitude": 45.74906,
+      "longitude": 4.84789,
+      "population": 520774
+    },
+    {
+      "name": "Toulouse",
+      "latitude": 43.60426,
+      "longitude": 1.44367,
+      "population": 511684
+    },
+    {
+      "name": "Nice",
+      "latitude": 43.70313,
+      "longitude": 7.26608,
+      "population": 342669
+    },
+    {
+      "name": "Nantes",
+      "latitude": 47.21725,
+      "longitude": -1.55336,
+      "population": 325070
+    },
+    {
+      "name": "Marne La Vallée",
+      "latitude": 48.83584,
+      "longitude": 2.64241,
+      "population": 318325
+    },
+    {
+      "name": "Strasbourg",
+      "latitude": 48.58392,
+      "longitude": 7.74553,
+      "population": 274845
+    },
+    {
+      "name": "Bordeaux",
+      "latitude": 44.84124,
+      "longitude": -0.58046,
+      "population": 265328
+    },
+    {
+      "name": "Montpellier",
+      "latitude": 43.61093,
+      "longitude": 3.87635,
+      "population": 248252
+    },
+    {
+      "name": "Lille",
+      "latitude": 50.63391,
+      "longitude": 3.05512,
+      "population": 238695
+    },
+    {
+      "name": "Paris 15 Vaugirard",
+      "latitude": 48.8412,
+      "longitude": 2.3003,
+      "population": 229713
+    },
+    {
+      "name": "Rennes",
+      "latitude": 48.11109,
+      "longitude": -1.67431,
+      "population": 227830
+    },
+    {
+      "name": "Reims",
+      "latitude": 49.26526,
+      "longitude": 4.02853,
+      "population": 196565
+    },
+    {
+      "name": "Le Havre",
+      "latitude": 49.49346,
+      "longitude": 0.10785,
+      "population": 185972
+    },
+    {
+      "name": "Paris 20 Ménilmontant",
+      "latitude": 48.8646,
+      "longitude": 2.3984,
+      "population": 185140
+    },
+    {
+      "name": "Paris 18 Buttes-Montmartre",
+      "latitude": 48.8925,
+      "longitude": 2.3444,
+      "population": 183127
+    },
+    {
+      "name": "Paris 13 Gobelins",
+      "latitude": 48.8322,
+      "longitude": 2.3561,
+      "population": 181271
+    },
+    {
+      "name": "Paris 19 Buttes-Chaumont",
+      "latitude": 48.8817,
+      "longitude": 2.3822,
+      "population": 178691
+    },
+    {
+      "name": "Saint-Étienne",
+      "latitude": 45.43389,
+      "longitude": 4.39,
+      "population": 176280
+    },
+    {
+      "name": "Toulon",
+      "latitude": 43.12442,
+      "longitude": 5.92836,
+      "population": 168701
+    },
+    {
+      "name": "Angers",
+      "latitude": 47.47156,
+      "longitude": -0.55202,
+      "population": 168279
+    },
+    {
+      "name": "Dijon",
+      "latitude": 47.31344,
+      "longitude": 5.01391,
+      "population": 159941
+    },
+    {
+      "name": "Paris 16 Passy",
+      "latitude": 48.8637,
+      "longitude": 2.2769,
+      "population": 159386
+    },
+    {
+      "name": "Paris 17 Batignolles-Monceau",
+      "latitude": 48.8835,
+      "longitude": 2.3219,
+      "population": 159212
+    },
+    {
+      "name": "Grenoble",
+      "latitude": 45.17869,
+      "longitude": 5.71479,
+      "population": 158552
+    },
+    {
+      "name": "Nîmes",
+      "latitude": 43.83665,
+      "longitude": 4.35788,
+      "population": 148236
+    },
+    {
+      "name": "Clermont-Ferrand",
+      "latitude": 45.77969,
+      "longitude": 3.08682,
+      "population": 147865
+    },
+    {
+      "name": "Aix-en-Provence",
+      "latitude": 43.5283,
+      "longitude": 5.44973,
+      "population": 146821
+    },
+    {
+      "name": "Saint-Quentin-en-Yvelines",
+      "latitude": 48.77186,
+      "longitude": 2.01891,
+      "population": 146598
+    },
+    {
+      "name": "Brest",
+      "latitude": 48.39029,
+      "longitude": -4.48628,
+      "population": 144899
+    },
+    {
+      "name": "Le Mans",
+      "latitude": 48.0021,
+      "longitude": 0.20251,
+      "population": 144515
+    },
+    {
+      "name": "Amiens",
+      "latitude": 49.9,
+      "longitude": 2.3,
+      "population": 143086
+    },
+    {
+      "name": "Tours",
+      "latitude": 47.39484,
+      "longitude": 0.70398,
+      "population": 141621
+    },
+    {
+      "name": "Limoges",
+      "latitude": 45.83362,
+      "longitude": 1.24759,
+      "population": 141176
+    },
+    {
+      "name": "Paris 11 Popincourt",
+      "latitude": 48.8574,
+      "longitude": 2.3795,
+      "population": 138170
+    },
+    {
+      "name": "Paris 12 Reuilly",
+      "latitude": 48.8412,
+      "longitude": 2.3876,
+      "population": 138024
+    },
+    {
+      "name": "Paris 14 Observatoire",
+      "latitude": 48.8331,
+      "longitude": 2.3264,
+      "population": 136455
+    },
+    {
+      "name": "Villeurbanne",
+      "latitude": 45.76601,
+      "longitude": 4.8795,
+      "population": 131445
+    },
+    {
+      "name": "Besançon",
+      "latitude": 47.24878,
+      "longitude": 6.01815,
+      "population": 128426
+    },
+    {
+      "name": "Metz",
+      "latitude": 49.11911,
+      "longitude": 6.17269,
+      "population": 123914
+    },
+    {
+      "name": "Orléans",
+      "latitude": 47.90248,
+      "longitude": 1.90407,
+      "population": 116344
+    },
+    {
+      "name": "Rouen",
+      "latitude": 49.44313,
+      "longitude": 1.09932,
+      "population": 116331
+    },
+    {
+      "name": "Mulhouse",
+      "latitude": 47.75205,
+      "longitude": 7.32866,
+      "population": 111430
+    },
+    {
+      "name": "Montreuil",
+      "latitude": 48.86415,
+      "longitude": 2.44322,
+      "population": 111240
+    },
+    {
+      "name": "Perpignan",
+      "latitude": 42.69764,
+      "longitude": 2.89541,
+      "population": 110706
+    },
+    {
+      "name": "Caen",
+      "latitude": 49.18585,
+      "longitude": -0.35912,
+      "population": 110624
+    },
+    {
+      "name": "Boulogne-Billancourt",
+      "latitude": 48.83545,
+      "longitude": 2.24128,
+      "population": 108782
+    },
+    {
+      "name": "Nancy",
+      "latitude": 48.68439,
+      "longitude": 6.18496,
+      "population": 105058
+    },
+    {
+      "name": "Argenteuil",
+      "latitude": 48.94788,
+      "longitude": 2.24744,
+      "population": 101475
+    }
+  ],
+  "KE": [
+    {
+      "name": "Nairobi",
+      "latitude": -1.28333,
+      "longitude": 36.81667,
+      "population": 4397073
+    },
+    {
+      "name": "Kakamega",
+      "latitude": 0.28422,
+      "longitude": 34.75229,
+      "population": 1867579
+    },
+    {
+      "name": "Mombasa",
+      "latitude": -4.05466,
+      "longitude": 39.66359,
+      "population": 1208333
+    },
+    {
+      "name": "Nakuru",
+      "latitude": -0.30719,
+      "longitude": 36.07225,
+      "population": 570674
+    },
+    {
+      "name": "Ruiru",
+      "latitude": -1.14665,
+      "longitude": 36.96087,
+      "population": 490120
+    },
+    {
+      "name": "Eldoret",
+      "latitude": 0.52036,
+      "longitude": 35.26993,
+      "population": 475716
+    },
+    {
+      "name": "Kisumu",
+      "latitude": -0.10221,
+      "longitude": 34.76171,
+      "population": 397957
+    },
+    {
+      "name": "Kikuyu",
+      "latitude": -1.24627,
+      "longitude": 36.66291,
+      "population": 323881
+    },
+    {
+      "name": "Thika",
+      "latitude": -1.03326,
+      "longitude": 37.06933,
+      "population": 251407
+    },
+    {
+      "name": "Naivasha",
+      "latitude": -0.71383,
+      "longitude": 36.43261,
+      "population": 198444
+    },
+    {
+      "name": "Karuri",
+      "latitude": -1.17641,
+      "longitude": 36.7564,
+      "population": 194342
+    },
+    {
+      "name": "Matuga",
+      "latitude": -4.168,
+      "longitude": 39.57068,
+      "population": 194252
+    },
+    {
+      "name": "Mwala",
+      "latitude": -1.35255,
+      "longitude": 37.45482,
+      "population": 181896
+    },
+    {
+      "name": "Ongata Rongai",
+      "latitude": -1.3953,
+      "longitude": 36.764,
+      "population": 172569
+    },
+    {
+      "name": "Jomvu",
+      "latitude": -3.98623,
+      "longitude": 39.6082,
+      "population": 163415
+    },
+    {
+      "name": "Garissa",
+      "latitude": -0.45275,
+      "longitude": 39.64601,
+      "population": 163399
+    },
+    {
+      "name": "Kitale",
+      "latitude": 1.01572,
+      "longitude": 35.00622,
+      "population": 162174
+    },
+    {
+      "name": "Limuru",
+      "latitude": -1.1136,
+      "longitude": 36.64205,
+      "population": 159314
+    },
+    {
+      "name": "Juja",
+      "latitude": -1.10148,
+      "longitude": 37.0132,
+      "population": 156041
+    },
+    {
+      "name": "Kitengela",
+      "latitude": -1.47612,
+      "longitude": 36.96144,
+      "population": 154436
+    },
+    {
+      "name": "Kiambu",
+      "latitude": -1.17139,
+      "longitude": 36.83556,
+      "population": 147870
+    },
+    {
+      "name": "Mlolongo",
+      "latitude": -1.39639,
+      "longitude": 36.94028,
+      "population": 136351
+    },
+    {
+      "name": "Malindi",
+      "latitude": -3.21799,
+      "longitude": 40.11692,
+      "population": 119859
+    },
+    {
+      "name": "Mandera",
+      "latitude": 3.93726,
+      "longitude": 41.85688,
+      "population": 114718
+    },
+    {
+      "name": "Khwisero",
+      "latitude": 0.17124,
+      "longitude": 34.59466,
+      "population": 113294
+    },
+    {
+      "name": "Kisii",
+      "latitude": -0.68174,
+      "longitude": 34.76666,
+      "population": 112417
+    },
+    {
+      "name": "Ngong",
+      "latitude": -1.3527,
+      "longitude": 36.6699,
+      "population": 102323
+    },
+    {
+      "name": "Wajir",
+      "latitude": 1.7471,
+      "longitude": 40.05732,
+      "population": 90116
+    },
+    {
+      "name": "Lodwar",
+      "latitude": 3.11988,
+      "longitude": 35.59642,
+      "population": 82970
+    },
+    {
+      "name": "Meru",
+      "latitude": 0.04626,
+      "longitude": 37.65587,
+      "population": 80191
+    },
+    {
+      "name": "Nyeri",
+      "latitude": -0.42013,
+      "longitude": 36.94759,
+      "population": 80081
+    },
+    {
+      "name": "Isiolo",
+      "latitude": 0.35462,
+      "longitude": 37.58218,
+      "population": 78650
+    },
+    {
+      "name": "Kilifi",
+      "latitude": -3.63045,
+      "longitude": 39.84992,
+      "population": 74270
+    },
+    {
+      "name": "Busia",
+      "latitude": 0.46005,
+      "longitude": 34.11169,
+      "population": 71886
+    },
+    {
+      "name": "Migori",
+      "latitude": -1.06343,
+      "longitude": 34.47313,
+      "population": 71668
+    },
+    {
+      "name": "Bungoma",
+      "latitude": 0.5635,
+      "longitude": 34.56055,
+      "population": 68031
+    },
+    {
+      "name": "Narok",
+      "latitude": -1.08083,
+      "longitude": 35.87111,
+      "population": 65430
+    },
+    {
+      "name": "Embu",
+      "latitude": -0.53987,
+      "longitude": 37.45743,
+      "population": 64979
+    },
+    {
+      "name": "Machakos",
+      "latitude": -1.52233,
+      "longitude": 37.26521,
+      "population": 63767
+    },
+    {
+      "name": "Mbale",
+      "latitude": 0.08213,
+      "longitude": 34.72139,
+      "population": 60000
+    },
+    {
+      "name": "Kapenguria",
+      "latitude": 1.23889,
+      "longitude": 35.11194,
+      "population": 56000
+    },
+    {
+      "name": "Kericho",
+      "latitude": -0.36774,
+      "longitude": 35.28314,
+      "population": 53804
+    },
+    {
+      "name": "Ol Kalou",
+      "latitude": -0.27088,
+      "longitude": 36.37917,
+      "population": 47795
+    },
+    {
+      "name": "Homa Bay",
+      "latitude": -0.52731,
+      "longitude": 34.45714,
+      "population": 44949
+    },
+    {
+      "name": "Murang’a",
+      "latitude": -0.72104,
+      "longitude": 37.15259,
+      "population": 43314
+    },
+    {
+      "name": "Iten",
+      "latitude": 0.67028,
+      "longitude": 35.50806,
+      "population": 42000
+    },
+    {
+      "name": "Kapsabet",
+      "latitude": 0.20387,
+      "longitude": 35.105,
+      "population": 41997
+    },
+    {
+      "name": "Marsabit",
+      "latitude": 2.33468,
+      "longitude": 37.99086,
+      "population": 36289
+    },
+    {
+      "name": "Siaya",
+      "latitude": 0.0607,
+      "longitude": 34.28806,
+      "population": 33153
+    },
+    {
+      "name": "Maralal",
+      "latitude": 1.09667,
+      "longitude": 36.69806,
+      "population": 31350
+    }
+  ],
+  "ZA": [
+    {
+      "name": "Johannesburg",
+      "latitude": -26.20227,
+      "longitude": 28.04363,
+      "population": 9418183
+    },
+    {
+      "name": "Cape Town",
+      "latitude": -33.92584,
+      "longitude": 18.42322,
+      "population": 4772846
+    },
+    {
+      "name": "Durban",
+      "latitude": -29.8579,
+      "longitude": 31.0292,
+      "population": 3338026
+    },
+    {
+      "name": "Pretoria",
+      "latitude": -25.74486,
+      "longitude": 28.18783,
+      "population": 2112693
+    },
+    {
+      "name": "Soweto",
+      "latitude": -26.26781,
+      "longitude": 27.85849,
+      "population": 1695047
+    },
+    {
+      "name": "Gqeberha",
+      "latitude": -33.96109,
+      "longitude": 25.61494,
+      "population": 1050078
+    },
+    {
+      "name": "Soshanguve",
+      "latitude": -25.47288,
+      "longitude": 28.09919,
+      "population": 872309
+    },
+    {
+      "name": "Pietermaritzburg",
+      "latitude": -29.61679,
+      "longitude": 30.39278,
+      "population": 839327
+    },
+    {
+      "name": "Evaton",
+      "latitude": -26.53333,
+      "longitude": 27.85,
+      "population": 725468
+    },
+    {
+      "name": "Benoni",
+      "latitude": -26.18848,
+      "longitude": 28.32078,
+      "population": 605344
+    },
+    {
+      "name": "Bloemfontein",
+      "latitude": -29.12107,
+      "longitude": 26.214,
+      "population": 556637
+    },
+    {
+      "name": "Thembisa",
+      "latitude": -25.99636,
+      "longitude": 28.2268,
+      "population": 511655
+    },
+    {
+      "name": "East London",
+      "latitude": -33.01529,
+      "longitude": 27.91162,
+      "population": 478676
+    },
+    {
+      "name": "Vereeniging",
+      "latitude": -26.67313,
+      "longitude": 27.92615,
+      "population": 474681
+    },
+    {
+      "name": "Boksburg",
+      "latitude": -26.21197,
+      "longitude": 28.25958,
+      "population": 445168
+    },
+    {
+      "name": "Welkom",
+      "latitude": -27.97742,
+      "longitude": 26.73506,
+      "population": 431944
+    },
+    {
+      "name": "Newcastle",
+      "latitude": -27.75796,
+      "longitude": 29.9318,
+      "population": 404838
+    },
+    {
+      "name": "Krugersdorp",
+      "latitude": -26.08577,
+      "longitude": 27.77515,
+      "population": 378821
+    },
+    {
+      "name": "Rustenburg",
+      "latitude": -25.66756,
+      "longitude": 27.24208,
+      "population": 373695
+    },
+    {
+      "name": "Emalahleni",
+      "latitude": -25.87133,
+      "longitude": 29.23323,
+      "population": 373403
+    },
+    {
+      "name": "Randburg",
+      "latitude": -26.0941,
+      "longitude": 28.00123,
+      "population": 337053
+    },
+    {
+      "name": "Roodepoort",
+      "latitude": -26.1625,
+      "longitude": 27.8725,
+      "population": 326416
+    },
+    {
+      "name": "Botshabelo",
+      "latitude": -29.26737,
+      "longitude": 26.72595,
+      "population": 309714
+    },
+    {
+      "name": "Brakpan",
+      "latitude": -26.23656,
+      "longitude": 28.36938,
+      "population": 305692
+    },
+    {
+      "name": "Kariega",
+      "latitude": -33.75562,
+      "longitude": 25.40074,
+      "population": 291052
+    },
+    {
+      "name": "Polokwane",
+      "latitude": -23.90449,
+      "longitude": 29.46885,
+      "population": 272461
+    },
+    {
+      "name": "Germiston",
+      "latitude": -26.23481,
+      "longitude": 28.17665,
+      "population": 255863
+    },
+    {
+      "name": "Richards Bay",
+      "latitude": -28.78301,
+      "longitude": 32.03768,
+      "population": 252968
+    },
+    {
+      "name": "Vanderbijlpark",
+      "latitude": -26.71171,
+      "longitude": 27.83795,
+      "population": 246754
+    },
+    {
+      "name": "Paarl",
+      "latitude": -33.73378,
+      "longitude": 18.97523,
+      "population": 236910
+    },
+    {
+      "name": "Centurion",
+      "latitude": -25.85891,
+      "longitude": 28.18577,
+      "population": 236580
+    },
+    {
+      "name": "Klerksdorp",
+      "latitude": -26.85213,
+      "longitude": 26.66672,
+      "population": 227039
+    },
+    {
+      "name": "Somerset West",
+      "latitude": -34.08401,
+      "longitude": 18.82113,
+      "population": 225289
+    },
+    {
+      "name": "Mdantsane",
+      "latitude": -32.93324,
+      "longitude": 27.77656,
+      "population": 205504
+    },
+    {
+      "name": "Middelburg",
+      "latitude": -25.77507,
+      "longitude": 29.46482,
+      "population": 196263
+    },
+    {
+      "name": "George",
+      "latitude": -33.963,
+      "longitude": 22.46173,
+      "population": 188580
+    },
+    {
+      "name": "Carletonville",
+      "latitude": -26.36094,
+      "longitude": 27.39767,
+      "population": 182304
+    },
+    {
+      "name": "Potchefstroom",
+      "latitude": -26.71667,
+      "longitude": 27.1,
+      "population": 178285
+    },
+    {
+      "name": "Mthatha",
+      "latitude": -31.58893,
+      "longitude": 28.78443,
+      "population": 164848
+    },
+    {
+      "name": "KwaDukuza",
+      "latitude": -29.32816,
+      "longitude": 31.28954,
+      "population": 161177
+    },
+    {
+      "name": "Westonaria",
+      "latitude": -26.31905,
+      "longitude": 27.6486,
+      "population": 156831
+    },
+    {
+      "name": "Etwatwa",
+      "latitude": -26.12516,
+      "longitude": 28.45472,
+      "population": 151866
+    },
+    {
+      "name": "Vryheid",
+      "latitude": -27.76952,
+      "longitude": 30.79165,
+      "population": 150012
+    },
+    {
+      "name": "Pinetown",
+      "latitude": -29.82068,
+      "longitude": 30.88674,
+      "population": 144026
+    },
+    {
+      "name": "Ladysmith",
+      "latitude": -28.55874,
+      "longitude": 29.77896,
+      "population": 143446
+    },
+    {
+      "name": "eMbalenhle",
+      "latitude": -26.53333,
+      "longitude": 29.06667,
+      "population": 142443
+    },
+    {
+      "name": "Kimberley",
+      "latitude": -28.73226,
+      "longitude": 24.76232,
+      "population": 142089
+    },
+    {
+      "name": "Nigel",
+      "latitude": -26.43138,
+      "longitude": 28.47713,
+      "population": 140644
+    },
+    {
+      "name": "Mpumalanga",
+      "latitude": -29.81292,
+      "longitude": 30.63646,
+      "population": 140121
+    },
+    {
+      "name": "Bhisho",
+      "latitude": -32.84721,
+      "longitude": 27.44218,
+      "population": 137287
+    }
+  ],
+  "AE": [
+    {
+      "name": "Dubai",
+      "latitude": 25.07725,
+      "longitude": 55.30927,
+      "population": 3790000
+    },
+    {
+      "name": "Abu Dhabi",
+      "latitude": 24.45118,
+      "longitude": 54.39696,
+      "population": 1807000
+    },
+    {
+      "name": "Sharjah",
+      "latitude": 25.3342,
+      "longitude": 55.41221,
+      "population": 1800000
+    },
+    {
+      "name": "Al Ain City",
+      "latitude": 24.19167,
+      "longitude": 55.76056,
+      "population": 846747
+    },
+    {
+      "name": "Ajman",
+      "latitude": 25.40177,
+      "longitude": 55.47878,
+      "population": 490035
+    },
+    {
+      "name": "Ras Al Khaimah",
+      "latitude": 25.78953,
+      "longitude": 55.9432,
+      "population": 351943
+    },
+    {
+      "name": "Musaffah",
+      "latitude": 24.35893,
+      "longitude": 54.48267,
+      "population": 243341
+    },
+    {
+      "name": "Jebel Ali",
+      "latitude": 25.00255,
+      "longitude": 55.10811,
+      "population": 210000
+    },
+    {
+      "name": "Fujairah",
+      "latitude": 25.11641,
+      "longitude": 56.34141,
+      "population": 118933
+    },
+    {
+      "name": "Warīsān",
+      "latitude": 25.16744,
+      "longitude": 55.40708,
+      "population": 108759
+    },
+    {
+      "name": "Khalifah A City",
+      "latitude": 24.42588,
+      "longitude": 54.605,
+      "population": 85374
+    },
+    {
+      "name": "Mohammed Bin Zayed City",
+      "latitude": 24.34794,
+      "longitude": 54.55368,
+      "population": 85000
+    },
+    {
+      "name": "Reef Al Fujairah City",
+      "latitude": 25.14479,
+      "longitude": 56.24764,
+      "population": 82310
+    },
+    {
+      "name": "Bani Yas City",
+      "latitude": 24.30978,
+      "longitude": 54.62944,
+      "population": 80498
+    },
+    {
+      "name": "Zayed City",
+      "latitude": 23.65416,
+      "longitude": 53.70522,
+      "population": 63482
+    }
+  ],
+  "GR": [
+    {
+      "name": "Athens",
+      "latitude": 37.98376,
+      "longitude": 23.72784,
+      "population": 664046
+    },
+    {
+      "name": "Thessaloníki",
+      "latitude": 40.64072,
+      "longitude": 22.93493,
+      "population": 317778
+    },
+    {
+      "name": "Pátra",
+      "latitude": 38.2462,
+      "longitude": 21.73508,
+      "population": 168034
+    },
+    {
+      "name": "Piraeus",
+      "latitude": 37.94203,
+      "longitude": 23.64619,
+      "population": 163688
+    },
+    {
+      "name": "Lárisa",
+      "latitude": 39.62847,
+      "longitude": 22.42112,
+      "population": 146926
+    },
+    {
+      "name": "Peristéri",
+      "latitude": 38.01539,
+      "longitude": 23.69187,
+      "population": 139981
+    },
+    {
+      "name": "Irákleion",
+      "latitude": 35.32787,
+      "longitude": 25.14341,
+      "population": 137154
+    },
+    {
+      "name": "Kallithéa",
+      "latitude": 37.95,
+      "longitude": 23.7,
+      "population": 100641
+    },
+    {
+      "name": "Ioánnina",
+      "latitude": 39.66341,
+      "longitude": 20.85187,
+      "population": 65574
+    },
+    {
+      "name": "Lamía",
+      "latitude": 38.89947,
+      "longitude": 22.4335,
+      "population": 52006
+    },
+    {
+      "name": "Komotiní",
+      "latitude": 41.11758,
+      "longitude": 25.40587,
+      "population": 45631
+    },
+    {
+      "name": "Corfu",
+      "latitude": 39.62441,
+      "longitude": 19.92016,
+      "population": 40047
+    },
+    {
+      "name": "Kozáni",
+      "latitude": 40.29931,
+      "longitude": 21.78984,
+      "population": 36481
+    },
+    {
+      "name": "Mytilene",
+      "latitude": 39.10772,
+      "longitude": 26.55529,
+      "population": 28322
+    },
+    {
+      "name": "Trípoli",
+      "latitude": 37.50959,
+      "longitude": 22.37883,
+      "population": 26561
+    }
+  ],
+  "MA": [
+    {
+      "name": "Casablanca",
+      "latitude": 33.58831,
+      "longitude": -7.61138,
+      "population": 3665954
+    },
+    {
+      "name": "Rabat",
+      "latitude": 34.01325,
+      "longitude": -6.83255,
+      "population": 1655753
+    },
+    {
+      "name": "Fes",
+      "latitude": 34.03313,
+      "longitude": -5.00028,
+      "population": 1191905
+    },
+    {
+      "name": "Tangier",
+      "latitude": 35.76727,
+      "longitude": -5.79975,
+      "population": 1035141
+    },
+    {
+      "name": "Marrakesh",
+      "latitude": 31.63416,
+      "longitude": -7.99994,
+      "population": 995871
+    },
+    {
+      "name": "Salé",
+      "latitude": 34.0531,
+      "longitude": -6.79846,
+      "population": 972299
+    },
+    {
+      "name": "Agadir",
+      "latitude": 30.42018,
+      "longitude": -9.59815,
+      "population": 698310
+    },
+    {
+      "name": "Meknes",
+      "latitude": 33.89352,
+      "longitude": -5.54727,
+      "population": 568295
+    },
+    {
+      "name": "Oujda",
+      "latitude": 34.68139,
+      "longitude": -1.90858,
+      "population": 539711
+    },
+    {
+      "name": "Kenitra",
+      "latitude": 34.26101,
+      "longitude": -6.5802,
+      "population": 470949
+    },
+    {
+      "name": "Tétouan",
+      "latitude": 35.57845,
+      "longitude": -5.36837,
+      "population": 415810
+    },
+    {
+      "name": "Al Hoceïma",
+      "latitude": 35.25165,
+      "longitude": -3.93723,
+      "population": 395644
+    },
+    {
+      "name": "Temara",
+      "latitude": 33.92866,
+      "longitude": -6.90656,
+      "population": 342345
+    },
+    {
+      "name": "Safi",
+      "latitude": 32.29939,
+      "longitude": -9.23718,
+      "population": 336883
+    },
+    {
+      "name": "Mohammedia",
+      "latitude": 33.68607,
+      "longitude": -7.38298,
+      "population": 227799
+    },
+    {
+      "name": "Khouribga",
+      "latitude": 32.88108,
+      "longitude": -6.9063,
+      "population": 214241
+    },
+    {
+      "name": "El Jadida",
+      "latitude": 33.25682,
+      "longitude": -8.50882,
+      "population": 212863
+    },
+    {
+      "name": "Beni Mellal",
+      "latitude": 32.33725,
+      "longitude": -6.34983,
+      "population": 210397
+    },
+    {
+      "name": "Salé Al Jadida",
+      "latitude": 33.99722,
+      "longitude": -6.74047,
+      "population": 200000
+    },
+    {
+      "name": "Ait Melloul",
+      "latitude": 30.34164,
+      "longitude": -9.50356,
+      "population": 187652
+    },
+    {
+      "name": "Nador",
+      "latitude": 35.16813,
+      "longitude": -2.93352,
+      "population": 176600
+    },
+    {
+      "name": "Dar Bouazza",
+      "latitude": 33.51535,
+      "longitude": -7.81677,
+      "population": 165295
+    },
+    {
+      "name": "Taza",
+      "latitude": 34.21,
+      "longitude": -4.01,
+      "population": 162110
+    },
+    {
+      "name": "Settat",
+      "latitude": 33.00103,
+      "longitude": -7.61662,
+      "population": 155333
+    },
+    {
+      "name": "Berrechid",
+      "latitude": 33.26553,
+      "longitude": -7.58754,
+      "population": 149201
+    },
+    {
+      "name": "Khemisset",
+      "latitude": 33.82404,
+      "longitude": -6.06627,
+      "population": 143640
+    },
+    {
+      "name": "Inezgane",
+      "latitude": 30.35535,
+      "longitude": -9.53639,
+      "population": 142320
+    },
+    {
+      "name": "Ksar El Kebir",
+      "latitude": 35.00044,
+      "longitude": -5.90378,
+      "population": 138262
+    },
+    {
+      "name": "Larache",
+      "latitude": 35.19321,
+      "longitude": -6.15572,
+      "population": 136505
+    },
+    {
+      "name": "Guelmim",
+      "latitude": 28.98696,
+      "longitude": -10.05738,
+      "population": 129200
+    },
+    {
+      "name": "Khenifra",
+      "latitude": 32.93492,
+      "longitude": -5.66167,
+      "population": 128318
+    },
+    {
+      "name": "Berkane",
+      "latitude": 34.92,
+      "longitude": -2.32,
+      "population": 119284
+    },
+    {
+      "name": "Taourirt",
+      "latitude": 34.40731,
+      "longitude": -2.89732,
+      "population": 112908
+    },
+    {
+      "name": "Bouskoura",
+      "latitude": 33.44976,
+      "longitude": -7.65239,
+      "population": 112501
+    },
+    {
+      "name": "Al Fqih Ben Çalah",
+      "latitude": 32.50213,
+      "longitude": -6.68771,
+      "population": 111402
+    },
+    {
+      "name": "Oued Zem",
+      "latitude": 32.8627,
+      "longitude": -6.57359,
+      "population": 104029
+    },
+    {
+      "name": "El Kelaa des Srarhna",
+      "latitude": 32.05121,
+      "longitude": -7.41079,
+      "population": 103982
+    },
+    {
+      "name": "Sidi Slimane",
+      "latitude": 34.26479,
+      "longitude": -5.92598,
+      "population": 101541
+    },
+    {
+      "name": "Errachidia",
+      "latitude": 31.9314,
+      "longitude": -4.42663,
+      "population": 100870
+    }
+  ],
+  "TH": [
+    {
+      "name": "Bangkok",
+      "latitude": 13.75398,
+      "longitude": 100.50144,
+      "population": 5104476
+    },
+    {
+      "name": "Samut Prakan",
+      "latitude": 13.5976,
+      "longitude": 100.5972,
+      "population": 388920
+    },
+    {
+      "name": "Mueang Nonthaburi",
+      "latitude": 13.86075,
+      "longitude": 100.51477,
+      "population": 254375
+    },
+    {
+      "name": "Chon Buri",
+      "latitude": 13.3622,
+      "longitude": 100.98345,
+      "population": 219164
+    },
+    {
+      "name": "Phra Pradaeng",
+      "latitude": 13.65855,
+      "longitude": 100.53362,
+      "population": 196129
+    },
+    {
+      "name": "Bang Khae",
+      "latitude": 13.69301,
+      "longitude": 100.40755,
+      "population": 193002
+    },
+    {
+      "name": "Hat Yai",
+      "latitude": 7.00836,
+      "longitude": 100.47668,
+      "population": 191696
+    },
+    {
+      "name": "Pak Kret",
+      "latitude": 13.91179,
+      "longitude": 100.49774,
+      "population": 190272
+    },
+    {
+      "name": "Sai Mai",
+      "latitude": 13.92068,
+      "longitude": 100.64552,
+      "population": 188123
+    },
+    {
+      "name": "Si Racha",
+      "latitude": 13.17283,
+      "longitude": 100.93159,
+      "population": 178916
+    },
+    {
+      "name": "Watthana",
+      "latitude": 13.72978,
+      "longitude": 100.58536,
+      "population": 171150
+    },
+    {
+      "name": "Khlong Sam Wa",
+      "latitude": 13.87139,
+      "longitude": 100.73719,
+      "population": 169489
+    },
+    {
+      "name": "Bang Khun Thian",
+      "latitude": 13.66302,
+      "longitude": 100.43416,
+      "population": 165491
+    },
+    {
+      "name": "Lat Krabang",
+      "latitude": 13.72197,
+      "longitude": 100.78473,
+      "population": 163175
+    },
+    {
+      "name": "Chatuchak",
+      "latitude": 13.82895,
+      "longitude": 100.55931,
+      "population": 160906
+    },
+    {
+      "name": "Ban Khlong Prawet",
+      "latitude": 13.71904,
+      "longitude": 100.68146,
+      "population": 160671
+    },
+    {
+      "name": "Chom Thong",
+      "latitude": 13.67717,
+      "longitude": 100.48407,
+      "population": 158005
+    },
+    {
+      "name": "Nong Chok",
+      "latitude": 13.85585,
+      "longitude": 100.86216,
+      "population": 157138
+    },
+    {
+      "name": "Lampang",
+      "latitude": 18.29232,
+      "longitude": 99.49277,
+      "population": 156139
+    },
+    {
+      "name": "Nong Khaem",
+      "latitude": 13.70594,
+      "longitude": 100.34918,
+      "population": 150218
+    },
+    {
+      "name": "Bang Kapi",
+      "latitude": 13.7653,
+      "longitude": 100.647,
+      "population": 147800
+    },
+    {
+      "name": "Bueng Kum",
+      "latitude": 13.78528,
+      "longitude": 100.66958,
+      "population": 145830
+    },
+    {
+      "name": "Kabin Buri",
+      "latitude": 13.95133,
+      "longitude": 101.71739,
+      "population": 140056
+    },
+    {
+      "name": "Surat Thani",
+      "latitude": 9.14011,
+      "longitude": 99.33311,
+      "population": 132040
+    },
+    {
+      "name": "Udon Thani",
+      "latitude": 17.41567,
+      "longitude": 102.78589,
+      "population": 130531
+    },
+    {
+      "name": "Din Daeng",
+      "latitude": 13.7904,
+      "longitude": 100.57014,
+      "population": 130220
+    },
+    {
+      "name": "Chiang Mai",
+      "latitude": 18.79038,
+      "longitude": 98.98468,
+      "population": 127240
+    },
+    {
+      "name": "Nakhon Ratchasima",
+      "latitude": 14.97066,
+      "longitude": 102.10196,
+      "population": 126391
+    },
+    {
+      "name": "Hua Hin",
+      "latitude": 12.57065,
+      "longitude": 99.95876,
+      "population": 126355
+    },
+    {
+      "name": "Bang Sue",
+      "latitude": 13.81086,
+      "longitude": 100.53064,
+      "population": 125440
+    },
+    {
+      "name": "Ban Samae Dam",
+      "latitude": 13.58956,
+      "longitude": 100.38734,
+      "population": 125133
+    },
+    {
+      "name": "Ubon Ratchathani",
+      "latitude": 15.23844,
+      "longitude": 104.84866,
+      "population": 122533
+    },
+    {
+      "name": "Lat Phrao",
+      "latitude": 13.80335,
+      "longitude": 100.60696,
+      "population": 122182
+    },
+    {
+      "name": "Phasi Charoen",
+      "latitude": 13.71466,
+      "longitude": 100.43691,
+      "population": 122070
+    },
+    {
+      "name": "Ban I Chang",
+      "latitude": 13.71061,
+      "longitude": 99.89617,
+      "population": 119858
+    },
+    {
+      "name": "Thon Buri",
+      "latitude": 13.725,
+      "longitude": 100.48511,
+      "population": 119708
+    },
+    {
+      "name": "Khlong Luang",
+      "latitude": 14.06467,
+      "longitude": 100.64578,
+      "population": 118551
+    },
+    {
+      "name": "Nakhon Pathom",
+      "latitude": 13.8196,
+      "longitude": 100.04427,
+      "population": 117927
+    },
+    {
+      "name": "Bangkok Noi",
+      "latitude": 13.76266,
+      "longitude": 100.47798,
+      "population": 117793
+    },
+    {
+      "name": "Thung Khru",
+      "latitude": 13.62849,
+      "longitude": 100.50952,
+      "population": 116473
+    },
+    {
+      "name": "Pattaya",
+      "latitude": 12.93333,
+      "longitude": 100.88333,
+      "population": 116417
+    },
+    {
+      "name": "Suan Luang",
+      "latitude": 13.73028,
+      "longitude": 100.65138,
+      "population": 115658
+    },
+    {
+      "name": "Wang Thonglang",
+      "latitude": 13.78546,
+      "longitude": 100.61165,
+      "population": 114768
+    },
+    {
+      "name": "Khon Kaen",
+      "latitude": 16.44671,
+      "longitude": 102.833,
+      "population": 114459
+    },
+    {
+      "name": "Lak Si",
+      "latitude": 13.88724,
+      "longitude": 100.5792,
+      "population": 109770
+    },
+    {
+      "name": "Khlong Toei",
+      "latitude": 13.71014,
+      "longitude": 100.58192,
+      "population": 109041
+    },
+    {
+      "name": "Dusit",
+      "latitude": 13.77706,
+      "longitude": 100.51958,
+      "population": 107655
+    },
+    {
+      "name": "Rayong",
+      "latitude": 12.68095,
+      "longitude": 101.25798,
+      "population": 106737
+    },
+    {
+      "name": "Taling Chan",
+      "latitude": 13.77698,
+      "longitude": 100.4567,
+      "population": 105299
+    },
+    {
+      "name": "Bang Bon",
+      "latitude": 13.66185,
+      "longitude": 100.39567,
+      "population": 105161
+    }
+  ],
+  "CA": [
+    {
+      "name": "Toronto",
+      "latitude": 43.70643,
+      "longitude": -79.39864,
+      "population": 2794356
+    },
+    {
+      "name": "Montréal",
+      "latitude": 45.50884,
+      "longitude": -73.58781,
+      "population": 1762949
+    },
+    {
+      "name": "Calgary",
+      "latitude": 51.05011,
+      "longitude": -114.08529,
+      "population": 1306784
+    },
+    {
+      "name": "Ottawa",
+      "latitude": 45.41117,
+      "longitude": -75.69812,
+      "population": 1017449
+    },
+    {
+      "name": "Edmonton",
+      "latitude": 53.55014,
+      "longitude": -113.46871,
+      "population": 1010899
+    },
+    {
+      "name": "Winnipeg",
+      "latitude": 49.8844,
+      "longitude": -97.14704,
+      "population": 749607
+    },
+    {
+      "name": "Mississauga",
+      "latitude": 43.5789,
+      "longitude": -79.6583,
+      "population": 717961
+    },
+    {
+      "name": "Vancouver",
+      "latitude": 49.24966,
+      "longitude": -123.11934,
+      "population": 662248
+    },
+    {
+      "name": "Brampton",
+      "latitude": 43.68341,
+      "longitude": -79.76633,
+      "population": 656480
+    },
+    {
+      "name": "Hamilton",
+      "latitude": 43.25011,
+      "longitude": -79.84963,
+      "population": 569353
+    },
+    {
+      "name": "Surrey",
+      "latitude": 49.10635,
+      "longitude": -122.82509,
+      "population": 568322
+    },
+    {
+      "name": "Québec",
+      "latitude": 46.81228,
+      "longitude": -71.21454,
+      "population": 531902
+    },
+    {
+      "name": "Halifax",
+      "latitude": 44.64269,
+      "longitude": -63.57688,
+      "population": 471559
+    },
+    {
+      "name": "Laval",
+      "latitude": 45.56995,
+      "longitude": -73.692,
+      "population": 438366
+    },
+    {
+      "name": "London",
+      "latitude": 42.98339,
+      "longitude": -81.23304,
+      "population": 422324
+    },
+    {
+      "name": "Etobicoke",
+      "latitude": 43.64415,
+      "longitude": -79.56985,
+      "population": 365000
+    },
+    {
+      "name": "Markham",
+      "latitude": 43.86682,
+      "longitude": -79.2663,
+      "population": 338503
+    },
+    {
+      "name": "Vaughan",
+      "latitude": 43.8361,
+      "longitude": -79.49827,
+      "population": 323103
+    },
+    {
+      "name": "Gatineau",
+      "latitude": 45.47723,
+      "longitude": -75.70164,
+      "population": 300045
+    },
+    {
+      "name": "Victoria",
+      "latitude": 48.4359,
+      "longitude": -123.35155,
+      "population": 289625
+    },
+    {
+      "name": "Saskatoon",
+      "latitude": 52.13238,
+      "longitude": -106.66892,
+      "population": 266141
+    },
+    {
+      "name": "Kitchener",
+      "latitude": 43.42537,
+      "longitude": -80.5112,
+      "population": 256885
+    },
+    {
+      "name": "Burnaby",
+      "latitude": 49.26636,
+      "longitude": -122.95263,
+      "population": 249125
+    },
+    {
+      "name": "Windsor",
+      "latitude": 42.30008,
+      "longitude": -83.01654,
+      "population": 229660
+    },
+    {
+      "name": "Longueuil",
+      "latitude": 45.5152,
+      "longitude": -73.46818,
+      "population": 229330
+    },
+    {
+      "name": "Regina",
+      "latitude": 50.45008,
+      "longitude": -104.6178,
+      "population": 226404
+    },
+    {
+      "name": "Oakville",
+      "latitude": 43.45011,
+      "longitude": -79.68292,
+      "population": 213759
+    },
+    {
+      "name": "Richmond",
+      "latitude": 49.17003,
+      "longitude": -123.13683,
+      "population": 209937
+    },
+    {
+      "name": "Richmond Hill",
+      "latitude": 43.87111,
+      "longitude": -79.43725,
+      "population": 202022
+    },
+    {
+      "name": "Burlington",
+      "latitude": 43.38621,
+      "longitude": -79.83713,
+      "population": 186948
+    },
+    {
+      "name": "Nepean",
+      "latitude": 45.33619,
+      "longitude": -75.7225,
+      "population": 180000
+    },
+    {
+      "name": "Oshawa",
+      "latitude": 43.90012,
+      "longitude": -78.84957,
+      "population": 175383
+    },
+    {
+      "name": "Greater Sudbury",
+      "latitude": 46.49,
+      "longitude": -80.99001,
+      "population": 166004
+    },
+    {
+      "name": "Gloucester",
+      "latitude": 45.35,
+      "longitude": -75.63333,
+      "population": 150012
+    },
+    {
+      "name": "Saguenay",
+      "latitude": 48.41675,
+      "longitude": -71.06573,
+      "population": 148886
+    },
+    {
+      "name": "Coquitlam",
+      "latitude": 49.2846,
+      "longitude": -122.78217,
+      "population": 148625
+    },
+    {
+      "name": "Barrie",
+      "latitude": 44.40011,
+      "longitude": -79.66634,
+      "population": 147829
+    },
+    {
+      "name": "Kelowna",
+      "latitude": 49.88307,
+      "longitude": -119.48568,
+      "population": 144576
+    },
+    {
+      "name": "Trois-Rivières",
+      "latitude": 46.34515,
+      "longitude": -72.5477,
+      "population": 144472
+    },
+    {
+      "name": "Guelph",
+      "latitude": 43.54594,
+      "longitude": -80.25599,
+      "population": 143740
+    },
+    {
+      "name": "Lévis",
+      "latitude": 46.80326,
+      "longitude": -71.17793,
+      "population": 143414
+    },
+    {
+      "name": "Abbotsford",
+      "latitude": 49.05798,
+      "longitude": -122.25257,
+      "population": 141397
+    },
+    {
+      "name": "Whitby",
+      "latitude": 43.88342,
+      "longitude": -78.93287,
+      "population": 138501
+    },
+    {
+      "name": "St. Catharines",
+      "latitude": 43.17126,
+      "longitude": -79.24267,
+      "population": 136803
+    },
+    {
+      "name": "Milton",
+      "latitude": 43.51681,
+      "longitude": -79.88294,
+      "population": 132979
+    },
+    {
+      "name": "Langley",
+      "latitude": 49.10107,
+      "longitude": -122.65883,
+      "population": 132603
+    },
+    {
+      "name": "Kingston",
+      "latitude": 44.22976,
+      "longitude": -76.48098,
+      "population": 132485
+    },
+    {
+      "name": "Cambridge",
+      "latitude": 43.3601,
+      "longitude": -80.31269,
+      "population": 129920
+    },
+    {
+      "name": "Sherbrooke",
+      "latitude": 45.40008,
+      "longitude": -71.89908,
+      "population": 129447
+    },
+    {
+      "name": "Orléans",
+      "latitude": 45.45732,
+      "longitude": -75.50433,
+      "population": 125937
+    }
+  ],
+  "BR": [
+    {
+      "name": "São Paulo",
+      "latitude": -23.5475,
+      "longitude": -46.63611,
+      "population": 12400232
+    },
+    {
+      "name": "Rio de Janeiro",
+      "latitude": -22.90642,
+      "longitude": -43.18223,
+      "population": 6747815
+    },
+    {
+      "name": "Belo Horizonte",
+      "latitude": -19.92083,
+      "longitude": -43.93778,
+      "population": 2721564
+    },
+    {
+      "name": "Salvador",
+      "latitude": -12.97563,
+      "longitude": -38.49096,
+      "population": 2711840
+    },
+    {
+      "name": "Fortaleza",
+      "latitude": -3.71722,
+      "longitude": -38.54306,
+      "population": 2400000
+    },
+    {
+      "name": "Manaus",
+      "latitude": -3.10194,
+      "longitude": -60.025,
+      "population": 2219580
+    },
+    {
+      "name": "Brasília",
+      "latitude": -15.77972,
+      "longitude": -47.92972,
+      "population": 2207718
+    },
+    {
+      "name": "Curitiba",
+      "latitude": -25.42778,
+      "longitude": -49.27306,
+      "population": 1948626
+    },
+    {
+      "name": "Recife",
+      "latitude": -8.05389,
+      "longitude": -34.88111,
+      "population": 1653461
+    },
+    {
+      "name": "Goiânia",
+      "latitude": -16.67861,
+      "longitude": -49.25389,
+      "population": 1536097
+    },
+    {
+      "name": "Belém",
+      "latitude": -1.45583,
+      "longitude": -48.50444,
+      "population": 1499641
+    },
+    {
+      "name": "Porto Alegre",
+      "latitude": -30.03283,
+      "longitude": -51.23019,
+      "population": 1488252
+    },
+    {
+      "name": "Guarulhos",
+      "latitude": -23.46278,
+      "longitude": -46.53333,
+      "population": 1345364
+    },
+    {
+      "name": "Maceió",
+      "latitude": -9.66583,
+      "longitude": -35.73528,
+      "population": 1031597
+    },
+    {
+      "name": "Campinas",
+      "latitude": -22.90556,
+      "longitude": -47.06083,
+      "population": 1031554
+    },
+    {
+      "name": "São Luís",
+      "latitude": -2.52972,
+      "longitude": -44.30278,
+      "population": 917237
+    },
+    {
+      "name": "Campo Grande",
+      "latitude": -20.44278,
+      "longitude": -54.64639,
+      "population": 906092
+    },
+    {
+      "name": "Natal",
+      "latitude": -5.795,
+      "longitude": -35.20944,
+      "population": 896708
+    },
+    {
+      "name": "Teresina",
+      "latitude": -5.08917,
+      "longitude": -42.80194,
+      "population": 871126
+    },
+    {
+      "name": "Duque de Caxias",
+      "latitude": -22.78556,
+      "longitude": -43.31167,
+      "population": 866347
+    },
+    {
+      "name": "Nova Iguaçu",
+      "latitude": -22.75917,
+      "longitude": -43.45111,
+      "population": 843046
+    },
+    {
+      "name": "São Bernardo do Campo",
+      "latitude": -23.69389,
+      "longitude": -46.565,
+      "population": 840499
+    },
+    {
+      "name": "João Pessoa",
+      "latitude": -7.115,
+      "longitude": -34.86306,
+      "population": 817511
+    },
+    {
+      "name": "Sorocaba",
+      "latitude": -23.50167,
+      "longitude": -47.45806,
+      "population": 762172
+    },
+    {
+      "name": "Uberlândia",
+      "latitude": -18.91861,
+      "longitude": -48.27722,
+      "population": 754954
+    },
+    {
+      "name": "Osasco",
+      "latitude": -23.5325,
+      "longitude": -46.79167,
+      "population": 728615
+    },
+    {
+      "name": "São José dos Campos",
+      "latitude": -23.17944,
+      "longitude": -45.88694,
+      "population": 727078
+    },
+    {
+      "name": "Ribeirão Preto",
+      "latitude": -21.1775,
+      "longitude": -47.81028,
+      "population": 698642
+    },
+    {
+      "name": "Aracaju",
+      "latitude": -10.91111,
+      "longitude": -37.07167,
+      "population": 664908
+    },
+    {
+      "name": "Joinville",
+      "latitude": -26.30444,
+      "longitude": -48.84556,
+      "population": 664500
+    },
+    {
+      "name": "Santo André",
+      "latitude": -23.66389,
+      "longitude": -46.53833,
+      "population": 662373
+    },
+    {
+      "name": "Jaboatão dos Guararapes",
+      "latitude": -8.11278,
+      "longitude": -35.01472,
+      "population": 644037
+    },
+    {
+      "name": "Contagem",
+      "latitude": -19.93167,
+      "longitude": -44.05361,
+      "population": 627123
+    },
+    {
+      "name": "Cuiabá",
+      "latitude": -15.59611,
+      "longitude": -56.09667,
+      "population": 618124
+    },
+    {
+      "name": "Feira de Santana",
+      "latitude": -12.26667,
+      "longitude": -38.96667,
+      "population": 616272
+    },
+    {
+      "name": "Londrina",
+      "latitude": -23.31028,
+      "longitude": -51.16278,
+      "population": 581382
+    },
+    {
+      "name": "Porto Velho",
+      "latitude": -8.76194,
+      "longitude": -63.90389,
+      "population": 548952
+    },
+    {
+      "name": "Juiz de Fora",
+      "latitude": -21.76417,
+      "longitude": -43.35028,
+      "population": 540756
+    },
+    {
+      "name": "Ananindeua",
+      "latitude": -1.36556,
+      "longitude": -48.37222,
+      "population": 535547
+    },
+    {
+      "name": "Aparecida de Goiânia",
+      "latitude": -16.82333,
+      "longitude": -49.24389,
+      "population": 527796
+    },
+    {
+      "name": "Serra",
+      "latitude": -20.12861,
+      "longitude": -40.30778,
+      "population": 520653
+    },
+    {
+      "name": "Belford Roxo",
+      "latitude": -22.76417,
+      "longitude": -43.39944,
+      "population": 518384
+    },
+    {
+      "name": "Niterói",
+      "latitude": -22.88333,
+      "longitude": -43.10361,
+      "population": 515317
+    },
+    {
+      "name": "Macapá",
+      "latitude": 0.03889,
+      "longitude": -51.06639,
+      "population": 512902
+    },
+    {
+      "name": "Florianópolis",
+      "latitude": -27.59667,
+      "longitude": -48.54917,
+      "population": 508826
+    },
+    {
+      "name": "Campos dos Goytacazes",
+      "latitude": -21.75227,
+      "longitude": -41.33044,
+      "population": 483540
+    },
+    {
+      "name": "São José do Rio Preto",
+      "latitude": -20.81972,
+      "longitude": -49.37944,
+      "population": 480393
+    },
+    {
+      "name": "Caxias do Sul",
+      "latitude": -29.16806,
+      "longitude": -51.17944,
+      "population": 479599
+    },
+    {
+      "name": "São João de Meriti",
+      "latitude": -22.80389,
+      "longitude": -43.37222,
+      "population": 466536
+    },
+    {
+      "name": "Campina Grande",
+      "latitude": -7.23056,
+      "longitude": -35.88111,
+      "population": 443911
+    }
+  ],
+  "ES": [
+    {
+      "name": "Madrid",
+      "latitude": 40.4165,
+      "longitude": -3.70256,
+      "population": 3255944
+    },
+    {
+      "name": "Barcelona",
+      "latitude": 41.38879,
+      "longitude": 2.15899,
+      "population": 1686208
+    },
+    {
+      "name": "Valencia",
+      "latitude": 39.47391,
+      "longitude": -0.37966,
+      "population": 824340
+    },
+    {
+      "name": "Zaragoza",
+      "latitude": 41.65606,
+      "longitude": -0.87734,
+      "population": 686986
+    },
+    {
+      "name": "Sevilla",
+      "latitude": 37.38283,
+      "longitude": -5.97317,
+      "population": 686741
+    },
+    {
+      "name": "Málaga",
+      "latitude": 36.72016,
+      "longitude": -4.42034,
+      "population": 592346
+    },
+    {
+      "name": "Murcia",
+      "latitude": 37.98704,
+      "longitude": -1.13004,
+      "population": 471982
+    },
+    {
+      "name": "Palma",
+      "latitude": 39.56939,
+      "longitude": 2.65024,
+      "population": 438234
+    },
+    {
+      "name": "Las Palmas de Gran Canaria",
+      "latitude": 28.10178,
+      "longitude": -15.41573,
+      "population": 383516
+    },
+    {
+      "name": "Alicante",
+      "latitude": 38.34517,
+      "longitude": -0.48149,
+      "population": 348901
+    },
+    {
+      "name": "Bilbao",
+      "latitude": 43.26271,
+      "longitude": -2.92528,
+      "population": 347342
+    },
+    {
+      "name": "Córdoba",
+      "latitude": 37.89155,
+      "longitude": -4.77275,
+      "population": 325708
+    },
+    {
+      "name": "Valladolid",
+      "latitude": 41.65541,
+      "longitude": -4.72353,
+      "population": 300618
+    },
+    {
+      "name": "Vigo",
+      "latitude": 42.23282,
+      "longitude": -8.72264,
+      "population": 293642
+    },
+    {
+      "name": "Gijón",
+      "latitude": 43.53573,
+      "longitude": -5.66152,
+      "population": 271780
+    },
+    {
+      "name": "Gasteiz / Vitoria",
+      "latitude": 42.84998,
+      "longitude": -2.67268,
+      "population": 257407
+    },
+    {
+      "name": "L'Hospitalet de Llobregat",
+      "latitude": 41.35967,
+      "longitude": 2.10028,
+      "population": 257038
+    },
+    {
+      "name": "A Coruña",
+      "latitude": 43.37135,
+      "longitude": -8.396,
+      "population": 250438
+    },
+    {
+      "name": "Elche",
+      "latitude": 38.26218,
+      "longitude": -0.70107,
+      "population": 234765
+    },
+    {
+      "name": "Granada",
+      "latitude": 37.18817,
+      "longitude": -3.60667,
+      "population": 233532
+    },
+    {
+      "name": "Ciudad Lineal",
+      "latitude": 40.44505,
+      "longitude": -3.65132,
+      "population": 228171
+    },
+    {
+      "name": "Oviedo",
+      "latitude": 43.36029,
+      "longitude": -5.84476,
+      "population": 220027
+    },
+    {
+      "name": "Terrassa",
+      "latitude": 41.56667,
+      "longitude": 2.01667,
+      "population": 218535
+    },
+    {
+      "name": "Badalona",
+      "latitude": 41.45004,
+      "longitude": 2.24741,
+      "population": 217741
+    },
+    {
+      "name": "Cartagena",
+      "latitude": 37.60197,
+      "longitude": -0.98397,
+      "population": 213943
+    },
+    {
+      "name": "Jerez de la Frontera",
+      "latitude": 36.68645,
+      "longitude": -6.13606,
+      "population": 212879
+    },
+    {
+      "name": "Sabadell",
+      "latitude": 41.54329,
+      "longitude": 2.10942,
+      "population": 211734
+    },
+    {
+      "name": "Santa Cruz de Tenerife",
+      "latitude": 28.46824,
+      "longitude": -16.25462,
+      "population": 211359
+    },
+    {
+      "name": "Pamplona",
+      "latitude": 42.81687,
+      "longitude": -1.64323,
+      "population": 208243
+    },
+    {
+      "name": "Móstoles",
+      "latitude": 40.32234,
+      "longitude": -3.86496,
+      "population": 207095
+    },
+    {
+      "name": "Almería",
+      "latitude": 36.83814,
+      "longitude": -2.45974,
+      "population": 196851
+    },
+    {
+      "name": "Alcalá de Henares",
+      "latitude": 40.48205,
+      "longitude": -3.35996,
+      "population": 193751
+    },
+    {
+      "name": "Fuenlabrada",
+      "latitude": 40.28419,
+      "longitude": -3.79415,
+      "population": 190496
+    },
+    {
+      "name": "Leganés",
+      "latitude": 40.32718,
+      "longitude": -3.7635,
+      "population": 188425
+    },
+    {
+      "name": "Getafe",
+      "latitude": 40.30571,
+      "longitude": -3.73295,
+      "population": 187525
+    },
+    {
+      "name": "Donostia / San Sebastián",
+      "latitude": 43.31283,
+      "longitude": -1.97499,
+      "population": 185357
+    },
+    {
+      "name": "Burgos",
+      "latitude": 42.34106,
+      "longitude": -3.70184,
+      "population": 176418
+    },
+    {
+      "name": "Santander",
+      "latitude": 43.46589,
+      "longitude": -3.80493,
+      "population": 173635
+    },
+    {
+      "name": "Albacete",
+      "latitude": 38.99424,
+      "longitude": -1.85643,
+      "population": 173050
+    },
+    {
+      "name": "Alcorcón",
+      "latitude": 40.34582,
+      "longitude": -3.82487,
+      "population": 172384
+    },
+    {
+      "name": "Castelló de la Plana",
+      "latitude": 39.98567,
+      "longitude": -0.04935,
+      "population": 171857
+    },
+    {
+      "name": "Marbella",
+      "latitude": 36.51543,
+      "longitude": -4.88583,
+      "population": 156295
+    },
+    {
+      "name": "Logroño",
+      "latitude": 42.46615,
+      "longitude": -2.45115,
+      "population": 151164
+    },
+    {
+      "name": "La Laguna",
+      "latitude": 28.4853,
+      "longitude": -16.32014,
+      "population": 150661
+    },
+    {
+      "name": "Badajoz",
+      "latitude": 38.87789,
+      "longitude": -6.97061,
+      "population": 150530
+    },
+    {
+      "name": "Salamanca",
+      "latitude": 40.96882,
+      "longitude": -5.66388,
+      "population": 144825
+    },
+    {
+      "name": "Huelva",
+      "latitude": 37.26638,
+      "longitude": -6.94004,
+      "population": 144258
+    },
+    {
+      "name": "Tarragona",
+      "latitude": 41.11905,
+      "longitude": 1.24544,
+      "population": 141542
+    },
+    {
+      "name": "Lleida",
+      "latitude": 41.61674,
+      "longitude": 0.62218,
+      "population": 140797
+    },
+    {
+      "name": "Chamartín",
+      "latitude": 40.46206,
+      "longitude": -3.6766,
+      "population": 140000
+    }
+  ],
+  "EG": [
+    {
+      "name": "Cairo",
+      "latitude": 30.06263,
+      "longitude": 31.24967,
+      "population": 9606916
+    },
+    {
+      "name": "Alexandria",
+      "latitude": 31.20176,
+      "longitude": 29.91582,
+      "population": 5263542
+    },
+    {
+      "name": "Giza",
+      "latitude": 30.00944,
+      "longitude": 31.20861,
+      "population": 4367343
+    },
+    {
+      "name": "Shubrā al Khaymah",
+      "latitude": 30.12511,
+      "longitude": 31.25053,
+      "population": 1240289
+    },
+    {
+      "name": "Port Said",
+      "latitude": 31.26531,
+      "longitude": 32.3019,
+      "population": 780515
+    },
+    {
+      "name": "Suez",
+      "latitude": 29.97371,
+      "longitude": 32.52627,
+      "population": 699541
+    },
+    {
+      "name": "Al Mansurah",
+      "latitude": 31.03637,
+      "longitude": 31.38069,
+      "population": 621953
+    },
+    {
+      "name": "Al Maḩallah al Kubrá",
+      "latitude": 30.97063,
+      "longitude": 31.1669,
+      "population": 592573
+    },
+    {
+      "name": "Tanta",
+      "latitude": 30.78847,
+      "longitude": 31.00192,
+      "population": 576648
+    },
+    {
+      "name": "Assiut",
+      "latitude": 27.18096,
+      "longitude": 31.18368,
+      "population": 528669
+    },
+    {
+      "name": "Al Fayyum",
+      "latitude": 29.30995,
+      "longitude": 30.8418,
+      "population": 519047
+    },
+    {
+      "name": "Al Khuşūş",
+      "latitude": 30.15293,
+      "longitude": 31.31501,
+      "population": 488904
+    },
+    {
+      "name": "Esna",
+      "latitude": 25.29336,
+      "longitude": 32.55402,
+      "population": 462787
+    },
+    {
+      "name": "Zagazig",
+      "latitude": 30.58768,
+      "longitude": 31.502,
+      "population": 430445
+    },
+    {
+      "name": "Ismailia",
+      "latitude": 30.60427,
+      "longitude": 32.27225,
+      "population": 429465
+    },
+    {
+      "name": "Luxor",
+      "latitude": 25.69893,
+      "longitude": 32.6421,
+      "population": 422407
+    },
+    {
+      "name": "Kom Ombo",
+      "latitude": 24.47669,
+      "longitude": 32.94626,
+      "population": 409311
+    },
+    {
+      "name": "Aswān",
+      "latitude": 24.09082,
+      "longitude": 32.89942,
+      "population": 379774
+    },
+    {
+      "name": "6th of October City",
+      "latitude": 29.81667,
+      "longitude": 31.05,
+      "population": 368650
+    },
+    {
+      "name": "Damanhur",
+      "latitude": 31.03408,
+      "longitude": 30.46823,
+      "population": 318207
+    },
+    {
+      "name": "New Cairo",
+      "latitude": 30.03,
+      "longitude": 31.47,
+      "population": 313139
+    },
+    {
+      "name": "Damietta",
+      "latitude": 31.41648,
+      "longitude": 31.81332,
+      "population": 305920
+    },
+    {
+      "name": "Rosetta",
+      "latitude": 31.39951,
+      "longitude": 30.41718,
+      "population": 301795
+    },
+    {
+      "name": "Minya",
+      "latitude": 28.09193,
+      "longitude": 30.75813,
+      "population": 283605
+    },
+    {
+      "name": "Banī Suwayf",
+      "latitude": 29.07441,
+      "longitude": 31.09785,
+      "population": 273151
+    },
+    {
+      "name": "Shibīn al Kawm",
+      "latitude": 30.55258,
+      "longitude": 31.00904,
+      "population": 267945
+    },
+    {
+      "name": "Sohag",
+      "latitude": 26.55695,
+      "longitude": 31.69478,
+      "population": 266944
+    },
+    {
+      "name": "Az-Zuhūr",
+      "latitude": 31.26504,
+      "longitude": 32.26405,
+      "population": 266381
+    },
+    {
+      "name": "Qina",
+      "latitude": 26.16418,
+      "longitude": 32.72671,
+      "population": 252883
+    },
+    {
+      "name": "Al ‘Āshir min Ramaḑān",
+      "latitude": 30.29636,
+      "longitude": 31.74633,
+      "population": 246148
+    },
+    {
+      "name": "Ḩalwān",
+      "latitude": 29.84144,
+      "longitude": 31.30084,
+      "population": 230000
+    },
+    {
+      "name": "Mallawī",
+      "latitude": 27.73264,
+      "longitude": 30.84129,
+      "population": 212628
+    },
+    {
+      "name": "Hurghada",
+      "latitude": 27.25738,
+      "longitude": 33.81291,
+      "population": 207132
+    },
+    {
+      "name": "Arīsh",
+      "latitude": 31.13159,
+      "longitude": 33.79844,
+      "population": 199243
+    },
+    {
+      "name": "Kafr ash Shaykh",
+      "latitude": 31.11174,
+      "longitude": 30.93991,
+      "population": 194569
+    },
+    {
+      "name": "Bilbeis",
+      "latitude": 30.42039,
+      "longitude": 31.56223,
+      "population": 185237
+    },
+    {
+      "name": "Banhā",
+      "latitude": 30.45977,
+      "longitude": 31.1842,
+      "population": 182254
+    },
+    {
+      "name": "Idkū",
+      "latitude": 31.3073,
+      "longitude": 30.2981,
+      "population": 177152
+    },
+    {
+      "name": "Marsá Maţrūḩ",
+      "latitude": 31.3529,
+      "longitude": 27.23725,
+      "population": 176498
+    },
+    {
+      "name": "Al Maţarīyah",
+      "latitude": 31.18287,
+      "longitude": 32.03108,
+      "population": 162045
+    },
+    {
+      "name": "Qalyub",
+      "latitude": 30.17922,
+      "longitude": 31.2056,
+      "population": 156363
+    },
+    {
+      "name": "Al Ḩawāmidīyah",
+      "latitude": 29.9,
+      "longitude": 31.25,
+      "population": 155055
+    },
+    {
+      "name": "Abū Kabīr",
+      "latitude": 30.72508,
+      "longitude": 31.67148,
+      "population": 154466
+    },
+    {
+      "name": "Mīt Ghamr",
+      "latitude": 30.71524,
+      "longitude": 31.2592,
+      "population": 153754
+    },
+    {
+      "name": "Akhmīm",
+      "latitude": 26.5622,
+      "longitude": 31.74566,
+      "population": 151430
+    },
+    {
+      "name": "Girga",
+      "latitude": 26.33721,
+      "longitude": 31.89295,
+      "population": 151256
+    },
+    {
+      "name": "Disūq",
+      "latitude": 31.13259,
+      "longitude": 30.64784,
+      "population": 149291
+    },
+    {
+      "name": "Aḍ-Ḍawāḥy",
+      "latitude": 31.24408,
+      "longitude": 32.27731,
+      "population": 148624
+    },
+    {
+      "name": "Samālūţ",
+      "latitude": 28.31214,
+      "longitude": 30.71007,
+      "population": 142009
+    },
+    {
+      "name": "Al-'Ubūr",
+      "latitude": 30.22886,
+      "longitude": 31.48149,
+      "population": 138987
+    }
+  ],
+  "ID": [
+    {
+      "name": "Jakarta",
+      "latitude": -6.21462,
+      "longitude": 106.84513,
+      "population": 8540121
+    },
+    {
+      "name": "Surabaya",
+      "latitude": -7.24917,
+      "longitude": 112.75083,
+      "population": 3018022
+    },
+    {
+      "name": "Bekasi",
+      "latitude": -6.2349,
+      "longitude": 106.9896,
+      "population": 2648272
+    },
+    {
+      "name": "Bandung",
+      "latitude": -6.92222,
+      "longitude": 107.60694,
+      "population": 2528163
+    },
+    {
+      "name": "Medan",
+      "latitude": 3.58333,
+      "longitude": 98.66667,
+      "population": 2486283
+    },
+    {
+      "name": "Depok",
+      "latitude": -6.4,
+      "longitude": 106.81861,
+      "population": 2163635
+    },
+    {
+      "name": "Tangerang",
+      "latitude": -6.17806,
+      "longitude": 106.63,
+      "population": 1927815
+    },
+    {
+      "name": "Palembang",
+      "latitude": -2.91673,
+      "longitude": 104.7458,
+      "population": 1801367
+    },
+    {
+      "name": "Semarang",
+      "latitude": -6.99306,
+      "longitude": 110.42083,
+      "population": 1694740
+    },
+    {
+      "name": "Makassar",
+      "latitude": -5.14861,
+      "longitude": 119.43194,
+      "population": 1474393
+    },
+    {
+      "name": "South Tangerang",
+      "latitude": -6.28862,
+      "longitude": 106.71789,
+      "population": 1429529
+    },
+    {
+      "name": "Batam",
+      "latitude": 1.14937,
+      "longitude": 104.02491,
+      "population": 1296960
+    },
+    {
+      "name": "Jepara",
+      "latitude": -6.5924,
+      "longitude": 110.671,
+      "population": 1257912
+    },
+    {
+      "name": "Pekanbaru",
+      "latitude": 0.51667,
+      "longitude": 101.44167,
+      "population": 1167599
+    },
+    {
+      "name": "Bandar Lampung",
+      "latitude": -5.42917,
+      "longitude": 105.26111,
+      "population": 1166066
+    },
+    {
+      "name": "Bogor",
+      "latitude": -6.59444,
+      "longitude": 106.78917,
+      "population": 1078351
+    },
+    {
+      "name": "Padang",
+      "latitude": -0.94924,
+      "longitude": 100.35427,
+      "population": 942938
+    },
+    {
+      "name": "Malang",
+      "latitude": -7.9797,
+      "longitude": 112.6304,
+      "population": 889359
+    },
+    {
+      "name": "Samarinda",
+      "latitude": -0.49167,
+      "longitude": 117.14583,
+      "population": 865306
+    },
+    {
+      "name": "Tasikmalaya",
+      "latitude": -7.3274,
+      "longitude": 108.2207,
+      "population": 770839
+    },
+    {
+      "name": "Serang",
+      "latitude": -6.11528,
+      "longitude": 106.15417,
+      "population": 735651
+    },
+    {
+      "name": "Balikpapan",
+      "latitude": -1.26753,
+      "longitude": 116.82887,
+      "population": 695287
+    },
+    {
+      "name": "Pontianak",
+      "latitude": -0.03194,
+      "longitude": 109.325,
+      "population": 686019
+    },
+    {
+      "name": "Situbondo",
+      "latitude": -7.70623,
+      "longitude": 114.00976,
+      "population": 685967
+    },
+    {
+      "name": "Denpasar",
+      "latitude": -8.65,
+      "longitude": 115.21667,
+      "population": 670210
+    },
+    {
+      "name": "Banjarmasin",
+      "latitude": -3.31987,
+      "longitude": 114.59075,
+      "population": 657663
+    },
+    {
+      "name": "Jambi City",
+      "latitude": -1.6,
+      "longitude": 103.61667,
+      "population": 635101
+    },
+    {
+      "name": "Cimahi",
+      "latitude": -6.87222,
+      "longitude": 107.5425,
+      "population": 581994
+    },
+    {
+      "name": "Surakarta",
+      "latitude": -7.55611,
+      "longitude": 110.83167,
+      "population": 526870
+    },
+    {
+      "name": "Kupang",
+      "latitude": -10.17083,
+      "longitude": 123.60694,
+      "population": 474801
+    },
+    {
+      "name": "Cilegon",
+      "latitude": -6.0144,
+      "longitude": 106.0542,
+      "population": 470378
+    },
+    {
+      "name": "Manado",
+      "latitude": 1.48218,
+      "longitude": 124.84892,
+      "population": 458582
+    },
+    {
+      "name": "Mataram",
+      "latitude": -8.58333,
+      "longitude": 116.11667,
+      "population": 441147
+    },
+    {
+      "name": "Jayapura",
+      "latitude": -2.53371,
+      "longitude": 140.71813,
+      "population": 410852
+    },
+    {
+      "name": "Bengkulu",
+      "latitude": -3.80044,
+      "longitude": 102.26554,
+      "population": 397321
+    },
+    {
+      "name": "Palu",
+      "latitude": -0.90833,
+      "longitude": 119.87083,
+      "population": 389959
+    },
+    {
+      "name": "Yogyakarta",
+      "latitude": -7.80139,
+      "longitude": 110.36472,
+      "population": 375699
+    },
+    {
+      "name": "Sukabumi",
+      "latitude": -6.91806,
+      "longitude": 106.92667,
+      "population": 365735
+    },
+    {
+      "name": "Cibinong",
+      "latitude": -6.48167,
+      "longitude": 106.85417,
+      "population": 363424
+    },
+    {
+      "name": "Kendari",
+      "latitude": -3.9778,
+      "longitude": 122.51507,
+      "population": 351085
+    },
+    {
+      "name": "Dumai",
+      "latitude": 1.66711,
+      "longitude": 101.44316,
+      "population": 349389
+    },
+    {
+      "name": "Ambon",
+      "latitude": -3.69583,
+      "longitude": 128.18333,
+      "population": 347288
+    },
+    {
+      "name": "Cirebon",
+      "latitude": -6.7063,
+      "longitude": 108.557,
+      "population": 344851
+    },
+    {
+      "name": "Pekalongan",
+      "latitude": -6.8886,
+      "longitude": 109.6753,
+      "population": 324564
+    },
+    {
+      "name": "Palangkaraya",
+      "latitude": -2.20833,
+      "longitude": 113.91667,
+      "population": 318247
+    },
+    {
+      "name": "Percut",
+      "latitude": 3.6253,
+      "longitude": 98.864,
+      "population": 311063
+    },
+    {
+      "name": "Karawang",
+      "latitude": -6.30525,
+      "longitude": 107.3197,
+      "population": 307880
+    },
+    {
+      "name": "Kediri",
+      "latitude": -7.81667,
+      "longitude": 112.01667,
+      "population": 301424
+    },
+    {
+      "name": "Jember",
+      "latitude": -8.17211,
+      "longitude": 113.69953,
+      "population": 298585
+    },
+    {
+      "name": "Tegal",
+      "latitude": -6.8694,
+      "longitude": 109.1402,
+      "population": 297173
+    }
+  ],
+  "AU": [
+    {
+      "name": "Sydney",
+      "latitude": -33.86785,
+      "longitude": 151.20732,
+      "population": 5638830
+    },
+    {
+      "name": "Melbourne",
+      "latitude": -37.814,
+      "longitude": 144.96332,
+      "population": 5435590
+    },
+    {
+      "name": "Brisbane",
+      "latitude": -27.46794,
+      "longitude": 153.02809,
+      "population": 2780063
+    },
+    {
+      "name": "Perth",
+      "latitude": -31.95224,
+      "longitude": 115.8614,
+      "population": 2384371
+    },
+    {
+      "name": "Adelaide",
+      "latitude": -34.92866,
+      "longitude": 138.59863,
+      "population": 1469163
+    },
+    {
+      "name": "Gold Coast",
+      "latitude": -28.00029,
+      "longitude": 153.43088,
+      "population": 640778
+    },
+    {
+      "name": "Newcastle",
+      "latitude": -32.92953,
+      "longitude": 151.7801,
+      "population": 508437
+    },
+    {
+      "name": "Sunshine Coast",
+      "latitude": -26.65682,
+      "longitude": 153.07955,
+      "population": 398840
+    },
+    {
+      "name": "Canberra",
+      "latitude": -35.28346,
+      "longitude": 149.12807,
+      "population": 367752
+    },
+    {
+      "name": "Central Coast",
+      "latitude": -33.42979,
+      "longitude": 151.37144,
+      "population": 346596
+    },
+    {
+      "name": "Logan City",
+      "latitude": -27.63917,
+      "longitude": 153.10944,
+      "population": 345098
+    },
+    {
+      "name": "Geelong",
+      "latitude": -38.14711,
+      "longitude": 144.36069,
+      "population": 282809
+    },
+    {
+      "name": "Wollongong",
+      "latitude": -34.424,
+      "longitude": 150.89345,
+      "population": 280153
+    },
+    {
+      "name": "Hobart",
+      "latitude": -42.87936,
+      "longitude": 147.32941,
+      "population": 254930
+    },
+    {
+      "name": "Townsville",
+      "latitude": -19.26639,
+      "longitude": 146.80569,
+      "population": 201313
+    },
+    {
+      "name": "Cairns",
+      "latitude": -16.92366,
+      "longitude": 145.76613,
+      "population": 153075
+    },
+    {
+      "name": "Toowoomba",
+      "latitude": -27.56056,
+      "longitude": 151.95386,
+      "population": 142163
+    },
+    {
+      "name": "Darwin",
+      "latitude": -12.46113,
+      "longitude": 130.84185,
+      "population": 139902
+    },
+    {
+      "name": "Ballarat",
+      "latitude": -37.56622,
+      "longitude": 143.84957,
+      "population": 111973
+    },
+    {
+      "name": "Mandurah",
+      "latitude": -32.5269,
+      "longitude": 115.7217,
+      "population": 107643
+    },
+    {
+      "name": "Bendigo",
+      "latitude": -36.75818,
+      "longitude": 144.28024,
+      "population": 103034
+    }
+  ],
+  "MX": [
+    {
+      "name": "Mexico City",
+      "latitude": 19.42847,
+      "longitude": -99.12766,
+      "population": 12294193
+    },
+    {
+      "name": "Tijuana",
+      "latitude": 32.5027,
+      "longitude": -117.00371,
+      "population": 1922523
+    },
+    {
+      "name": "Iztapalapa",
+      "latitude": 19.35529,
+      "longitude": -99.06224,
+      "population": 1835486
+    },
+    {
+      "name": "Puebla",
+      "latitude": 19.04778,
+      "longitude": -98.20723,
+      "population": 1692181
+    },
+    {
+      "name": "Ecatepec de Morelos",
+      "latitude": 19.60492,
+      "longitude": -99.06064,
+      "population": 1645352
+    },
+    {
+      "name": "Santiago de Querétaro",
+      "latitude": 20.58806,
+      "longitude": -100.38806,
+      "population": 1594212
+    },
+    {
+      "name": "León de los Aldama",
+      "latitude": 21.12183,
+      "longitude": -101.68253,
+      "population": 1579803
+    },
+    {
+      "name": "Ciudad Juárez",
+      "latitude": 31.72024,
+      "longitude": -106.46084,
+      "population": 1512450
+    },
+    {
+      "name": "Zapopan",
+      "latitude": 20.72111,
+      "longitude": -103.38742,
+      "population": 1476491
+    },
+    {
+      "name": "Guadalajara",
+      "latitude": 20.67738,
+      "longitude": -103.34749,
+      "population": 1385629
+    },
+    {
+      "name": "Mérida",
+      "latitude": 20.967,
+      "longitude": -89.62318,
+      "population": 1201000
+    },
+    {
+      "name": "Gustavo Adolfo Madero",
+      "latitude": 19.49392,
+      "longitude": -99.11075,
+      "population": 1185772
+    },
+    {
+      "name": "Monterrey",
+      "latitude": 25.68435,
+      "longitude": -100.31721,
+      "population": 1135512
+    },
+    {
+      "name": "Ciudad Nezahualcoyotl",
+      "latitude": 19.40061,
+      "longitude": -99.01483,
+      "population": 1077208
+    },
+    {
+      "name": "Mexicali",
+      "latitude": 32.62781,
+      "longitude": -115.45446,
+      "population": 1032686
+    },
+    {
+      "name": "Chihuahua",
+      "latitude": 28.63528,
+      "longitude": -106.08889,
+      "population": 925762
+    },
+    {
+      "name": "Cancún",
+      "latitude": 21.17429,
+      "longitude": -86.84656,
+      "population": 888797
+    },
+    {
+      "name": "Naucalpan de Juárez",
+      "latitude": 19.47851,
+      "longitude": -99.23963,
+      "population": 834434
+    },
+    {
+      "name": "Hermosillo",
+      "latitude": 29.08874,
+      "longitude": -110.96677,
+      "population": 812229
+    },
+    {
+      "name": "Culiacán",
+      "latitude": 24.80209,
+      "longitude": -107.39421,
+      "population": 808416
+    },
+    {
+      "name": "Morelia",
+      "latitude": 19.70078,
+      "longitude": -101.18443,
+      "population": 743275
+    },
+    {
+      "name": "Torreón",
+      "latitude": 25.54389,
+      "longitude": -103.41898,
+      "population": 735340
+    },
+    {
+      "name": "San Luis Potosí",
+      "latitude": 22.15234,
+      "longitude": -100.97135,
+      "population": 722772
+    },
+    {
+      "name": "Aguascalientes",
+      "latitude": 21.88262,
+      "longitude": -102.2843,
+      "population": 722250
+    },
+    {
+      "name": "Saltillo",
+      "latitude": 25.42595,
+      "longitude": -100.97963,
+      "population": 709671
+    },
+    {
+      "name": "Guadalupe",
+      "latitude": 25.67663,
+      "longitude": -100.25907,
+      "population": 673616
+    },
+    {
+      "name": "Acapulco de Juárez",
+      "latitude": 16.84942,
+      "longitude": -99.90891,
+      "population": 658609
+    },
+    {
+      "name": "Tlalnepantla",
+      "latitude": 19.54005,
+      "longitude": -99.19538,
+      "population": 653410
+    },
+    {
+      "name": "Tlaquepaque",
+      "latitude": 20.64121,
+      "longitude": -103.29342,
+      "population": 650123
+    },
+    {
+      "name": "Coyoacán",
+      "latitude": 19.3467,
+      "longitude": -99.16174,
+      "population": 614447
+    },
+    {
+      "name": "Tuxtla",
+      "latitude": 16.75357,
+      "longitude": -93.11578,
+      "population": 604147
+    },
+    {
+      "name": "Reynosa",
+      "latitude": 26.08005,
+      "longitude": -98.28456,
+      "population": 589466
+    },
+    {
+      "name": "Tlalpan",
+      "latitude": 19.29513,
+      "longitude": -99.16206,
+      "population": 574577
+    },
+    {
+      "name": "Cuautitlán Izcalli",
+      "latitude": 19.64388,
+      "longitude": -99.21598,
+      "population": 555163
+    },
+    {
+      "name": "Cuauhtémoc",
+      "latitude": 19.44506,
+      "longitude": -99.14612,
+      "population": 531831
+    },
+    {
+      "name": "Victoria de Durango",
+      "latitude": 24.02032,
+      "longitude": -104.65756,
+      "population": 518709
+    },
+    {
+      "name": "Heroica Matamoros",
+      "latitude": 25.87972,
+      "longitude": -97.50417,
+      "population": 510739
+    },
+    {
+      "name": "Toluca",
+      "latitude": 19.28786,
+      "longitude": -99.65324,
+      "population": 489333
+    },
+    {
+      "name": "Ciudad López Mateos",
+      "latitude": 19.55793,
+      "longitude": -99.25675,
+      "population": 489160
+    },
+    {
+      "name": "Ciudad Apodaca",
+      "latitude": 25.78143,
+      "longitude": -100.18911,
+      "population": 467157
+    },
+    {
+      "name": "Ciudad General Escobedo",
+      "latitude": 25.79663,
+      "longitude": -100.31767,
+      "population": 454967
+    },
+    {
+      "name": "Ensenada",
+      "latitude": 31.87149,
+      "longitude": -116.60071,
+      "population": 443807
+    },
+    {
+      "name": "Xochimilco",
+      "latitude": 19.25465,
+      "longitude": -99.10356,
+      "population": 442178
+    },
+    {
+      "name": "Veracruz",
+      "latitude": 19.18095,
+      "longitude": -96.1429,
+      "population": 428323
+    },
+    {
+      "name": "Xalapa de Enríquez",
+      "latitude": 19.53124,
+      "longitude": -96.91589,
+      "population": 424755
+    },
+    {
+      "name": "Nuevo Laredo",
+      "latitude": 27.47629,
+      "longitude": -99.51639,
+      "population": 416055
+    },
+    {
+      "name": "Azcapotzalco",
+      "latitude": 19.48698,
+      "longitude": -99.18594,
+      "population": 414711
+    },
+    {
+      "name": "San Nicolás de los Garza",
+      "latitude": 25.74167,
+      "longitude": -100.30222,
+      "population": 412199
+    },
+    {
+      "name": "Tonalá",
+      "latitude": 20.62263,
+      "longitude": -103.24168,
+      "population": 408759
+    },
+    {
+      "name": "Ojo de Agua",
+      "latitude": 19.68028,
+      "longitude": -99.01,
+      "population": 386290
+    }
+  ],
+  "PT": [
+    {
+      "name": "Lisbon",
+      "latitude": 38.72509,
+      "longitude": -9.1498,
+      "population": 517802
+    },
+    {
+      "name": "Porto",
+      "latitude": 41.1485,
+      "longitude": -8.61097,
+      "population": 252687
+    },
+    {
+      "name": "Braga",
+      "latitude": 41.5514,
+      "longitude": -8.42311,
+      "population": 193324
+    },
+    {
+      "name": "Amadora",
+      "latitude": 38.75382,
+      "longitude": -9.23083,
+      "population": 178858
+    },
+    {
+      "name": "Coimbra",
+      "latitude": 40.20686,
+      "longitude": -8.41996,
+      "population": 140796
+    },
+    {
+      "name": "Leiria",
+      "latitude": 39.74362,
+      "longitude": -8.80705,
+      "population": 128640
+    },
+    {
+      "name": "Setúbal",
+      "latitude": 38.5244,
+      "longitude": -8.8882,
+      "population": 118166
+    },
+    {
+      "name": "Funchal",
+      "latitude": 32.66568,
+      "longitude": -16.92547,
+      "population": 105795
+    },
+    {
+      "name": "Viseu",
+      "latitude": 40.66165,
+      "longitude": -7.90905,
+      "population": 103502
+    },
+    {
+      "name": "Queluz",
+      "latitude": 38.75657,
+      "longitude": -9.25451,
+      "population": 103399
+    },
+    {
+      "name": "Aveiro",
+      "latitude": 40.64575,
+      "longitude": -8.64643,
+      "population": 80880
+    },
+    {
+      "name": "Faro",
+      "latitude": 37.01869,
+      "longitude": -7.92716,
+      "population": 70347
+    },
+    {
+      "name": "Évora",
+      "latitude": 38.56587,
+      "longitude": -7.90405,
+      "population": 53591
+    },
+    {
+      "name": "Guarda",
+      "latitude": 40.53754,
+      "longitude": -7.26631,
+      "population": 40126
+    },
+    {
+      "name": "Viana do Castelo",
+      "latitude": 41.69323,
+      "longitude": -8.83287,
+      "population": 36148
+    },
+    {
+      "name": "Bragança",
+      "latitude": 41.80716,
+      "longitude": -6.75898,
+      "population": 35341
+    },
+    {
+      "name": "Beja",
+      "latitude": 38.01469,
+      "longitude": -7.86284,
+      "population": 34760
+    },
+    {
+      "name": "Castelo Branco",
+      "latitude": 39.82364,
+      "longitude": -7.49101,
+      "population": 33479
+    },
+    {
+      "name": "Santarém",
+      "latitude": 39.23379,
+      "longitude": -8.68617,
+      "population": 29385
+    },
+    {
+      "name": "Portalegre",
+      "latitude": 39.29379,
+      "longitude": -7.43122,
+      "population": 22368
+    },
+    {
+      "name": "Ponta Delgada",
+      "latitude": 37.73952,
+      "longitude": -25.66874,
+      "population": 20056
+    },
+    {
+      "name": "Vila Real",
+      "latitude": 41.3001,
+      "longitude": -7.7432,
+      "population": 17001
+    }
+  ],
+  "TR": [
+    {
+      "name": "Istanbul",
+      "latitude": 41.01384,
+      "longitude": 28.94966,
+      "population": 15701602
+    },
+    {
+      "name": "Ankara",
+      "latitude": 39.91987,
+      "longitude": 32.85427,
+      "population": 3517182
+    },
+    {
+      "name": "Bursa",
+      "latitude": 40.19559,
+      "longitude": 29.06013,
+      "population": 3101833
+    },
+    {
+      "name": "İzmir",
+      "latitude": 38.41273,
+      "longitude": 27.13838,
+      "population": 2938292
+    },
+    {
+      "name": "Gaziantep",
+      "latitude": 37.05944,
+      "longitude": 37.3825,
+      "population": 2222415
+    },
+    {
+      "name": "Diyarbakır",
+      "latitude": 37.91363,
+      "longitude": 40.21721,
+      "population": 1833684
+    },
+    {
+      "name": "Adana",
+      "latitude": 36.98615,
+      "longitude": 35.32531,
+      "population": 1816750
+    },
+    {
+      "name": "Kayseri",
+      "latitude": 38.73222,
+      "longitude": 35.48528,
+      "population": 1452458
+    },
+    {
+      "name": "Konya",
+      "latitude": 37.87135,
+      "longitude": 32.48464,
+      "population": 1433861
+    },
+    {
+      "name": "Antalya",
+      "latitude": 36.90812,
+      "longitude": 30.69556,
+      "population": 1335002
+    },
+    {
+      "name": "Esenyurt",
+      "latitude": 41.02697,
+      "longitude": 28.67732,
+      "population": 983571
+    },
+    {
+      "name": "Eskişehir",
+      "latitude": 39.77667,
+      "longitude": 30.52056,
+      "population": 921630
+    },
+    {
+      "name": "Çankaya",
+      "latitude": 39.9179,
+      "longitude": 32.86268,
+      "population": 792189
+    },
+    {
+      "name": "Küçükçekmece",
+      "latitude": 40.99104,
+      "longitude": 28.77123,
+      "population": 792030
+    },
+    {
+      "name": "Erzurum",
+      "latitude": 39.90861,
+      "longitude": 41.27694,
+      "population": 767848
+    },
+    {
+      "name": "Malatya",
+      "latitude": 38.35018,
+      "longitude": 38.31667,
+      "population": 750491
+    },
+    {
+      "name": "Bağcılar",
+      "latitude": 41.03903,
+      "longitude": 28.85671,
+      "population": 740069
+    },
+    {
+      "name": "Bahçelievler",
+      "latitude": 41.00231,
+      "longitude": 28.8598,
+      "population": 576799
+    },
+    {
+      "name": "Umraniye",
+      "latitude": 41.01643,
+      "longitude": 29.12476,
+      "population": 573265
+    },
+    {
+      "name": "Mersin",
+      "latitude": 36.81196,
+      "longitude": 34.63886,
+      "population": 537842
+    },
+    {
+      "name": "Nilüfer",
+      "latitude": 40.21401,
+      "longitude": 28.91567,
+      "population": 536365
+    },
+    {
+      "name": "Van",
+      "latitude": 38.49457,
+      "longitude": 43.38323,
+      "population": 525016
+    },
+    {
+      "name": "Üsküdar",
+      "latitude": 41.02274,
+      "longitude": 29.01366,
+      "population": 524452
+    },
+    {
+      "name": "Esenler",
+      "latitude": 41.0435,
+      "longitude": 28.87619,
+      "population": 520235
+    },
+    {
+      "name": "Sancaktepe",
+      "latitude": 41.00244,
+      "longitude": 29.23187,
+      "population": 489848
+    },
+    {
+      "name": "Karabağlar",
+      "latitude": 38.382,
+      "longitude": 27.132,
+      "population": 479338
+    },
+    {
+      "name": "Batman",
+      "latitude": 37.88738,
+      "longitude": 41.13221,
+      "population": 452157
+    },
+    {
+      "name": "Muratpaşa",
+      "latitude": 36.89157,
+      "longitude": 30.76498,
+      "population": 450000
+    },
+    {
+      "name": "Şanlıurfa",
+      "latitude": 37.16708,
+      "longitude": 38.79392,
+      "population": 449549
+    },
+    {
+      "name": "Elazığ",
+      "latitude": 38.67431,
+      "longitude": 39.22321,
+      "population": 443363
+    },
+    {
+      "name": "Sultangazi",
+      "latitude": 41.10652,
+      "longitude": 28.86847,
+      "population": 436935
+    },
+    {
+      "name": "Maltepe",
+      "latitude": 40.93567,
+      "longitude": 29.15507,
+      "population": 427040
+    },
+    {
+      "name": "Beylikdüzü",
+      "latitude": 40.982,
+      "longitude": 28.6399,
+      "population": 415290
+    },
+    {
+      "name": "Antakya",
+      "latitude": 36.20655,
+      "longitude": 36.15722,
+      "population": 399045
+    },
+    {
+      "name": "Samsun",
+      "latitude": 41.27976,
+      "longitude": 36.3361,
+      "population": 394050
+    },
+    {
+      "name": "Kahramanmaraş",
+      "latitude": 37.5847,
+      "longitude": 36.92641,
+      "population": 384953
+    },
+    {
+      "name": "Uşak",
+      "latitude": 38.67351,
+      "longitude": 29.4058,
+      "population": 369433
+    },
+    {
+      "name": "Alanya",
+      "latitude": 36.54375,
+      "longitude": 31.99982,
+      "population": 364180
+    },
+    {
+      "name": "Ataşehir",
+      "latitude": 40.9833,
+      "longitude": 29.1167,
+      "population": 361615
+    },
+    {
+      "name": "Sultanbeyli",
+      "latitude": 40.96072,
+      "longitude": 29.27067,
+      "population": 358201
+    },
+    {
+      "name": "Fatih",
+      "latitude": 41.0225,
+      "longitude": 28.94083,
+      "population": 356025
+    },
+    {
+      "name": "Tarsus",
+      "latitude": 36.91766,
+      "longitude": 34.89277,
+      "population": 350732
+    },
+    {
+      "name": "Karşıyaka",
+      "latitude": 38.45772,
+      "longitude": 27.1142,
+      "population": 339624
+    },
+    {
+      "name": "Konak",
+      "latitude": 38.4,
+      "longitude": 27.1,
+      "population": 332277
+    },
+    {
+      "name": "Aksaray",
+      "latitude": 38.37255,
+      "longitude": 34.02537,
+      "population": 327575
+    },
+    {
+      "name": "Şişli",
+      "latitude": 41.06046,
+      "longitude": 28.98717,
+      "population": 314684
+    },
+    {
+      "name": "Denizli",
+      "latitude": 37.77417,
+      "longitude": 29.0875,
+      "population": 313238
+    },
+    {
+      "name": "Adıyaman",
+      "latitude": 37.76441,
+      "longitude": 38.27629,
+      "population": 290883
+    },
+    {
+      "name": "Adapazarı",
+      "latitude": 40.78056,
+      "longitude": 30.40333,
+      "population": 286787
+    },
+    {
+      "name": "Gebze",
+      "latitude": 40.80276,
+      "longitude": 29.43068,
+      "population": 281436
+    }
+  ],
+  "TZ": [
+    {
+      "name": "Dar es Salaam",
+      "latitude": -6.82349,
+      "longitude": 39.26951,
+      "population": 5383728
+    },
+    {
+      "name": "Mwanza",
+      "latitude": -2.51667,
+      "longitude": 32.9,
+      "population": 1104521
+    },
+    {
+      "name": "Dodoma",
+      "latitude": -6.17221,
+      "longitude": 35.73947,
+      "population": 765179
+    },
+    {
+      "name": "Zanzibar",
+      "latitude": -6.16394,
+      "longitude": 39.19793,
+      "population": 709809
+    },
+    {
+      "name": "Arusha",
+      "latitude": -3.36667,
+      "longitude": 36.68333,
+      "population": 617631
+    },
+    {
+      "name": "Mbeya",
+      "latitude": -8.9,
+      "longitude": 33.45,
+      "population": 541603
+    },
+    {
+      "name": "Morogoro",
+      "latitude": -6.82102,
+      "longitude": 37.66122,
+      "population": 471409
+    },
+    {
+      "name": "Kahama",
+      "latitude": -3.83333,
+      "longitude": 32.6,
+      "population": 453654
+    },
+    {
+      "name": "Tanga",
+      "latitude": -5.06893,
+      "longitude": 39.09875,
+      "population": 393429
+    },
+    {
+      "name": "Geita",
+      "latitude": -2.8725,
+      "longitude": 32.2325,
+      "population": 318006
+    },
+    {
+      "name": "Tabora",
+      "latitude": -5.01622,
+      "longitude": 32.82663,
+      "population": 308741
+    },
+    {
+      "name": "Sumbawanga",
+      "latitude": -7.96667,
+      "longitude": 31.61667,
+      "population": 303986
+    },
+    {
+      "name": "Songea",
+      "latitude": -10.68333,
+      "longitude": 35.65,
+      "population": 286285
+    },
+    {
+      "name": "Kibaha",
+      "latitude": -6.76667,
+      "longitude": 38.91667,
+      "population": 265360
+    },
+    {
+      "name": "Bariadi",
+      "latitude": -2.8,
+      "longitude": 33.98333,
+      "population": 260927
+    },
+    {
+      "name": "Kasulu",
+      "latitude": -4.57667,
+      "longitude": 30.1025,
+      "population": 238321
+    },
+    {
+      "name": "Singida",
+      "latitude": -4.81629,
+      "longitude": 34.74358,
+      "population": 232459
+    },
+    {
+      "name": "Kigoma",
+      "latitude": -4.87694,
+      "longitude": 29.62667,
+      "population": 232388
+    },
+    {
+      "name": "Moshi",
+      "latitude": -3.35,
+      "longitude": 37.33333,
+      "population": 221733
+    },
+    {
+      "name": "Tunduma",
+      "latitude": -9.3,
+      "longitude": 32.76667,
+      "population": 219309
+    },
+    {
+      "name": "Ifakara",
+      "latitude": -8.13333,
+      "longitude": 36.68333,
+      "population": 205843
+    },
+    {
+      "name": "Mpanda",
+      "latitude": -6.34379,
+      "longitude": 31.06951,
+      "population": 204338
+    },
+    {
+      "name": "Iringa",
+      "latitude": -7.76667,
+      "longitude": 35.7,
+      "population": 202490
+    },
+    {
+      "name": "Bunda",
+      "latitude": -2.02153,
+      "longitude": 33.87109,
+      "population": 182970
+    },
+    {
+      "name": "Musoma",
+      "latitude": -1.5,
+      "longitude": 33.8,
+      "population": 164172
+    },
+    {
+      "name": "Bukoba",
+      "latitude": -1.33167,
+      "longitude": 31.81222,
+      "population": 144938
+    },
+    {
+      "name": "Mtwara",
+      "latitude": -10.26667,
+      "longitude": 40.18333,
+      "population": 140793
+    },
+    {
+      "name": "Shinyanga",
+      "latitude": -3.66393,
+      "longitude": 33.42118,
+      "population": 139727
+    },
+    {
+      "name": "Tarime",
+      "latitude": -1.35,
+      "longitude": 34.36667,
+      "population": 133043
+    },
+    {
+      "name": "Nzega",
+      "latitude": -4.21667,
+      "longitude": 33.18333,
+      "population": 125193
+    },
+    {
+      "name": "Makumbako",
+      "latitude": -8.85,
+      "longitude": 34.83333,
+      "population": 116232
+    },
+    {
+      "name": "Sengerema",
+      "latitude": -2.66667,
+      "longitude": 32.65,
+      "population": 110000
+    },
+    {
+      "name": "Handeni",
+      "latitude": -5.43333,
+      "longitude": 38.01667,
+      "population": 108968
+    },
+    {
+      "name": "Katumba",
+      "latitude": -9.23333,
+      "longitude": 33.61667,
+      "population": 108558
+    },
+    {
+      "name": "Lindi",
+      "latitude": -9.99709,
+      "longitude": 39.71649,
+      "population": 95096
+    },
+    {
+      "name": "Njombe",
+      "latitude": -9.34917,
+      "longitude": 34.77167,
+      "population": 92537
+    },
+    {
+      "name": "Vwawa",
+      "latitude": -9.10806,
+      "longitude": 32.93472,
+      "population": 85000
+    },
+    {
+      "name": "Babati",
+      "latitude": -4.21667,
+      "longitude": 35.75,
+      "population": 67445
+    },
+    {
+      "name": "Chake Chake",
+      "latitude": -5.24586,
+      "longitude": 39.76659,
+      "population": 52047
+    },
+    {
+      "name": "Wete",
+      "latitude": -5.05589,
+      "longitude": 39.72938,
+      "population": 35951
+    }
+  ],
+  "KR": [
+    {
+      "name": "Seoul",
+      "latitude": 37.566,
+      "longitude": 126.9784,
+      "population": 10349312
+    },
+    {
+      "name": "Busan",
+      "latitude": 35.10168,
+      "longitude": 129.03004,
+      "population": 3285147
+    },
+    {
+      "name": "Incheon",
+      "latitude": 37.45646,
+      "longitude": 126.70515,
+      "population": 3015482
+    },
+    {
+      "name": "Daegu",
+      "latitude": 35.87028,
+      "longitude": 128.59111,
+      "population": 2365523
+    },
+    {
+      "name": "Daejeon",
+      "latitude": 36.34913,
+      "longitude": 127.38493,
+      "population": 1441203
+    },
+    {
+      "name": "Gwangju",
+      "latitude": 35.15472,
+      "longitude": 126.91556,
+      "population": 1401235
+    },
+    {
+      "name": "Suwon",
+      "latitude": 37.29111,
+      "longitude": 127.00889,
+      "population": 1234582
+    },
+    {
+      "name": "Ulsan",
+      "latitude": 35.53722,
+      "longitude": 129.31667,
+      "population": 1098421
+    },
+    {
+      "name": "Goyang-si",
+      "latitude": 37.65639,
+      "longitude": 126.835,
+      "population": 1061752
+    },
+    {
+      "name": "Changwon",
+      "latitude": 35.22806,
+      "longitude": 128.68111,
+      "population": 1025702
+    },
+    {
+      "name": "Seongnam-si",
+      "latitude": 37.43861,
+      "longitude": 127.13778,
+      "population": 914832
+    },
+    {
+      "name": "Cheongju-si",
+      "latitude": 36.63722,
+      "longitude": 127.48972,
+      "population": 852147
+    },
+    {
+      "name": "Bucheon-si",
+      "latitude": 37.49889,
+      "longitude": 126.78306,
+      "population": 850731
+    },
+    {
+      "name": "Cheonan",
+      "latitude": 36.8065,
+      "longitude": 127.1522,
+      "population": 658831
+    },
+    {
+      "name": "Hwaseong-si",
+      "latitude": 37.20682,
+      "longitude": 126.8169,
+      "population": 640890
+    },
+    {
+      "name": "Jeonju",
+      "latitude": 35.82194,
+      "longitude": 127.14889,
+      "population": 638421
+    },
+    {
+      "name": "Ansan-si",
+      "latitude": 37.32361,
+      "longitude": 126.82194,
+      "population": 623256
+    },
+    {
+      "name": "Anyang-si",
+      "latitude": 37.3925,
+      "longitude": 126.92694,
+      "population": 595644
+    },
+    {
+      "name": "Kimhae",
+      "latitude": 35.23417,
+      "longitude": 128.88111,
+      "population": 531966
+    },
+    {
+      "name": "Pohang",
+      "latitude": 36.02917,
+      "longitude": 129.36481,
+      "population": 492041
+    },
+    {
+      "name": "Jeju City",
+      "latitude": 33.50972,
+      "longitude": 126.52194,
+      "population": 488844
+    },
+    {
+      "name": "Uijeongbu-si",
+      "latitude": 37.7415,
+      "longitude": 127.0474,
+      "population": 479141
+    },
+    {
+      "name": "Masan",
+      "latitude": 35.12725,
+      "longitude": 126.83149,
+      "population": 434371
+    },
+    {
+      "name": "Gumi",
+      "latitude": 36.1136,
+      "longitude": 128.336,
+      "population": 404691
+    },
+    {
+      "name": "Sejong",
+      "latitude": 36.59245,
+      "longitude": 127.29223,
+      "population": 394630
+    },
+    {
+      "name": "Pyeongtaek",
+      "latitude": 36.99472,
+      "longitude": 127.08889,
+      "population": 364694
+    },
+    {
+      "name": "Yangsan",
+      "latitude": 35.34199,
+      "longitude": 129.03358,
+      "population": 358074
+    },
+    {
+      "name": "Gwangmyeong",
+      "latitude": 37.47722,
+      "longitude": 126.86639,
+      "population": 357545
+    },
+    {
+      "name": "Wŏnju",
+      "latitude": 37.35139,
+      "longitude": 127.94528,
+      "population": 332849
+    },
+    {
+      "name": "Chinju",
+      "latitude": 35.19278,
+      "longitude": 128.08472,
+      "population": 307242
+    },
+    {
+      "name": "Iksan",
+      "latitude": 35.94389,
+      "longitude": 126.95444,
+      "population": 307000
+    },
+    {
+      "name": "Gunpo",
+      "latitude": 37.3675,
+      "longitude": 126.94694,
+      "population": 286485
+    },
+    {
+      "name": "Chuncheon",
+      "latitude": 37.87472,
+      "longitude": 127.73417,
+      "population": 284855
+    },
+    {
+      "name": "Suncheon",
+      "latitude": 34.9505,
+      "longitude": 127.48784,
+      "population": 276375
+    },
+    {
+      "name": "Yeosu",
+      "latitude": 34.76062,
+      "longitude": 127.66215,
+      "population": 268823
+    },
+    {
+      "name": "Mokpo",
+      "latitude": 34.81282,
+      "longitude": 126.39181,
+      "population": 268402
+    },
+    {
+      "name": "Gyeongsan-si",
+      "latitude": 35.82333,
+      "longitude": 128.73778,
+      "population": 266951
+    },
+    {
+      "name": "Gunsan",
+      "latitude": 35.97861,
+      "longitude": 126.71139,
+      "population": 264656
+    },
+    {
+      "name": "Hanam",
+      "latitude": 37.54,
+      "longitude": 127.20556,
+      "population": 254415
+    },
+    {
+      "name": "Gyeongju",
+      "latitude": 35.84278,
+      "longitude": 129.21167,
+      "population": 245365
+    },
+    {
+      "name": "Osan",
+      "latitude": 37.15222,
+      "longitude": 127.07056,
+      "population": 238788
+    },
+    {
+      "name": "Geoje",
+      "latitude": 34.81379,
+      "longitude": 128.70556,
+      "population": 232921
+    },
+    {
+      "name": "Chungju",
+      "latitude": 36.97666,
+      "longitude": 127.9287,
+      "population": 209483
+    },
+    {
+      "name": "Gangneung",
+      "latitude": 37.75266,
+      "longitude": 128.87239,
+      "population": 208161
+    },
+    {
+      "name": "Gimpo-si",
+      "latitude": 37.62361,
+      "longitude": 126.71417,
+      "population": 203391
+    },
+    {
+      "name": "Icheon-si",
+      "latitude": 37.27917,
+      "longitude": 127.4425,
+      "population": 196230
+    },
+    {
+      "name": "Guri-si",
+      "latitude": 37.5986,
+      "longitude": 127.1394,
+      "population": 195236
+    },
+    {
+      "name": "Yangju",
+      "latitude": 37.83311,
+      "longitude": 127.06169,
+      "population": 179923
+    },
+    {
+      "name": "Seogwipo",
+      "latitude": 33.25333,
+      "longitude": 126.56181,
+      "population": 178552
+    },
+    {
+      "name": "Gijang",
+      "latitude": 35.24417,
+      "longitude": 129.21389,
+      "population": 176388
+    }
+  ],
+  "NZ": [
+    {
+      "name": "Auckland",
+      "latitude": -36.84853,
+      "longitude": 174.76349,
+      "population": 1547200
+    },
+    {
+      "name": "Christchurch",
+      "latitude": -43.53333,
+      "longitude": 172.63333,
+      "population": 419200
+    },
+    {
+      "name": "Wellington",
+      "latitude": -41.28664,
+      "longitude": 174.77557,
+      "population": 381900
+    },
+    {
+      "name": "Manukau City",
+      "latitude": -36.99282,
+      "longitude": 174.87986,
+      "population": 362000
+    },
+    {
+      "name": "Hamilton",
+      "latitude": -37.78333,
+      "longitude": 175.28333,
+      "population": 192100
+    },
+    {
+      "name": "Tauranga",
+      "latitude": -37.68611,
+      "longitude": 176.16667,
+      "population": 161000
+    },
+    {
+      "name": "Dunedin",
+      "latitude": -45.87416,
+      "longitude": 170.50361,
+      "population": 132800
+    },
+    {
+      "name": "Lower Hutt",
+      "latitude": -41.21667,
+      "longitude": 174.91667,
+      "population": 114200
+    },
+    {
+      "name": "Palmerston North",
+      "latitude": -40.35636,
+      "longitude": 175.61113,
+      "population": 90500
+    },
+    {
+      "name": "New Plymouth",
+      "latitude": -39.06667,
+      "longitude": 174.08333,
+      "population": 90100
+    },
+    {
+      "name": "Napier",
+      "latitude": -39.4926,
+      "longitude": 176.91233,
+      "population": 66400
+    },
+    {
+      "name": "Invercargill",
+      "latitude": -46.4,
+      "longitude": 168.35,
+      "population": 58000
+    },
+    {
+      "name": "Nelson",
+      "latitude": -41.27078,
+      "longitude": 173.28404,
+      "population": 54400
+    },
+    {
+      "name": "Whangarei",
+      "latitude": -35.73167,
+      "longitude": 174.32391,
+      "population": 50900
+    },
+    {
+      "name": "Gisborne",
+      "latitude": -38.65333,
+      "longitude": 178.00417,
+      "population": 38100
+    },
+    {
+      "name": "Blenheim",
+      "latitude": -41.51603,
+      "longitude": 173.9528,
+      "population": 29800
+    },
+    {
+      "name": "Richmond",
+      "latitude": -41.33333,
+      "longitude": 173.18333,
+      "population": 19950
+    },
+    {
+      "name": "Whakatane",
+      "latitude": -37.95855,
+      "longitude": 176.98545,
+      "population": 18602
+    }
+  ]
+}

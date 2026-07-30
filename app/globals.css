@@ -1680,9 +1680,22 @@ select:focus-visible {
   font-style: normal;
 }
 
+.cost-breakdown i small {
+  display: block;
+  margin-top: 0.22rem;
+  color: rgba(145, 219, 224, 0.58);
+  font-size: 0.49rem;
+  line-height: 1.35;
+}
+
+.cost-breakdown .route-cost {
+  grid-column: 1 / -1;
+}
+
 .cost-breakdown strong {
   font-size: 0.63rem;
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .estimate-note {
@@ -1690,6 +1703,11 @@ select:focus-visible {
   color: rgba(226, 241, 250, 0.35);
   font-size: 0.57rem;
   line-height: 1.5;
+}
+
+.estimate-note a {
+  color: rgba(145, 219, 224, 0.68);
+  text-underline-offset: 0.15em;
 }
 
 .readiness-grid {
