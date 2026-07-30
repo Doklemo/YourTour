@@ -218,8 +218,13 @@ export default function Home() {
           />
         </a>
         <div className="pilot-status">
-          <span />
-          {countries.length} country collections live
+          <span className="pilot-status-dot" />
+          <span className="pilot-status-full">
+            {countries.length} country collections live
+          </span>
+          <span className="pilot-status-compact">
+            {countries.length} live
+          </span>
         </div>
       </header>
 
