@@ -48,8 +48,19 @@ const currencies = {
 type CurrencyCode = keyof typeof currencies;
 
 const popularCities: Record<string, string[]> = {
-  NG: ["Lagos", "Abuja", "Port Harcourt", "Kano", "Enugu"],
-  GH: ["Accra", "Kumasi", "Takoradi", "Tamale"],
+  NG: [
+    "Lagos",
+    "Abuja",
+    "Port Harcourt",
+    "Kano",
+    "Enugu",
+    "Ibadan",
+    "Benin City",
+    "Calabar",
+    "Kaduna",
+    "Jos",
+  ],
+  GH: ["Accra", "Kumasi", "Takoradi", "Tamale", "Cape Coast", "Tema"],
   GB: ["London", "Manchester", "Birmingham", "Edinburgh", "Glasgow"],
   US: ["New York", "Atlanta", "Los Angeles", "Chicago", "Houston", "Miami"],
   CA: ["Toronto", "Vancouver", "Montreal", "Calgary", "Ottawa"],
@@ -79,9 +90,9 @@ const popularCities: Record<string, string[]> = {
   TZ: ["Dar es Salaam", "Arusha", "Zanzibar City"],
   TR: ["Istanbul", "Ankara", "Izmir", "Antalya"],
   KR: ["Seoul", "Busan", "Incheon", "Daegu", "Jeju City"],
-  RW: ["Kigali"],
-  SN: ["Dakar"],
-  CI: ["Abidjan", "Yamoussoukro"],
+  RW: ["Kigali", "Musanze", "Huye", "Rubavu", "Rusizi"],
+  SN: ["Dakar", "Saint-Louis", "Thiès", "Ziguinchor", "Touba"],
+  CI: ["Abidjan", "Yamoussoukro", "Bouaké", "San-Pédro", "Korhogo"],
 };
 
 function flagFromIso(isoA2: string) {
@@ -253,6 +264,13 @@ export default function DestinationPage() {
     label: code,
     meta: item.label,
   }));
+  const cityOptions: DropdownOption<string>[] = citySuggestions.map(
+    (cityName) => ({
+      value: cityName,
+      label: cityName,
+      meta: selectedOrigin?.name,
+    }),
+  );
 
   const breakdown = useMemo(() => {
     if (!destination || !country) {
@@ -572,20 +590,19 @@ export default function DestinationPage() {
                   searchPlaceholder="Search countries"
                 />
               </div>
-              <label className="field-wide">
+              <div className="planner-field field-wide city-dropdown-field">
                 <span>Starting city</span>
-                <input
-                  list="origin-city-list"
+                <Dropdown
+                  ariaLabel="Starting city"
                   value={city}
-                  placeholder="Enter your departure city"
-                  onChange={(event) => setCity(event.target.value)}
+                  options={cityOptions}
+                  onChange={setCity}
+                  searchable
+                  searchPlaceholder="Search cities"
+                  allowCustomValue
+                  customValueMeta="Use as departure city"
                 />
-                <datalist id="origin-city-list">
-                  {citySuggestions.map((item) => (
-                    <option key={item} value={item} />
-                  ))}
-                </datalist>
-              </label>
+              </div>
               <label>
                 <span>Travel date</span>
                 <input

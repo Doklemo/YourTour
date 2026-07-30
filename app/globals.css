@@ -1371,7 +1371,12 @@ select:focus-visible {
 
 .design-dropdown {
   position: relative;
+  z-index: 1;
   min-width: 0;
+}
+
+.design-dropdown.open {
+  z-index: 40;
 }
 
 .design-dropdown-trigger {
@@ -1499,6 +1504,12 @@ select:focus-visible {
     opacity 160ms ease,
     transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
   backdrop-filter: blur(24px);
+}
+
+.city-dropdown-field .design-dropdown-popover {
+  right: 0;
+  left: 0;
+  width: 100%;
 }
 
 .design-dropdown.open .design-dropdown-popover {

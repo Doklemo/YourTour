@@ -22,6 +22,8 @@ type DropdownProps<T extends string> = {
   onChange: (value: T) => void;
   searchable?: boolean;
   searchPlaceholder?: string;
+  allowCustomValue?: boolean;
+  customValueMeta?: string;
 };
 
 export function Dropdown<T extends string>({
@@ -31,6 +33,8 @@ export function Dropdown<T extends string>({
   onChange,
   searchable = false,
   searchPlaceholder = "Search",
+  allowCustomValue = false,
+  customValueMeta = "Use this value",
 }: DropdownProps<T>) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -38,6 +42,11 @@ export function Dropdown<T extends string>({
   const searchRef = useRef<HTMLInputElement>(null);
   const listId = useId();
   const selected = options.find((option) => option.value === value);
+  const customSelection: DropdownOption<T> | undefined =
+    !selected && allowCustomValue && value
+      ? { value, label: value, meta: customValueMeta }
+      : undefined;
+  const displayedSelection = selected ?? customSelection;
 
   const visibleOptions = useMemo(() => {
     const normalized = query.trim().toLowerCase();
@@ -48,6 +57,13 @@ export function Dropdown<T extends string>({
         .includes(normalized),
     );
   }, [options, query]);
+  const customQuery = query.trim();
+  const showCustomQuery =
+    allowCustomValue &&
+    Boolean(customQuery) &&
+    !options.some(
+      (option) => option.label.toLowerCase() === customQuery.toLowerCase(),
+    );
 
   useEffect(() => {
     const closeOnOutsideClick = (event: MouseEvent) => {
@@ -95,14 +111,16 @@ export function Dropdown<T extends string>({
         onClick={() => setOpen((current) => !current)}
       >
         <span className="design-dropdown-value">
-          {selected?.leading ? (
+          {displayedSelection?.leading ? (
             <i className="design-dropdown-leading" aria-hidden="true">
-              {selected.leading}
+              {displayedSelection.leading}
             </i>
           ) : null}
           <span>
-            <strong>{selected?.label ?? "Choose an option"}</strong>
-            {selected?.meta ? <small>{selected.meta}</small> : null}
+            <strong>{displayedSelection?.label ?? "Choose an option"}</strong>
+            {displayedSelection?.meta ? (
+              <small>{displayedSelection.meta}</small>
+            ) : null}
           </span>
         </span>
         <span className="design-dropdown-arrow" aria-hidden="true">
@@ -150,7 +168,28 @@ export function Dropdown<T extends string>({
               <em aria-hidden="true">✓</em>
             </button>
           ))}
-          {!visibleOptions.length ? (
+          {showCustomQuery ? (
+            <button
+              className="design-dropdown-custom"
+              type="button"
+              role="option"
+              aria-selected="false"
+              onClick={() =>
+                choose({
+                  value: customQuery as T,
+                  label: customQuery,
+                  meta: customValueMeta,
+                })
+              }
+            >
+              <span>
+                <strong>{customQuery}</strong>
+                <small>{customValueMeta}</small>
+              </span>
+              <em aria-hidden="true">＋</em>
+            </button>
+          ) : null}
+          {!visibleOptions.length && !showCustomQuery ? (
             <p className="design-dropdown-empty">No matching option</p>
           ) : null}
         </div>
