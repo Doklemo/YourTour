@@ -1,8 +1,8 @@
-# vinext-starter
+# YourTour
 
-A clean full-stack starter running on
-[vinext](https://github.com/cloudflare/vinext), with optional Cloudflare D1 and
-Drizzle support.
+An interactive travel-discovery platform that helps people explore curated
+destinations on a 3D globe, understand what a visit may require, estimate an
+origin-aware budget and ask destination-specific planning questions.
 
 ## Prerequisites
 
@@ -15,6 +15,21 @@ npm install
 npm run dev
 npm run build
 ```
+
+## Destination assistant
+
+The floating YourTour guide works immediately from the curated destination and
+trip-planning data. To enable more natural AI-assisted answers, configure these
+server-side environment variables in the hosting provider (never expose the key
+in client-side code):
+
+```text
+OPENAI_API_KEY=your_server_side_key
+OPENAI_MODEL=gpt-5.6-luna
+```
+
+`OPENAI_MODEL` is optional. If the AI service is unavailable, the assistant
+automatically falls back to the curated guide so the feature remains useful.
 
 This starter does not use `wrangler.jsonc`.
 

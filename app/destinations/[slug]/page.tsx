@@ -34,6 +34,13 @@ type GalleryImage = {
   source: string;
 };
 
+type AssistantMessage = {
+  id: string;
+  role: "user" | "assistant";
+  content: string;
+  mode?: "ai" | "curated";
+};
+
 const currencies = {
   NGN: { label: "Nigerian naira", rate: 1 },
   USD: { label: "US dollar", rate: 0.00065 },
@@ -153,6 +160,29 @@ export default function DestinationPage() {
   const [activeGalleryIndex, setActiveGalleryIndex] = useState<number | null>(
     null,
   );
+  const [assistantOpen, setAssistantOpen] = useState(false);
+  const [assistantInput, setAssistantInput] = useState("");
+  const [assistantBusy, setAssistantBusy] = useState(false);
+  const [assistantError, setAssistantError] = useState("");
+  const [assistantMessages, setAssistantMessages] = useState<
+    AssistantMessage[]
+  >(() => [
+    {
+      id: "welcome",
+      role: "assistant",
+      content: `Ask me anything about planning a visit to ${destination?.name ?? "this destination"}. I’ll use YourTour’s curated guide and your trip estimate.`,
+      mode: "curated",
+    },
+  ]);
+
+  useEffect(() => {
+    if (!assistantOpen) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setAssistantOpen(false);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [assistantOpen]);
 
   useEffect(() => {
     if (!plannerOpen) return;
@@ -408,6 +438,81 @@ export default function DestinationPage() {
     travellers,
   ]);
 
+  const formatMoney = (value: number) =>
+    new Intl.NumberFormat("en", {
+      style: "currency",
+      currency,
+      maximumFractionDigits: currency === "NGN" ? 0 : 2,
+    }).format(value * currencies[currency].rate);
+
+  const askAssistant = async (question: string) => {
+    const message = question.trim();
+    if (!message || assistantBusy || !destination) return;
+
+    const userMessage: AssistantMessage = {
+      id: `user-${params.slug}-${assistantMessages.length}`,
+      role: "user",
+      content: message,
+    };
+    setAssistantMessages((current) => [...current, userMessage]);
+    setAssistantInput("");
+    setAssistantError("");
+    setAssistantBusy(true);
+
+    try {
+      const response = await fetch("/api/location-assistant", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          destinationId: destination.id,
+          message,
+          history: assistantMessages.slice(-8).map(({ role, content }) => ({
+            role,
+            content,
+          })),
+          tripContext: {
+            originIso,
+            city,
+            startDate,
+            days,
+            adults,
+            children,
+            style,
+            currency,
+            estimatedTotal: formatMoney(breakdown.total),
+            transportMode: breakdown.transportMode,
+            travelDistanceKm: breakdown.travelDistanceKm,
+          },
+        }),
+      });
+      const payload = (await response.json()) as {
+        answer?: string;
+        mode?: "ai" | "curated";
+        error?: string;
+      };
+      if (!response.ok || !payload.answer) {
+        throw new Error(payload.error ?? "The guide could not answer just now.");
+      }
+      setAssistantMessages((current) => [
+        ...current,
+        {
+          id: `assistant-${params.slug}-${current.length}`,
+          role: "assistant",
+          content: payload.answer ?? "",
+          mode: payload.mode ?? "curated",
+        },
+      ]);
+    } catch (error) {
+      setAssistantError(
+        error instanceof Error
+          ? error.message
+          : "The guide could not answer just now.",
+      );
+    } finally {
+      setAssistantBusy(false);
+    }
+  };
+
   if (!destination || !country) {
     return (
       <main className="destination-missing">
@@ -419,13 +524,6 @@ export default function DestinationPage() {
       </main>
     );
   }
-
-  const formatMoney = (value: number) =>
-    new Intl.NumberFormat("en", {
-      style: "currency",
-      currency,
-      maximumFractionDigits: currency === "NGN" ? 0 : 2,
-    }).format(value * currencies[currency].rate);
 
   const changeOrigin = (isoA2: string) => {
     setOriginIso(isoA2);
@@ -527,7 +625,10 @@ export default function DestinationPage() {
             <button
               className="primary-journey-action"
               type="button"
-              onClick={() => setPlannerOpen(true)}
+              onClick={() => {
+                setAssistantOpen(false);
+                setPlannerOpen(true);
+              }}
             >
               Build my visit plan
               <span aria-hidden="true">→</span>
@@ -634,6 +735,132 @@ export default function DestinationPage() {
           </div>
         </div>
       ) : null}
+
+      {assistantOpen ? (
+        <aside
+          className="location-assistant-panel"
+          role="dialog"
+          aria-label={`Ask YourTour about ${destination.name}`}
+        >
+          <header className="location-assistant-header">
+            <span className="location-assistant-mark" aria-hidden="true">
+              ✦
+            </span>
+            <div>
+              <strong>YourTour AI</strong>
+              <small>Ask about {destination.name}</small>
+            </div>
+            <button
+              type="button"
+              onClick={() => setAssistantOpen(false)}
+              aria-label="Close YourTour AI"
+            >
+              ×
+            </button>
+          </header>
+
+          <div className="location-assistant-grounding">
+            <i aria-hidden="true" />
+            Grounded in our curated destination guide
+          </div>
+
+          <div className="location-assistant-prompts" aria-label="Suggested questions">
+            {[
+              "What should I pack?",
+              "How do I get there?",
+              "Is it family-friendly?",
+              "What should I budget?",
+            ].map((prompt) => (
+              <button
+                type="button"
+                key={prompt}
+                disabled={assistantBusy}
+                onClick={() => void askAssistant(prompt)}
+              >
+                {prompt}
+              </button>
+            ))}
+          </div>
+
+          <div className="location-assistant-messages" aria-live="polite">
+            {assistantMessages.map((message) => (
+              <article
+                className={`location-assistant-message ${message.role}`}
+                key={message.id}
+              >
+                <span>{message.content}</span>
+                {message.role === "assistant" && message.mode ? (
+                  <small>
+                    {message.mode === "ai" ? "AI-assisted guide" : "Curated guide"}
+                  </small>
+                ) : null}
+              </article>
+            ))}
+            {assistantBusy ? (
+              <div className="location-assistant-thinking" aria-label="YourTour AI is thinking">
+                <i />
+                <i />
+                <i />
+              </div>
+            ) : null}
+          </div>
+
+          {assistantError ? (
+            <p className="location-assistant-error" role="alert">
+              {assistantError}
+            </p>
+          ) : null}
+
+          <form
+            className="location-assistant-composer"
+            onSubmit={(event) => {
+              event.preventDefault();
+              void askAssistant(assistantInput);
+            }}
+          >
+            <textarea
+              rows={1}
+              maxLength={500}
+              value={assistantInput}
+              onChange={(event) => setAssistantInput(event.target.value)}
+              onKeyDown={(event) => {
+                if (event.key === "Enter" && !event.shiftKey) {
+                  event.preventDefault();
+                  void askAssistant(assistantInput);
+                }
+              }}
+              placeholder={`Ask about ${destination.name}…`}
+              aria-label={`Question about ${destination.name}`}
+            />
+            <button
+              type="submit"
+              disabled={assistantBusy || !assistantInput.trim()}
+              aria-label="Send question"
+            >
+              ↑
+            </button>
+          </form>
+          <p className="location-assistant-disclaimer">
+            Planning guidance only. Verify live prices, rules and safety updates.
+          </p>
+        </aside>
+      ) : null}
+
+      <button
+        className={`location-assistant-launcher ${assistantOpen ? "active" : ""}`}
+        type="button"
+        aria-expanded={assistantOpen}
+        onClick={() => {
+          setPlannerOpen(false);
+          setAssistantOpen((current) => !current);
+        }}
+      >
+        <span aria-hidden="true">✦</span>
+        <i>
+          Ask YourTour AI
+          <small>{destination.name} guide</small>
+        </i>
+      </button>
 
       <div
         className={`planner-backdrop ${plannerOpen ? "visible" : ""}`}
