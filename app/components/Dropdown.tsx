@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  useCallback,
   useEffect,
   useId,
   useMemo,
@@ -39,6 +40,7 @@ export function Dropdown<T extends string>({
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const rootRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
   const searchRef = useRef<HTMLInputElement>(null);
   const listId = useId();
   const selected = options.find((option) => option.value === value);
@@ -65,50 +67,54 @@ export function Dropdown<T extends string>({
       (option) => option.label.toLowerCase() === customQuery.toLowerCase(),
     );
 
+  const close = useCallback(() => {
+    setOpen(false);
+    setQuery("");
+  }, []);
+
   useEffect(() => {
     const closeOnOutsideClick = (event: MouseEvent) => {
       if (
         rootRef.current &&
         !rootRef.current.contains(event.target as Node)
       ) {
-        setOpen(false);
+        close();
       }
     };
 
-    const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
-    };
-
     document.addEventListener("mousedown", closeOnOutsideClick);
-    document.addEventListener("keydown", closeOnEscape);
-    return () => {
-      document.removeEventListener("mousedown", closeOnOutsideClick);
-      document.removeEventListener("keydown", closeOnEscape);
-    };
-  }, []);
+    return () => document.removeEventListener("mousedown", closeOnOutsideClick);
+  }, [close]);
 
   useEffect(() => {
-    if (open && searchable) {
-      window.requestAnimationFrame(() => searchRef.current?.focus());
-    }
-    if (!open) setQuery("");
+    if (!open || !searchable) return;
+    const frame = window.requestAnimationFrame(() => searchRef.current?.focus());
+    return () => window.cancelAnimationFrame(frame);
   }, [open, searchable]);
 
   const choose = (option: DropdownOption<T>) => {
     onChange(option.value);
-    setOpen(false);
+    close();
+    triggerRef.current?.focus();
   };
 
   return (
-    <div className={`design-dropdown ${open ? "open" : ""}`} ref={rootRef}>
+    <div className={`design-dropdown ${open ? "open" : ""}`} ref={rootRef} onKeyDown={(event) => {
+      if (!open || event.key !== "Escape") return;
+      event.preventDefault();
+      event.stopPropagation();
+      close();
+      triggerRef.current?.focus();
+    }}>
       <button
         className="design-dropdown-trigger"
+        ref={triggerRef}
         type="button"
         aria-label={ariaLabel}
         aria-expanded={open}
         aria-controls={listId}
         aria-haspopup="listbox"
-        onClick={() => setOpen((current) => !current)}
+        onClick={() => open ? close() : setOpen(true)}
       >
         <span className="design-dropdown-value">
           {displayedSelection?.leading ? (
@@ -128,7 +134,7 @@ export function Dropdown<T extends string>({
         </span>
       </button>
 
-      <div className="design-dropdown-popover">
+      <div className="design-dropdown-popover" inert={!open}>
         {searchable ? (
           <label className="design-dropdown-search">
             <span aria-hidden="true">⌕</span>

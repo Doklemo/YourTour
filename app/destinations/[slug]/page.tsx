@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { getCountry, getDestination } from "../../data";
 import {
@@ -8,6 +8,15 @@ import {
   type DropdownOption,
 } from "../../components/Dropdown";
 import majorCityData from "../../major-cities.json";
+import { useFavorites } from "../../components/useFavorites";
+import { ThemeSwitch } from "../../components/ThemeSwitch";
+import { TravelAssistant } from "../../components/TravelAssistant";
+import { useAssistantPage } from "../../components/useAssistantPage";
+import { BrandLogo } from "../../components/BrandLogo";
+import Link from "next/link";
+import { findSavedPlan, saveVisitPlan } from "../../saved-plans";
+import { destinationBadges } from "../../destination-badges";
+import "./location.css";
 
 type OriginCountry = {
   name: string;
@@ -31,14 +40,7 @@ type GalleryImage = {
   url: string;
   alt: string;
   credit: string;
-  source: string;
-};
-
-type AssistantMessage = {
-  id: string;
-  role: "user" | "assistant";
-  content: string;
-  mode?: "ai" | "curated";
+  source?: string;
 };
 
 const currencies = {
@@ -145,6 +147,8 @@ export default function DestinationPage() {
   const destination = getDestination(params.slug);
   const country = destination ? getCountry(destination.countryId) : undefined;
   const [plannerOpen, setPlannerOpen] = useState(false);
+  const plannerRef = useRef<HTMLDialogElement>(null);
+  const { favorites, toggleFavorite } = useFavorites();
   const [origins, setOrigins] = useState<OriginCountry[]>([]);
   const [originIso, setOriginIso] = useState("NG");
   const [city, setCity] = useState("Lagos");
@@ -154,63 +158,79 @@ export default function DestinationPage() {
   const [style, setStyle] = useState("Comfort");
   const [currency, setCurrency] = useState<CurrencyCode>("NGN");
   const [startDate, setStartDate] = useState("");
-  const [planSaved, setPlanSaved] = useState(false);
-  const [galleryImages, setGalleryImages] = useState<GalleryImage[]>([]);
-  const [galleryLoading, setGalleryLoading] = useState(true);
+  const [checkedItems, setCheckedItems] = useState<string[]>([]);
+  const [editingPlanId, setEditingPlanId] = useState<string>();
+  const [planLoadError, setPlanLoadError] = useState("");
+  const [saving, setSaving] = useState(false);
+  const [savedPlanKey, setSavedPlanKey] = useState("");
+  const [saveError, setSaveError] = useState("");
+  const [gallery, setGallery] = useState<{ slug: string; photos: GalleryImage[] }>();
+  const [previewIndex, setPreviewIndex] = useState(0);
+  const galleryImages = useMemo(() => {
+    if (!destination) return [];
+    const hero = destination.id === "paris" ? "/home/paris.png" : destination.image;
+    const photos = gallery?.slug === destination.id ? gallery.photos : [];
+    return [
+      { url: hero, alt: destination.id === "paris" ? "The Eiffel Tower against a blue sky" : destination.name, credit: "" },
+      ...photos.filter((photo) => photo.url !== hero),
+    ];
+  }, [destination, gallery]);
   const [activeGalleryIndex, setActiveGalleryIndex] = useState<number | null>(
     null,
   );
-  const [assistantOpen, setAssistantOpen] = useState(false);
-  const [assistantInput, setAssistantInput] = useState("");
-  const [assistantBusy, setAssistantBusy] = useState(false);
-  const [assistantError, setAssistantError] = useState("");
-  const [assistantMessages, setAssistantMessages] = useState<
-    AssistantMessage[]
-  >(() => [
-    {
-      id: "welcome",
-      role: "assistant",
-      content: `Ask me anything about planning a visit to ${destination?.name ?? "this destination"}. I’ll use YourTour’s curated guide and your trip estimate.`,
-      mode: "curated",
-    },
-  ]);
-
+  const assistantLaunch = useRef<HTMLButtonElement>(null);
+  const assistant = useAssistantPage(assistantLaunch);
   useEffect(() => {
-    if (!assistantOpen) return;
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setAssistantOpen(false);
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [assistantOpen]);
+    const id = new URLSearchParams(window.location.search).get("plan");
+    if (!id) return;
+    const frame = window.requestAnimationFrame(() => {
+      const plan = findSavedPlan(id);
+      if (!plan || plan.destinationId !== params.slug) {
+        setPlanLoadError("This saved trip is unavailable on this device.");
+        return;
+      }
+
+      const { originIso, city, startDate, days, adults, children, checkedItems } = plan;
+      const currency = Object.hasOwn(currencies, plan.currency) ? plan.currency as CurrencyCode : "NGN";
+      const style = ["Essential", "Comfort", "Premium"].includes(plan.style) ? plan.style : "Comfort";
+      setOriginIso(originIso);
+      setCity(city);
+      setStartDate(startDate);
+      setDays(days);
+      setAdults(adults);
+      setChildren(children);
+      setStyle(style);
+      setCurrency(currency);
+      setCheckedItems(checkedItems);
+      setEditingPlanId(plan.id);
+      setSavedPlanKey(JSON.stringify({ originIso, city, startDate, days, adults, children, style, currency, checkedItems }));
+      if (new URLSearchParams(window.location.search).get("assistant") !== "1") setPlannerOpen(true);
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [params.slug]);
 
   useEffect(() => {
     if (!plannerOpen) return;
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setPlannerOpen(false);
-    };
+    const dialog = plannerRef.current;
+    if (!dialog) return;
+    dialog.showModal();
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    window.addEventListener("keydown", handleKeyDown);
     return () => {
       document.body.style.overflow = previousOverflow;
-      window.removeEventListener("keydown", handleKeyDown);
+      dialog.close();
     };
   }, [plannerOpen]);
 
   useEffect(() => {
     let cancelled = false;
-    setGalleryLoading(true);
     fetch(`/api/destination-gallery/${params.slug}`)
       .then((response) => response.json())
       .then((payload: { images?: GalleryImage[] }) => {
-        if (!cancelled) setGalleryImages(payload.images?.slice(0, 6) ?? []);
+        if (!cancelled) setGallery({ slug: params.slug, photos: payload.images?.slice(0, 6) ?? [] });
       })
       .catch(() => {
-        if (!cancelled) setGalleryImages([]);
-      })
-      .finally(() => {
-        if (!cancelled) setGalleryLoading(false);
+        if (!cancelled) setGallery({ slug: params.slug, photos: [] });
       });
 
     return () => {
@@ -445,74 +465,6 @@ export default function DestinationPage() {
       maximumFractionDigits: currency === "NGN" ? 0 : 2,
     }).format(value * currencies[currency].rate);
 
-  const askAssistant = async (question: string) => {
-    const message = question.trim();
-    if (!message || assistantBusy || !destination) return;
-
-    const userMessage: AssistantMessage = {
-      id: `user-${params.slug}-${assistantMessages.length}`,
-      role: "user",
-      content: message,
-    };
-    setAssistantMessages((current) => [...current, userMessage]);
-    setAssistantInput("");
-    setAssistantError("");
-    setAssistantBusy(true);
-
-    try {
-      const response = await fetch("/api/location-assistant", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          destinationId: destination.id,
-          message,
-          history: assistantMessages.slice(-8).map(({ role, content }) => ({
-            role,
-            content,
-          })),
-          tripContext: {
-            originIso,
-            city,
-            startDate,
-            days,
-            adults,
-            children,
-            style,
-            currency,
-            estimatedTotal: formatMoney(breakdown.total),
-            transportMode: breakdown.transportMode,
-            travelDistanceKm: breakdown.travelDistanceKm,
-          },
-        }),
-      });
-      const payload = (await response.json()) as {
-        answer?: string;
-        mode?: "ai" | "curated";
-        error?: string;
-      };
-      if (!response.ok || !payload.answer) {
-        throw new Error(payload.error ?? "The guide could not answer just now.");
-      }
-      setAssistantMessages((current) => [
-        ...current,
-        {
-          id: `assistant-${params.slug}-${current.length}`,
-          role: "assistant",
-          content: payload.answer ?? "",
-          mode: payload.mode ?? "curated",
-        },
-      ]);
-    } catch (error) {
-      setAssistantError(
-        error instanceof Error
-          ? error.message
-          : "The guide could not answer just now.",
-      );
-    } finally {
-      setAssistantBusy(false);
-    }
-  };
-
   if (!destination || !country) {
     return (
       <main className="destination-missing">
@@ -530,152 +482,120 @@ export default function DestinationPage() {
     setCity(majorCities[isoA2]?.[0]?.name ?? "");
   };
 
-  const returnToCountry = () =>
-    router.push(
-      `/?country=${country.id}&destination=${destination.id}`,
+  const returnToCountry = () => {
+    const search = new URLSearchParams(window.location.search);
+    router.push(editingPlanId || search.has("plan") ? "/?tab=plans" : search.get("from") === "home"
+        ? "/"
+        : `/?country=${country.id}&destination=${destination.id}`,
     );
+  };
 
-  const savePlan = () => {
-    window.localStorage.setItem(
-      "yourtour-saved-plan",
-      JSON.stringify({
+  const planInputs = { originIso, city, startDate, days, adults, children, style, currency, checkedItems };
+  const planKey = JSON.stringify(planInputs);
+  const planSaved = savedPlanKey === planKey;
+
+  const savePlan = async () => {
+    setSaving(true);
+    setSaveError("");
+    try {
+      const plan = await saveVisitPlan({
         destinationId: destination.id,
         destination: destination.name,
         country: country.name,
-        originIso,
-        city,
-        startDate,
-        days,
-        adults,
-        children,
-        style,
-        currency,
+        ...planInputs,
         estimatedTotal: Math.round(breakdown.total),
-        savedAt: new Date().toISOString(),
-      }),
-    );
-    setPlanSaved(true);
+      }, editingPlanId);
+      setEditingPlanId(plan.id);
+      setSavedPlanKey(planKey);
+    } catch {
+      setSaveError("This device couldn’t save your plan. Check browser storage and try again.");
+    } finally {
+      setSaving(false);
+    }
   };
 
-  return (
-    <main
-      className="destination-page"
-      style={{ backgroundImage: `url(${destination.image})` }}
-    >
-      <div className="destination-page-overlay" />
+  const selectedPhoto = galleryImages[previewIndex] ?? galleryImages[0];
+  const isSaved = favorites.includes(destination.id);
 
-      <header className="destination-header">
-        <button
-          className="back-to-globe"
-          type="button"
-          onClick={returnToCountry}
-        >
-          <span aria-hidden="true">←</span>
-          Back to {country.name}
-        </button>
-        <a className="destination-brand" href="/" aria-label="YourTour home">
-          <img
-            className="brand-logo-image"
-            src="/brand/yourtour-logo.png"
-            alt="YourTour"
-          />
-        </a>
-        <span className="destination-location">
-          {country.name} · {destination.region}
-        </span>
+  return (
+    <>
+    <main className="location-details" hidden={assistant.open}>
+      <header className="location-topline">
+        <div className="location-topline-brand">
+          <Link href="/" aria-label="YourTour home"><BrandLogo /></Link>
+          <ThemeSwitch />
+        </div>
+        <div className="location-topline-title">
+          <button className="location-round location-back" type="button" onClick={returnToCountry} aria-label={editingPlanId || planLoadError ? "Back to My Plan" : "Back to explore"} />
+          <span>Location Details</span>
+        </div>
       </header>
 
-      <section className="destination-story">
-        <div className="story-main">
-          <span className="story-kicker">{destination.eyebrow}</span>
-          <h1>{destination.name}</h1>
-          <p>{destination.description}</p>
-          <section className="destination-gallery" aria-label={`${destination.name} photo highlights`}>
-            <div className="destination-gallery-heading">
-              <span>Photo highlights</span>
-              <small>
-                {galleryLoading
-                  ? "Finding local views"
-                  : `${galleryImages.length} community photographs`}
-              </small>
-            </div>
-            <div className="destination-gallery-grid">
-              {galleryLoading
-                ? Array.from({ length: 6 }, (_, index) => (
-                    <span
-                      className="gallery-image-skeleton"
-                      key={index}
-                      aria-hidden="true"
-                    />
-                  ))
-                : galleryImages.map((image, index) => (
-                    <button
-                      type="button"
-                      key={image.url}
-                      onClick={() => setActiveGalleryIndex(index)}
-                      aria-label={`Open photo ${index + 1} of ${galleryImages.length}`}
-                    >
-                      <img src={image.url} alt={image.alt} />
-                      <span>{String(index + 1).padStart(2, "0")}</span>
-                    </button>
-                  ))}
-            </div>
-          </section>
-          <div className="destination-actions">
-            <button
-              className="primary-journey-action"
-              type="button"
-              onClick={() => {
-                setAssistantOpen(false);
-                setPlannerOpen(true);
-              }}
-            >
-              Build my visit plan
-              <span aria-hidden="true">→</span>
+      {planLoadError && <p className="location-plan-error" role="alert">{planLoadError}</p>}
+
+      <section className="location-content" aria-labelledby="location-name">
+        <div className="location-media">
+          <div className="location-photo-frame">
+            <button className="location-photo" type="button" onClick={() => setActiveGalleryIndex(galleryImages.indexOf(selectedPhoto))} aria-label={`Open photo gallery for ${destination.name}`}>
+              <img src={selectedPhoto.url} alt={selectedPhoto.alt} />
             </button>
-            <button
-              className="quiet-journey-action"
-              type="button"
-              onClick={() => router.push("/")}
-            >
-              Explore another country
-            </button>
+            <button type="button" className={`location-round location-save ${isSaved ? "is-saved" : ""}`} aria-pressed={isSaved} aria-label={`Save ${destination.name}`} onClick={() => toggleFavorite(destination.id)} />
           </div>
+          {galleryImages.length > 1 && (
+            <section className="location-gallery" aria-labelledby="location-gallery-title">
+              <div className="location-gallery-heading">
+                <h2 id="location-gallery-title">Photo gallery</h2>
+                <button type="button" onClick={() => setActiveGalleryIndex(galleryImages.indexOf(selectedPhoto))}>View all {galleryImages.length} photos</button>
+              </div>
+              <div className="location-photo-pagination" aria-label="Choose a destination photo">
+                {galleryImages.map((photo, index) => (
+                  <button key={photo.url} type="button" aria-label={`Show photo ${index + 1}`} aria-pressed={selectedPhoto === photo} onClick={() => setPreviewIndex(index)}>
+                    <img src={photo.url} alt="" loading="lazy" />
+                  </button>
+                ))}
+              </div>
+            </section>
+          )}
         </div>
 
-        <aside className="story-detail">
-          <p>{destination.story}</p>
-          <div className="story-facts">
-            <span>
-              <small>Best time</small>
-              {destination.bestTime}
-            </span>
-            <span>
-              <small>Suggested stay</small>
-              {destination.duration}
-            </span>
-            <span>
-              <small>Traveller rating</small>★ {destination.rating}
-            </span>
-          </div>
-          <div className="activity-list">
-            {destination.activities.map((activity, index) => (
-              <span key={activity}>
-                <i>0{index + 1}</i>
-                {activity}
+        <div className="location-summary">
+          <div className="location-tags">
+            {destinationBadges(destination).map((badge) => (
+              <span key={badge.label}>
+                {badge.image ? <img src={badge.image} alt="" /> : <i aria-hidden="true">{badge.symbol}</i>}
+                {badge.label}
               </span>
             ))}
           </div>
-        </aside>
+          <div className="location-name-row">
+            <div>
+              <h1 id="location-name">{destination.name}</h1>
+              <p>{destination.region}, {country.name}</p>
+            </div>
+            <span className="location-rating" aria-label={`Rated ${destination.rating} out of 5`}>
+              <img src="/location/star.svg" alt="" />{destination.rating}
+            </span>
+          </div>
+          <dl className="location-facts">
+            <div><dt>Best time</dt><dd>{destination.bestTime}</dd></div>
+            <div><dt>Suggested stay</dt><dd>{destination.duration}</dd></div>
+          </dl>
+          <div className="location-description">
+            <p>{destination.description}</p>
+            <p>{destination.story}</p>
+            <h2>Things to do</h2>
+            <ul>{destination.activities.map((activity) => <li key={activity}>{activity}</li>)}</ul>
+          </div>
+        </div>
+        <div className="location-actions">
+          <button className="location-primary" type="button" onClick={() => {
+            setPlannerOpen(true);
+          }}>
+            {editingPlanId ? "Edit my visit plan" : "Build my visit plan"} <span className="location-arrow" aria-hidden="true" />
+          </button>
+          <button className="location-guide" type="button" aria-label="Ask YourTour AI" ref={assistantLaunch} onClick={assistant.show} />
+        </div>
       </section>
-
-      <div className="destination-progress" aria-hidden="true">
-        <span>Country</span>
-        <i />
-        <strong>Destination</strong>
-        <i />
-        <span>Visit plan</span>
-      </div>
 
       {activeGalleryIndex !== null && galleryImages[activeGalleryIndex] ? (
         <div
@@ -708,13 +628,11 @@ export default function DestinationPage() {
               alt={galleryImages[activeGalleryIndex].alt}
             />
             <div className="gallery-lightbox-footer">
-              <a
-                href={galleryImages[activeGalleryIndex].source}
-                target="_blank"
-                rel="noreferrer"
-              >
-                Photo: {galleryImages[activeGalleryIndex].credit}
-              </a>
+              {galleryImages[activeGalleryIndex].source && (
+                <a href={galleryImages[activeGalleryIndex].source} target="_blank" rel="noreferrer">
+                  Photo: {galleryImages[activeGalleryIndex].credit}
+                </a>
+              )}
               <div>
                 <button
                   type="button"
@@ -736,144 +654,24 @@ export default function DestinationPage() {
         </div>
       ) : null}
 
-      {assistantOpen ? (
-        <aside
-          className="location-assistant-panel"
-          role="dialog"
-          aria-label={`Ask YourTour about ${destination.name}`}
-        >
-          <header className="location-assistant-header">
-            <span className="location-assistant-mark" aria-hidden="true">
-              ✦
-            </span>
-            <div>
-              <strong>YourTour AI</strong>
-              <small>Ask about {destination.name}</small>
-            </div>
-            <button
-              type="button"
-              onClick={() => setAssistantOpen(false)}
-              aria-label="Close YourTour AI"
-            >
-              ×
-            </button>
-          </header>
-
-          <div className="location-assistant-grounding">
-            <i aria-hidden="true" />
-            Grounded in our curated destination guide
-          </div>
-
-          <div className="location-assistant-prompts" aria-label="Suggested questions">
-            {[
-              "What should I pack?",
-              "How do I get there?",
-              "Is it family-friendly?",
-              "What should I budget?",
-            ].map((prompt) => (
-              <button
-                type="button"
-                key={prompt}
-                disabled={assistantBusy}
-                onClick={() => void askAssistant(prompt)}
-              >
-                {prompt}
-              </button>
-            ))}
-          </div>
-
-          <div className="location-assistant-messages" aria-live="polite">
-            {assistantMessages.map((message) => (
-              <article
-                className={`location-assistant-message ${message.role}`}
-                key={message.id}
-              >
-                <span>{message.content}</span>
-                {message.role === "assistant" && message.mode ? (
-                  <small>
-                    {message.mode === "ai" ? "AI-assisted guide" : "Curated guide"}
-                  </small>
-                ) : null}
-              </article>
-            ))}
-            {assistantBusy ? (
-              <div className="location-assistant-thinking" aria-label="YourTour AI is thinking">
-                <i />
-                <i />
-                <i />
-              </div>
-            ) : null}
-          </div>
-
-          {assistantError ? (
-            <p className="location-assistant-error" role="alert">
-              {assistantError}
-            </p>
-          ) : null}
-
-          <form
-            className="location-assistant-composer"
-            onSubmit={(event) => {
-              event.preventDefault();
-              void askAssistant(assistantInput);
-            }}
-          >
-            <textarea
-              rows={1}
-              maxLength={500}
-              value={assistantInput}
-              onChange={(event) => setAssistantInput(event.target.value)}
-              onKeyDown={(event) => {
-                if (event.key === "Enter" && !event.shiftKey) {
-                  event.preventDefault();
-                  void askAssistant(assistantInput);
-                }
-              }}
-              placeholder={`Ask about ${destination.name}…`}
-              aria-label={`Question about ${destination.name}`}
-            />
-            <button
-              type="submit"
-              disabled={assistantBusy || !assistantInput.trim()}
-              aria-label="Send question"
-            >
-              ↑
-            </button>
-          </form>
-          <p className="location-assistant-disclaimer">
-            Planning guidance only. Verify live prices, rules and safety updates.
-          </p>
-        </aside>
-      ) : null}
-
-      <button
-        className={`location-assistant-launcher ${assistantOpen ? "active" : ""}`}
-        type="button"
-        aria-expanded={assistantOpen}
-        onClick={() => {
+      <dialog
+        ref={plannerRef}
+        className="planner-drawer location-planner"
+        aria-labelledby="visit-plan-title"
+        onCancel={(event) => {
+          event.preventDefault();
           setPlannerOpen(false);
-          setAssistantOpen((current) => !current);
+        }}
+        onClick={(event) => {
+          if (event.target !== event.currentTarget) return;
+          const rect = event.currentTarget.getBoundingClientRect();
+          if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) {
+            setPlannerOpen(false);
+          }
         }}
       >
-        <span aria-hidden="true">✦</span>
-        <i>
-          Ask YourTour AI
-          <small>{destination.name} guide</small>
-        </i>
-      </button>
-
-      <div
-        className={`planner-backdrop ${plannerOpen ? "visible" : ""}`}
-        onClick={() => setPlannerOpen(false)}
-        aria-hidden={!plannerOpen}
-      />
-      <aside
-        className={`planner-drawer ${plannerOpen ? "visible" : ""}`}
-        aria-hidden={!plannerOpen}
-        aria-label="Vacation readiness and cost plan"
-      >
         <div className="planner-drawer-topline">
-          <span>Your visit plan · {destination.name}</span>
+          <h2 id="visit-plan-title">{editingPlanId ? "Edit Visit Plan" : "Your Visit Plan"} · {destination.name}</h2>
           <button
             type="button"
             onClick={() => setPlannerOpen(false)}
@@ -886,7 +684,7 @@ export default function DestinationPage() {
         <div className="planner-scroll">
           <div className="planner-drawer-heading">
             <span>Plan with context</span>
-            <h2>Know what this trip could take.</h2>
+            <h2>Know what this trip could take</h2>
             <p>
               Start with your route and travel style. We’ll turn them into an
               early budget, preparation list and arrival guide.
@@ -895,7 +693,7 @@ export default function DestinationPage() {
 
           <section className="planner-section">
             <div className="planner-section-title">
-              <span>01</span>
+              <span aria-hidden="true">01</span>
               <h3>Your trip</h3>
             </div>
             <div className="planner-fields">
@@ -925,11 +723,13 @@ export default function DestinationPage() {
               </div>
               <label>
                 <span>Travel date</span>
-                <input
-                  type="date"
-                  value={startDate}
-                  onChange={(event) => setStartDate(event.target.value)}
-                />
+                <span className="location-date-control">
+                  <input
+                    type="date"
+                    value={startDate}
+                    onChange={(event) => setStartDate(event.target.value)}
+                  />
+                </span>
               </label>
               <label>
                 <span>Trip length</span>
@@ -993,7 +793,7 @@ export default function DestinationPage() {
 
           <section className="planner-section">
             <div className="planner-section-title">
-              <span>02</span>
+              <span aria-hidden="true">02</span>
               <h3>Planning estimate</h3>
             </div>
             <div className="planner-total">
@@ -1060,7 +860,7 @@ export default function DestinationPage() {
 
           <section className="planner-section">
             <div className="planner-section-title">
-              <span>03</span>
+              <span aria-hidden="true">03</span>
               <h3>Before you book</h3>
             </div>
             <div className="readiness-grid">
@@ -1102,7 +902,7 @@ export default function DestinationPage() {
 
           <section className="planner-section">
             <div className="planner-section-title">
-              <span>04</span>
+              <span aria-hidden="true">04</span>
               <h3>A useful trip shape</h3>
             </div>
             <div className="trip-shape">
@@ -1127,30 +927,46 @@ export default function DestinationPage() {
           <div className="planner-checklist">
             <strong>Your practical shortlist</strong>
             {[
-              "Check passport validity and destination entry rules",
-              "Compare travel insurance with medical and cancellation cover",
-              `Plan for ${destination.bestTime} conditions and pack accordingly`,
-              "Save bookings, contacts and key documents for offline access",
-              "Confirm airport transfers and local transport before departure",
-            ].map((item) => (
-              <label key={item}>
-                <input type="checkbox" />
-                <span>{item}</span>
+              ["passport", "Check passport validity and destination entry rules"],
+              ["insurance", "Compare travel insurance with medical and cancellation cover"],
+              ["packing", `Plan for ${destination.bestTime} conditions and pack accordingly`],
+              ["documents", "Save bookings, contacts and key documents for offline access"],
+              ["transport", "Confirm airport transfers and local transport before departure"],
+            ].map(([id, label]) => (
+              <label key={id}>
+                <input type="checkbox" checked={checkedItems.includes(id)} onChange={(event) => {
+                  const checked = event.target.checked;
+                  setCheckedItems((items) => checked ? [...items, id].sort() : items.filter((item) => item !== id));
+                }} />
+                <span>{label}</span>
               </label>
             ))}
           </div>
         </div>
 
-        <button
-          className={`continue-plan ${planSaved ? "saved" : ""}`}
-          type="button"
-          onClick={savePlan}
-          aria-live="polite"
-        >
-          {planSaved ? "Planning snapshot saved" : "Save on this device"}
-          <span aria-hidden="true">{planSaved ? "✓" : "→"}</span>
-        </button>
-      </aside>
+        <footer className="location-planner-footer">
+          {saveError && <p role="alert">{saveError}</p>}
+          <button className="location-primary" type="button" onClick={savePlan} disabled={saving || planSaved} aria-live="polite">
+            {saving ? "Saving…" : planSaved ? "Visit plan saved" : editingPlanId ? "Save changes" : "Save this visit plan"}
+            {planSaved ? <span aria-hidden="true">✓</span> : <span className="location-arrow" aria-hidden="true" />}
+          </button>
+          {planSaved && <button className="location-plan-return" type="button" onClick={() => router.push("/?tab=plans")}>Back to My Plan</button>}
+        </footer>
+      </dialog>
     </main>
+      <TravelAssistant
+        key={destination.id}
+        open={assistant.open}
+        onBack={assistant.back}
+        destinationId={destination.id}
+        destinationName={destination.name}
+        tripContext={{
+          ...planInputs,
+          estimatedTotal: formatMoney(breakdown.total),
+          transportMode: breakdown.transportMode,
+          travelDistanceKm: breakdown.travelDistanceKm,
+        }}
+      />
+    </>
   );
 }
