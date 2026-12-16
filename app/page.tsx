@@ -1,8 +1,9 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
-import { useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
-import { activeFilterChips, defaultFilters, matchesFilters, SearchFilters } from "./components/SearchFilters";
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
+import { activeFilterChips, defaultFilters, matchesFilters, sortPlaces, SearchFilters } from "./components/SearchFilters";
 import { DestinationStack } from "./components/DestinationStack";
 import ExploreGlobe from "./components/ExploreGlobe";
 import { useFavorites } from "./components/useFavorites";
@@ -10,19 +11,16 @@ import { ThemeSwitch } from "./components/ThemeSwitch";
 import { TravelAssistant } from "./components/TravelAssistant";
 import { useAssistantPage } from "./components/useAssistantPage";
 import { BrandLogo } from "./components/BrandLogo";
-import { deleteVisitPlan, useSavedPlans, type SavedPlan } from "./saved-plans";
+import { deleteVisitPlan, localDate, TripConflict, useSavedPlans, type SavedPlan } from "./saved-plans";
 import { countries, destinations, type Destination } from "./data";
 import { destinationBadges } from "./destination-badges";
+import { TripActions } from "./components/TripActions";
 import "./home.css";
 
 const countryNames = new Map(countries.map((country) => [country.id, country.name]));
 const featuredIds = ["paris", "kyoto", "lekki", "fuji", "dolomites", "obudu"];
 const featured = featuredIds.flatMap((id) => destinations.find((place) => place.id === id) ?? []);
 const places = [...featured, ...destinations.filter((place) => !featuredIds.includes(place.id))];
-const featuredImages: Record<string, string> = {
-  paris: "/home/paris.png",
-  kyoto: "/home/japan.png",
-};
 const locationEvent = "yourtour-location";
 
 type Screen = "explore" | "plans" | "saved";
@@ -43,9 +41,7 @@ function subscribeToLocation(callback: () => void) {
 
 const emptyLocation = () => "";
 const locationSearch = () => window.location.search;
-function destinationLink(place: Destination) {
-  return `/destinations/${place.id}?from=home`;
-}
+
 
 function formatPlanDate(value: string) {
   const date = new Date(value);
@@ -70,7 +66,8 @@ function DestinationEmptyState({ saved = false, onBrowse }: { saved?: boolean; o
   );
 }
 
-function DestinationCard({ place, saved, onSave }: {
+function DestinationCard({ place, saved, onSave, href }: {
+  href: string;
   place: Destination;
   saved: boolean;
   onSave: () => void;
@@ -79,9 +76,10 @@ function DestinationCard({ place, saved, onSave }: {
   const badges = destinationBadges(place);
   return (
     <article className="home-card">
-      {/* Destination photos are supplied by both local files and destination data. */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className="home-card-photo" src={featuredImages[place.id] ?? place.image} alt="" loading={place.id === "paris" ? "eager" : "lazy"} />
+      <Image className="home-card-photo" src={place.image} alt=""
+        fill sizes="(max-width: 600px) 90vw, (max-width: 1024px) 55vw, 580px"
+        unoptimized={place.image.startsWith("/api/")} loading={place.id === "paris" ? "eager" : "lazy"}
+        fetchPriority={place.id === "paris" ? "high" : "auto"} />
       <div className="home-card-top">
         <div className="home-card-badges">
           {badges.map(badge => <span key={badge.label}>
@@ -97,10 +95,10 @@ function DestinationCard({ place, saved, onSave }: {
         <p>{isParis ? place.name : place.region}, {countryNames.get(place.countryId)}</p>
         <h2>{isParis ? "Eiffel Tower" : place.name}</h2>
         <div className="home-card-facts">
-          <span aria-label={`Rated ${place.rating} out of 5`}>{place.rating}</span>
-          <span>{isParis ? "150 Reviews" : place.duration}</span>
+          <span>{place.duration}</span>
+          <span>~₦{place.dailyCost.toLocaleString("en-NG")}/day</span>
         </div>
-        <Link className="home-card-link" href={destinationLink(place)} aria-label={`See details for ${place.name}`}>
+        <Link className="home-card-link" href={href} data-place={place.id} aria-label={`See details for ${place.name}`}>
           See details <Icon name="arrow" />
         </Link>
       </div>
@@ -109,20 +107,26 @@ function DestinationCard({ place, saved, onSave }: {
 }
 
 export default function Home() {
-  const [activeScreen, setActiveScreen] = useState<Screen>("explore");
-  const [query, setQuery] = useState("");
   const assistantLaunch = useRef<HTMLButtonElement>(null);
   const assistant = useAssistantPage(assistantLaunch);
-  const [filters, setFilters] = useState(defaultFilters);
-  const [browseAll, setBrowseAll] = useState(false);
   const filterButton = useRef<HTMLButtonElement>(null);
   const [filtersOpen, setFiltersOpen] = useState(false);
-  const [featuredIndex, setFeaturedIndex] = useState(0);
   const location = useSyncExternalStore(subscribeToLocation, locationSearch, emptyLocation);
-  const { favorites, toggleFavorite } = useFavorites();
+  const { favorites, toggleFavorite, favoriteError } = useFavorites();
   const savedPlaces = places.filter(place => favorites.includes(place.id));
-  const plans = useSavedPlans();
+  const { plans, storageError, partial } = useSavedPlans();
   const deleteDialog = useRef<HTMLDialogElement>(null);
+  const [period, setPeriod] = useState("All trips");
+  const [planSort, setPlanSort] = useState("Recently saved");
+  const today = localDate();
+  const visiblePlans = plans.filter(plan => {
+    if (period === "All trips") return true;
+    if (!plan.startDate) return period === "Undated";
+    const end = Date.parse(plan.startDate) + plan.days * 86400000;
+    return period === (end <= Date.parse(today) ? "Past" : "Upcoming & active");
+  });
+  if (planSort === "Travel date") visiblePlans.sort((a, b) => (a.startDate || "z").localeCompare(b.startDate || "z"));
+  if (planSort === "Lowest cost") visiblePlans.sort((a, b) => a.estimatedTotal - b.estimatedTotal);
   const plansHeading = useRef<HTMLHeadingElement>(null);
   const [planToDelete, setPlanToDelete] = useState<SavedPlan>();
   const [deleting, setDeleting] = useState(false);
@@ -131,45 +135,69 @@ export default function Home() {
 
   const url = new URLSearchParams(location);
   const globe = url.get("view") === "globe" || url.has("country");
-  const screen = url.get("tab") === "plans" ? "plans" : activeScreen;
+  const tab = url.get("tab");
+  const screen: Screen = tab === "plans" || tab === "saved" ? tab : "explore";
+  const query = url.get("q") ?? "";
+  const browseAll = url.has("all");
+  const featuredIndex = Math.max(0, featured.findIndex(place => place.id === url.get("card")));
+  const filters = {
+    country: url.get("region") ?? "",
+    budget: Number(url.get("budget")) || 0,
+    saved: url.has("favorites"),
+    month: url.get("month") ?? "",
+    experience: url.get("experience") ?? "",
+    length: url.get("length") ?? "",
+    sort: url.get("sort") ?? "",
+  };
+
+  useEffect(() => {
+    const place = new URLSearchParams(location).get("returnTo");
+    if (!place) return;
+    const frame = requestAnimationFrame(() => {
+      const link = document.querySelector<HTMLElement>(`[data-place="${CSS.escape(place)}"]`);
+      link?.scrollIntoView({ block: "center" });
+      link?.focus({ preventScroll: true });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [location]);
   const term = query.trim().toLocaleLowerCase();
   const chips = activeFilterChips(filters);
   const filterCount = chips.length;
   const hasSearch = Boolean(term || filterCount || browseAll);
   const candidates = term ? places.filter(place => {
-    const searchable = [place.name, place.region, countryNames.get(place.countryId), place.eyebrow,
+    const searchable = [place.name, place.region, countryNames.get(place.countryId), place.eyebrow, ...destinationBadges(place).map(b => b.label),
       place.id === "paris" ? "Eiffel Tower" : "", ...place.activities].join(" ").toLocaleLowerCase();
     return searchable.includes(term);
   }) : places;
-  const results = hasSearch ? candidates.filter(place => matchesFilters(place, filters, favorites)) : featured;
+  const results = hasSearch ? sortPlaces(candidates.filter(place => matchesFilters(place, filters, favorites)), filters.sort) : featured;
+
+  function updateLocation(changes: Record<string, string | number | boolean>) {
+    const params = new URLSearchParams(window.location.search);
+    params.delete("returnTo");
+    for (const [key, value] of Object.entries(changes)) {
+      if (value) params.set(key, String(value));
+      else params.delete(key);
+    }
+    window.history.replaceState(null, "", params.size ? "/?" + params : "/");
+    window.dispatchEvent(new Event(locationEvent));
+  }
 
   function setScreen(next: Screen) {
-    setActiveScreen(next === "plans" ? "explore" : next);
-    if (next === "plans") url.set("tab", "plans");
-    else url.delete("tab");
-    const search = url.toString();
-    const target = search ? "/?" + search : "/";
-    if (target === window.location.pathname + window.location.search) return;
-    window.history.replaceState(null, "", target);
-    window.dispatchEvent(new Event(locationEvent));
+    updateLocation({ tab: next === "explore" ? "" : next });
+  }
+
+  function setFilters(next: typeof defaultFilters) {
+    updateLocation({ region: next.country, budget: next.budget, favorites: next.saved, experience: next.experience, month: next.month, length: next.length, sort: next.sort, all: true });
   }
 
   function resetSearch() {
     setFiltersOpen(false);
-    setQuery("");
-    setFilters(defaultFilters);
-    setBrowseAll(false);
-    setFeaturedIndex(0);
+    updateLocation({ q: "", region: "", budget: 0, favorites: false, experience: "", month: "", length: "", sort: "", all: false, card: "" });
     filterButton.current?.focus();
   }
 
   function selectView(nextGlobe: boolean) {
-    setScreen("explore");
-    setBrowseAll(false);
-    if (nextGlobe !== globe) {
-      window.history.replaceState(null, "", nextGlobe ? "/?view=globe" : "/");
-      window.dispatchEvent(new Event(locationEvent));
-    }
+    updateLocation({ tab: "", view: nextGlobe ? "globe" : "", country: "", destination: "" });
   }
 
   function requestDelete(plan: SavedPlan) {
@@ -184,12 +212,12 @@ export default function Home() {
     setDeleting(true);
     setDeleteError("");
     try {
-      await deleteVisitPlan(planToDelete.id);
+      await deleteVisitPlan(planToDelete);
       deleteDialog.current?.close();
       setPlanNotice(`Trip to ${planToDelete.destination} deleted.`);
       plansHeading.current?.focus();
-    } catch {
-      setDeleteError("This trip couldn’t be deleted. Try again.");
+    } catch (error) {
+      setDeleteError(error instanceof TripConflict ? error.message : "This trip couldn’t be deleted. Try again.");
     } finally {
       setDeleting(false);
     }
@@ -197,15 +225,17 @@ export default function Home() {
 
   function renderCard(place: Destination) {
     const saved = favorites.includes(place.id);
-    return <DestinationCard key={place.id} place={place} saved={saved} onSave={() =>
-      toggleFavorite(place.id)
-    } />;
+    const back = new URLSearchParams(location);
+    back.set("returnTo", place.id);
+    const href = `/destinations/${place.id}?from=home&back=${encodeURIComponent(back.toString())}`;
+    return <DestinationCard href={href} key={place.id} place={place} saved={saved} onSave={() => toggleFavorite(place.id)} />;
   }
 
   return (
     <>
     <main className="tour-home" hidden={assistant.open}>
       <div className="tour-home-shell">
+        {favoriteError && <p className="storage-alert app-error" role="alert">{favoriteError}</p>}
         <header className="home-heading">
           <div className="home-heading-brand">
             <Link className="home-brand" href="/" aria-label="YourTour home" onClick={(event) => {
@@ -217,23 +247,14 @@ export default function Home() {
             </Link>
             <ThemeSwitch />
           </div>
-          {screen !== "saved" && <h1>Let’s plan your next adventures!</h1>}
+          {screen === "explore" && <h1>Let’s plan your next adventures!</h1>}
         </header>
 
-        {screen !== "saved" && (
-          <>
-            <div className="home-view-toggle" aria-label="Destination view">
-              <button type="button" aria-pressed={screen === "explore" && !globe} onClick={() => selectView(false)}>Default view</button>
-              <button type="button" aria-pressed={screen === "explore" && globe} onClick={() => selectView(true)}>Globe view</button>
-            </div>
-
-            {(!globe || screen === "plans") && (
-              <div className="home-section-tabs" aria-label="Explore and plan">
-                <button type="button" aria-pressed={screen === "explore"} onClick={() => setScreen("explore")}>Top Destinations</button>
-                <button type="button" aria-pressed={screen === "plans"} onClick={() => setScreen("plans")}>My Plan</button>
-              </div>
-            )}
-          </>
+        {screen === "explore" && (
+          <div className="home-view-toggle" role="group" aria-label="Destination view">
+            <button type="button" aria-pressed={!globe} onClick={() => selectView(false)}>Default view</button>
+            <button type="button" aria-pressed={globe} onClick={() => selectView(true)}>Globe view</button>
+          </div>
         )}
 
         {screen === "explore" && globe && <ExploreGlobe />}
@@ -242,7 +263,7 @@ export default function Home() {
           <section aria-label="Browse destinations">
             <div className="home-search" role="search">
               <Icon name="search" />
-              <input type="search" aria-label="Search location" placeholder="Search location" value={query} onChange={(event) => setQuery(event.target.value)} />
+              <input type="search" aria-label="Search location" placeholder="Search location" value={query} onChange={(event) => updateLocation({ q: event.target.value })} />
               <button type="button" className="home-filter-button" ref={filterButton} aria-label={filterCount ? `Filters, ${filterCount} active` : "Filters"} aria-haspopup="dialog" aria-expanded={filtersOpen} onClick={() => setFiltersOpen(true)}>
                 <Icon name="filter" />
                 {filterCount > 0 && <span className="filter-count">{filterCount}</span>}
@@ -255,7 +276,7 @@ export default function Home() {
                     const button = event.currentTarget;
                     const next = button.nextElementSibling ?? button.previousElementSibling;
                     (filterCount > 1 && next instanceof HTMLButtonElement ? next : filterButton.current)?.focus();
-                    setFilters(current => ({ ...current, [key]: defaultFilters[key] }));
+                    setFilters({ ...filters, [key]: defaultFilters[key] });
                   }}>
                     {label}<span aria-hidden="true">×</span>
                   </button>
@@ -266,7 +287,6 @@ export default function Home() {
             {filtersOpen && <SearchFilters applied={filters} candidates={candidates} favorites={favorites}
               onClearAll={resetSearch} onClose={() => setFiltersOpen(false)} onApply={next => {
                 setFilters(next);
-                setBrowseAll(true);
                 setFiltersOpen(false);
               }} />}
 
@@ -277,23 +297,46 @@ export default function Home() {
               </>
             ) : (
               <div className="home-discovery">
-                <DestinationStack places={featured} index={featuredIndex} onSelect={setFeaturedIndex} renderCard={renderCard} />
+                <h2 className="home-stack-title">Top Destinations</h2>
+                <DestinationStack places={featured} index={featuredIndex} onSelect={index => updateLocation({ card: featured[index].id })} renderCard={renderCard} />
               </div>
             )}
           </section>
         )}
 
-        {screen === "plans" && (
+        {screen === "plans" && storageError && <p className="app-error" role="alert">Couldn’t read saved trips. Check browser storage and reload.</p>}
+        {screen === "plans" && !storageError && (
           <section className="home-secondary">
-            <h2 ref={plansHeading} tabIndex={-1}>My Plan</h2>
+            <h1 ref={plansHeading} tabIndex={-1}>My Plan</h1>
+            {partial && <p role="alert" className="app-error">Some trip records couldn’t be displayed. They’re still saved on this device.</p>}
             <p role="status" className="home-plan-notice">{planNotice}</p>
             {plans.length ? (
+              <>
+              <div className="plan-tools">
+                <label className="filter-field">
+                  Filter trips
+                  <span className="filter-select">
+                    <select aria-label="Filter trips" value={period} onChange={e => setPeriod(e.target.value)}>
+                      {["All trips", "Upcoming & active", "Undated", "Past"].map(item => <option key={item}>{item}</option>)}
+                    </select>
+                  </span>
+                </label>
+                <label className="filter-field">
+                  Sort trips
+                  <span className="filter-select">
+                    <select aria-label="Sort trips" value={planSort} onChange={e => setPlanSort(e.target.value)}>
+                      {["Recently saved", "Travel date", "Lowest cost"].map(item => <option key={item}>{item}</option>)}
+                    </select>
+                  </span>
+                </label>
+              </div>
+              {!visiblePlans.length && <p role="status">No trips in this group.</p>}
               <ul className="home-plan-list">
-                {plans.map((plan) => (
+                {visiblePlans.map((plan) => (
                   <li key={plan.id} className="home-plan">
                     <div>
-                      <p className="home-plan-country">{plan.country}</p>
-                      <h3>{plan.destination}</h3>
+                      <p className="home-plan-country">{plan.title && plan.destination + ", "}{plan.country}</p>
+                      <h3>{plan.title || plan.destination}</h3>
                       <p>{formatPlanDate(plan.startDate)} · {plan.days} {plan.days === 1 ? "day" : "days"}</p>
                       <p>{plan.city ? `From ${plan.city} · ` : ""}{plan.adults + plan.children} {plan.adults + plan.children === 1 ? "traveller" : "travellers"} · {plan.style}</p>
                     </div>
@@ -307,9 +350,13 @@ export default function Home() {
                         Edit plan <Icon name="arrow" />
                       </Link>
                     </div>
+                    <TripActions plan={plan} />
                   </li>
                 ))}
               </ul>
+              </>
+            ) : partial ? (
+              <button type="button" onClick={() => selectView(false)}>Explore destinations</button>
             ) : (
               <DestinationEmptyState onBrowse={() => selectView(false)} />
             )}
@@ -319,7 +366,7 @@ export default function Home() {
         {screen === "saved" && (
           <section className="home-secondary">
             <h1 className="saved-title">Saved destinations</h1>
-            {savedPlaces.length ? (
+            {favoriteError && !savedPlaces.length ? null : savedPlaces.length ? (
               <div className="home-card-grid">{savedPlaces.map(renderCard)}</div>
             ) : (
               <DestinationEmptyState saved onBrowse={() => selectView(false)} />
@@ -331,8 +378,8 @@ export default function Home() {
 
       <dialog ref={deleteDialog} className="home-delete-dialog" aria-labelledby="delete-trip-title" aria-describedby="delete-trip-description" onCancel={(event) => { if (deleting) event.preventDefault(); }}>
         <h2 id="delete-trip-title">Delete this trip?</h2>
-        <p id="delete-trip-description">Your trip to <strong>{planToDelete?.destination}</strong>{planToDelete?.startDate ? ` (${formatPlanDate(planToDelete.startDate)})` : ""} will be removed from My Plan on this device.</p>
-        {deleteError && <p className="home-plan-delete-error" role="alert">{deleteError}</p>}
+        <p id="delete-trip-description">Your trip to <strong>{planToDelete?.title || planToDelete?.destination}</strong>{planToDelete?.startDate ? ` (${formatPlanDate(planToDelete.startDate)})` : ""} will be removed from My Plan on this device.</p>
+        {deleteError && <p className="home-plan-delete-error app-error" role="alert">{deleteError}</p>}
         <div className="home-delete-actions">
           <button type="button" disabled={deleting} onClick={() => deleteDialog.current?.close()}>Cancel</button>
           <button type="button" className="home-delete-confirm" disabled={deleting} onClick={confirmDelete}>{deleting ? "Deleting…" : "Delete trip"}</button>
@@ -346,7 +393,7 @@ export default function Home() {
           ["guide", "orb", "YourTour guide"],
           ["saved", "heart", "Saved destinations"],
         ] as const).map(([target, icon, label]) => (
-          <button type="button" key={target} aria-label={label} aria-pressed={target === "guide" ? undefined : screen === target} ref={target === "guide" ? assistantLaunch : undefined} onClick={() => target === "guide" ? assistant.show() : setScreen(target)}>
+          <button type="button" key={target} title={label} aria-label={label} aria-pressed={target === "guide" ? undefined : screen === target} ref={target === "guide" ? assistantLaunch : undefined} onClick={() => target === "guide" ? assistant.show() : setScreen(target)}>
             {icon === "orb" ? <span className="home-orb" aria-hidden="true" /> : <Icon name={icon} />}
           </button>
         ))}

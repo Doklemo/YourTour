@@ -3,12 +3,13 @@
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import Link from "next/link";
 import { assistantStreamType, responseLines, type AssistantEvent, type ChatTurn, type TripContext } from "../assistant-protocol";
+import { useFavorites } from "./useFavorites";
 import { destinations } from "../data";
 import { BrandLogo } from "./BrandLogo";
 import { ThemeSwitch } from "./ThemeSwitch";
 import "./TravelAssistant.css";
 
-type Message = ChatTurn & { id: number; mode?: "ai" | "curated" };
+type Message = ChatTurn & { id: number; mode?: "ai" | "curated"; contextId?: string };
 type Draft = { question: string; history: ChatTurn[]; destinationId?: string };
 type SpeechInput = {
   start(): void;
@@ -50,14 +51,17 @@ function Answer({ content }: { content: string }) {
   )}</div>;
 }
 
-export function TravelAssistant({ open, onBack, destinationId, destinationName, tripContext }: {
+export function TravelAssistant({ open, onBack, destinationId, destinationName, tripContext, onPlan }: {
   open: boolean;
   onBack: () => void;
   destinationId?: string;
   destinationName?: string;
   tripContext?: TripContext;
+  onPlan?: (days?: number) => void;
 }) {
   const backButton = useRef<HTMLButtonElement>(null);
+  const contextButton = useRef<HTMLButtonElement>(null);
+  const contextSelect = useRef<HTMLSelectElement>(null);
   const compose = useRef<HTMLTextAreaElement>(null);
   const transcript = useRef<HTMLDivElement>(null);
   const request = useRef<AbortController | null>(null);
@@ -69,6 +73,9 @@ export function TravelAssistant({ open, onBack, destinationId, destinationName, 
   const [input, setInput] = useState("");
   const [selectedDestination, setSelectedDestination] = useState("");
   const [picker, setPicker] = useState(false);
+  useEffect(() => {
+    if (picker) contextSelect.current?.focus();
+  }, [picker]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [announcement, setAnnouncement] = useState("");
@@ -76,7 +83,17 @@ export function TravelAssistant({ open, onBack, destinationId, destinationName, 
   const [copied, setCopied] = useState<number>();
   const [voiceAvailable, setVoiceAvailable] = useState(false);
   const [listening, setListening] = useState(false);
+  const { favorites, toggleFavorite, favoriteError } = useFavorites();
   const place = destinationId ?? (selectedDestination || undefined);
+  const lastQuestion = messages.findLast(message => message.role === "user");
+  const lastAnswer = messages.at(-1);
+  const requested = Number(lastQuestion?.content.match(/\b(\d{1,2})[ -]days?\b/i)?.[1]);
+  const length = requested >= 1 && requested <= 30 ? requested : undefined;
+  const context = destinationId ?? lastQuestion?.contextId;
+  const text = (lastQuestion?.content + " " + lastAnswer?.content).toLowerCase();
+  const matches = !busy && lastAnswer?.role === "assistant" && lastAnswer.mode
+    ? destinations.filter(d => context ? d.id === context : text.includes(d.name.toLowerCase())).slice(0, 3)
+    : [];
   const conversationKey = `yourtour-guide:${destinationId ?? "home"}`;
 
   useEffect(() => {
@@ -200,7 +217,7 @@ export function TravelAssistant({ open, onBack, destinationId, destinationName, 
     const question = text.trim();
     if (!question || request.current) return;
     const history = messages.slice(-8).map(({ role, content }) => ({ role, content }));
-    const message: Message = { id: ++nextId.current, role: "user", content: question };
+    const message: Message = { id: ++nextId.current, role: "user", content: question, contextId: place };
     setMessages((current) => [...current, message]);
     setInput("");
     setPicker(false);
@@ -326,12 +343,28 @@ export function TravelAssistant({ open, onBack, destinationId, destinationName, 
               {busy && messages.at(-1)?.role !== "assistant" && (
                 <li className="guide-message guide-assistant">
                   <span className="guide-avatar" aria-hidden="true" />
-                  <span className="guide-thinking">Thinking<span aria-hidden="true"><i /><i /><i /></span></span>
+                  <span className="guide-thinking" role="status">Thinking<span aria-hidden="true"><i /><i /><i /></span></span>
                 </li>
               )}
             </ol>
           )}
-          {error && <div className="guide-error" role="alert"><p>{error}</p>{retry && <button type="button" onClick={() => {
+          {matches.map(d => (
+              <div className="guide-plan-actions" key={d.id}>
+                <strong>{d.name}</strong>
+                <button type="button" aria-pressed={favorites.includes(d.id)} onClick={() => toggleFavorite(d.id)}>
+                  {favorites.includes(d.id) ? "Saved" : "Save place"}
+                </button>
+                {onPlan ? (
+                  <button type="button" onClick={() => onPlan(length)}>{length ? `Plan ${length} days` : "Open planner"}</button>
+                ) : (
+                  <Link href={`/destinations/${d.id}?from=home&build=1${length ? "&days=" + length : ""}`}>
+                    {length ? `Plan ${length} days` : "Open planner"}
+                  </Link>
+                )}
+              </div>
+          ))}
+          {favoriteError && <p className="app-error" role="alert">{favoriteError}</p>}
+          {error && <div className="guide-error app-error" role="alert"><p>{error}</p>{retry && <button type="button" onClick={() => {
             setMessages((current) => current.at(-1)?.role === "assistant" ? current.slice(0, -1) : current);
             void answer(retry);
           }}>Retry</button>}</div>}
@@ -346,11 +379,17 @@ export function TravelAssistant({ open, onBack, destinationId, destinationName, 
               ))}
             </div>
           )}
-          <form className="guide-form" onSubmit={submit}>
+          <form className="guide-form" onSubmit={submit} onKeyDown={event => {
+            if (picker && event.key === "Escape") {
+              event.preventDefault();
+              setPicker(false);
+              contextButton.current?.focus();
+            }
+          }}>
             {picker && (
               <div className="guide-context-picker" id="guide-context">
                 <label htmlFor="guide-destination">Destination context</label>
-                <select id="guide-destination" value={selectedDestination} onChange={(event) => {
+                <select ref={contextSelect} id="guide-destination" value={selectedDestination} onChange={(event) => {
                   setSelectedDestination(event.target.value);
                   setPicker(false);
                   compose.current?.focus();
@@ -361,7 +400,7 @@ export function TravelAssistant({ open, onBack, destinationId, destinationName, 
               </div>
             )}
             <div className="guide-composer">
-              {!destinationId && <button type="button" className="guide-round guide-add" aria-label="Choose destination context" aria-expanded={picker} aria-controls={picker ? "guide-context" : undefined} onClick={() => setPicker(!picker)} />}
+              {!destinationId && <button ref={contextButton} type="button" className="guide-round guide-add" aria-label="Choose destination context" aria-expanded={picker} aria-controls={picker ? "guide-context" : undefined} onClick={() => setPicker(!picker)} />}
               <div className="guide-compose-input">
                 {selectedDestination && <small>{destinations.find((item) => item.id === selectedDestination)?.name}</small>}
                 <textarea ref={compose} rows={1} aria-label="Ask me anything" placeholder="Ask me anything" value={input} maxLength={1000} onChange={(event) => setInput(event.target.value)} onKeyDown={handleKeyDown} />

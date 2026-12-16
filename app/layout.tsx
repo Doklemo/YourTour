@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
+import { Monitoring } from "./components/Monitoring";
+import "./design-tokens.css";
 import "./globals.css";
 import "./typography.css";
 
@@ -59,6 +61,7 @@ export default function RootLayout({
             }
           } catch {}
         ` }} />
+        <Monitoring />
         {children}
       </body>
     </html>

@@ -8,7 +8,3 @@
 h1, h2, h3, h4, h5, h6, .location-topline-title > span, .guide-topbar-controls > span {
   font-family: var(--font-display);
 }
-
-:root {
-  --font-display: "Space Grotesk", Geist, Arial, sans-serif;
-}

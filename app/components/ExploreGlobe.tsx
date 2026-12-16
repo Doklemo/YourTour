@@ -64,8 +64,13 @@ const featuredCountries = countries.filter(country =>
 
 export default function ExploreGlobe() {
   const globeRef = useRef<GlobeMethods | undefined>(undefined);
+  const [returnSearch, setReturnSearch] = useState("");
+  const browserRef = useRef<HTMLDialogElement>(null);
+  const browseButton = useRef<HTMLButtonElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const countryPanel = useRef<HTMLDialogElement>(null);
+  const [boundaryAttempt, setBoundaryAttempt] = useState(0);
+  const [boundaryFailed, setBoundaryFailed] = useState(false);
   const [features, setFeatures] = useState<CountryFeature[]>([]);
   const [selectedCountry, setSelectedCountry] = useState<Country | null>(null);
   const [returningDestinationId, setReturningDestinationId] = useState<
@@ -81,15 +86,16 @@ export default function ExploreGlobe() {
     fetch("/globe/countries.geojson")
       .then((response) => response.json())
       .then((data) => {
+        if (!data.features?.length) throw new Error("No country boundaries");
         if (active) setFeatures(data.features);
       })
       .catch(() => {
-        if (active) setNotice("Country boundaries could not be loaded.");
+        if (active) setBoundaryFailed(true);
       });
     return () => {
       active = false;
     };
-  }, []);
+  }, [boundaryAttempt]);
 
   useEffect(() => {
     const search = new URLSearchParams(window.location.search);
@@ -97,8 +103,12 @@ export default function ExploreGlobe() {
     const destinationId = search.get("destination");
     const country = countries.find((item) => item.id === countryId);
 
-    if (!country) return;
+    search.delete("view");
+    search.delete("country");
+    search.delete("destination");
     const frame = window.requestAnimationFrame(() => {
+      setReturnSearch(search.toString());
+      if (!country) return;
       setSelectedCountry(country);
       setReturningDestinationId(destinationId);
     });
@@ -177,15 +187,14 @@ export default function ExploreGlobe() {
   }, [returningDestinationId, selectedCountry]);
 
   const openCountry = useCallback((country: Country) => {
+    browserRef.current?.close();
     setNotice(null);
     setSelectedCountry(country);
     setReturningDestinationId(null);
-    window.history.replaceState(
-      null,
-      "",
-      `/?country=${country.id}`,
-    );
-  }, []);
+    const params = new URLSearchParams(returnSearch);
+    params.set("country", country.id);
+    window.history.replaceState(null, "", "/?" + params);
+  }, [returnSearch]);
 
   const selectCountry = useCallback((feature: CountryFeature) => {
     const country = countriesByIso.get(feature.properties.ADM0_A3);
@@ -196,18 +205,20 @@ export default function ExploreGlobe() {
     setNotice(`${feature.properties.ADMIN} is coming soon. Countries glowing teal are ready to explore.`);
   }, [openCountry]);
 
-  const closeCountry = () => {
+  const closeCountry = useCallback(() => {
     countryPanel.current?.close();
-    stageRef.current?.focus({ preventScroll: true });
+    browseButton.current?.focus({ preventScroll: true });
     setSelectedCountry(null);
     setReturningDestinationId(null);
-    window.history.replaceState(null, "", "/?view=globe");
+    const params = new URLSearchParams(returnSearch);
+    params.set("view", "globe");
+    window.history.replaceState(null, "", "/?" + params);
     const instance = globeRef.current;
     if (instance) {
       instance.pointOfView({ altitude: 1.8 }, 700);
       instance.controls().autoRotate = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     }
-  };
+  }, [returnSearch]);
 
   useEffect(() => {
     if (!selectedCountry) return;
@@ -222,7 +233,7 @@ export default function ExploreGlobe() {
     updatePanel();
     mobile.addEventListener("change", updatePanel);
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape" && !mobile.matches) closeCountry();
+      if (event.key === "Escape" && !mobile.matches && !browserRef.current?.open) closeCountry();
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => {
@@ -230,14 +241,14 @@ export default function ExploreGlobe() {
       window.removeEventListener("keydown", handleKeyDown);
       panel.close();
     };
-  }, [selectedCountry]);
+  }, [selectedCountry, closeCountry]);
 
   return (
     <section aria-label="Interactive globe" className={`map-explorer ${selectedCountry ? "country-open" : ""}`}>
       <div className="map-overview">
         <div className="map-stage" ref={stageRef} tabIndex={-1}>
           <GlobeErrorBoundary fallback={<div className="map-preview" role="img" aria-label="World globe preview" />}>
-            <div className={`globe-loader ${ready ? "hidden" : ""}`} aria-live="polite">
+            <div className={`globe-loader ${ready ? "hidden" : ""}`} role="status" aria-hidden={ready}>
               <span />
               Bringing Earth into view
             </div>
@@ -344,6 +355,26 @@ export default function ExploreGlobe() {
             <span>Select a highlighted country to learn more</span>
           </div>
         )}
+        <button className="map-browse" ref={browseButton} type="button"
+          onClick={() => browserRef.current?.showModal()}>Browse countries</button>
+        <dialog className="country-browser" ref={browserRef} aria-labelledby="browse-title">
+          <header>
+            <h2 id="browse-title">Browse countries</h2>
+            <button type="button" aria-label="Close country list" onClick={() => browserRef.current?.close()}>×</button>
+          </header>
+          {[...countries].sort((a, b) => a.name.localeCompare(b.name)).map(country => (
+            <button key={country.id} type="button" onClick={() => openCountry(country)}>{country.name}</button>
+          ))}
+        </dialog>
+        {boundaryFailed && (
+          <div className="app-error" role="alert">
+            Country outlines couldn’t load. You can still browse countries.
+            <button type="button" onClick={() => {
+              setBoundaryFailed(false);
+              setBoundaryAttempt(attempt => attempt + 1);
+            }}>Retry</button>
+          </div>
+        )}
         {notice && <p className="map-notice" role="status">{notice}</p>}
       </div>
       {selectedCountry && <dialog ref={countryPanel} onCancel={closeCountry} className="map-country" aria-label={`Destinations in ${selectedCountry.name}`}>
@@ -358,10 +389,10 @@ export default function ExploreGlobe() {
         <h3>Destinations <span>{selectedCountry.destinations.length}</span></h3>
         <div key={selectedCountry.id} className="map-places">
           {selectedCountry.destinations.map(place => <Link key={place.id} className="map-place"
-            href={`/destinations/${place.id}?from=${selectedCountry.id}`} prefetch={false} data-destination={place.id}
+            href={`/destinations/${place.id}?from=${selectedCountry.id}&back=${encodeURIComponent(returnSearch)}`} prefetch={false} data-destination={place.id}
             aria-current={place.id === returningDestinationId ? "true" : undefined}>
-            <Image src={place.image} width={60} height={56} unoptimized alt="" />
-            <span><strong>{place.name}</strong><small>{place.duration} · ★ {place.rating}</small>
+            <Image src={place.image} width={60} height={56} loading="lazy" unoptimized alt="" />
+            <span><strong>{place.name}</strong><small>{place.duration}</small>
               {place.id === returningDestinationId && <small>Last viewed</small>}</span>
             <span aria-hidden="true">›</span>
           </Link>)}

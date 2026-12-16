@@ -16,6 +16,21 @@ npm run dev
 npm run build
 ```
 
+## Catalogue and release checks
+
+Edit countries and their nested destinations in `app/catalogue.json`. Keep IDs stable because saved trips, favorites, links and the image manifest use them. Prices are in NGN. Set `countryEstimate` when the daily cost uses a country average. Use three-letter months separated by a spaced em dash for the best travel season, for example `Nov — Apr`.
+
+Run `npm run catalogue:check` after edits. Both builds run this validation. For a local production check with Chrome installed, run:
+
+```bash
+npm run build:vercel
+npm run test:browser
+```
+
+The browser suite starts a loopback server and uses fresh profiles. It prints homepage response time, largest contentful paint, accumulated layout shifts and image transfer bytes. The two widths share a server cache. Run `npm test` separately for the Vinext build and rendering tests.
+
+Production browser events appear in the server logs under `yourtour`. The metrics endpoint accepts page categories, timing values and error counts. Each event type is sampled once per document. The payload excludes user messages, trip details and URL parameters.
+
 ## Travel assistant
 
 Open the guide from the home navigation or a destination page. The destination

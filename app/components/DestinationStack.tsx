@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from "react";
 import type { Destination } from "../data";
 
 export function DestinationStack({ places, index, onSelect, renderCard }: {
@@ -16,6 +16,13 @@ export function DestinationStack({ places, index, onSelect, renderCard }: {
   const gesture = useRef<{ id: number; x: number; y: number; start: number; horizontal: boolean } | null>(null);
   const suppressClick = useRef(false);
   const wrap = (value: number) => (value + places.length) % places.length;
+
+  // A cancelled or suppressed CSS transition never fires transitionend.
+  useEffect(() => {
+    if (!exit) return;
+    const fallback = window.setTimeout(() => setExit(null), 800);
+    return () => window.clearTimeout(fallback);
+  }, [exit]);
 
   function select(target: number, direction: number) {
     if (exit || target === index) return;
@@ -64,7 +71,16 @@ export function DestinationStack({ places, index, onSelect, renderCard }: {
   }
 
   return (
-    <div className="home-featured" role="region" aria-label="Top destinations" aria-roledescription="carousel">
+    <div className="home-featured" role="region" aria-label="Top destinations" aria-roledescription="carousel"
+      tabIndex={0} aria-keyshortcuts="ArrowLeft ArrowRight"
+      onKeyDown={event => {
+        if (event.altKey || event.ctrlKey || event.metaKey || exit) return;
+        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+        event.preventDefault();
+        const direction = event.key === "ArrowRight" ? 1 : -1;
+        event.currentTarget.focus({ preventScroll: true });
+        select(wrap(index + direction), direction);
+      }}>
       <div className="destination-stack" onPointerDown={begin} onPointerMove={move}
         onPointerUp={finish} onPointerCancel={finish}
         onLostPointerCapture={event => { if (event.target === event.currentTarget) finish(event); }}
@@ -79,6 +95,7 @@ export function DestinationStack({ places, index, onSelect, renderCard }: {
           const departing = i === exit?.index;
           const side = i === wrap(index - 1) ? -1 : i === wrap(index + 1) ? 1 : 0;
           const position = departing ? "departing" : active ? "front" : side ? "side" : "behind";
+          if (position === "behind") return null;
           const incoming = side !== 0 && side === -Math.sign(drag);
           const advance = incoming ? progress : 0;
           const retreat = incoming ? 0 : progress;

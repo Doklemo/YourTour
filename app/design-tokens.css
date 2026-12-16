@@ -1,0 +1,46 @@
+:root {
+  --font-body: Geist, Arial, sans-serif;
+  --text-small: 12px;
+  --text-body: 14px;
+  --text-heading: 18px;
+  --text-title: 20px;
+  --font-display: "Space Grotesk", Geist, Arial, sans-serif;
+  --space-block: 12px;
+  --space-section: 20px;
+  --space-panel: 24px;
+  --radius-panel: 24px;
+  --app-error: #a42319;
+  --desktop-page-gutter: 20%;
+  color-scheme: light;
+  --app-canvas: #f2f4f7;
+  --app-surface: #fcfcfd;
+  --app-ink: #101828;
+  --app-muted: #475467;
+  --app-line: #e1e5ed;
+  --app-accent: #006a98;
+  --app-control: #1d2939;
+  --app-on-control: #fcfcfd;
+  --app-shadow: #10182824;
+  --app-field-focus-shadow: 0 0 0 1px color-mix(in srgb, var(--app-accent) 38%, transparent), 0 7px 26px var(--app-shadow);
+  --line: rgba(207, 228, 233, 0.14);
+  --white: #f6fbff;
+  --muted: rgba(225, 238, 240, 0.6);
+  --sky: #91dbe0;
+  --surface: rgba(255, 255, 255, 0.055);
+  --surface-hover: rgba(255, 255, 255, 0.085);
+  --control-height: 3rem;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --app-error: #ffb4ab;
+  --app-canvas: #101828;
+  --app-surface: #1d2939;
+  --app-ink: #f2f4f7;
+  --app-muted: #bbc6d6;
+  --app-line: #344054;
+  --app-accent: #61d3ff;
+  --app-control: #bceaff;
+  --app-on-control: #101828;
+  --app-shadow: #070d19a8;
+}

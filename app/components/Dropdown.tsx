@@ -87,8 +87,15 @@ export function Dropdown<T extends string>({
   }, [close]);
 
   useEffect(() => {
-    if (!open || !searchable) return;
-    const frame = window.requestAnimationFrame(() => searchRef.current?.focus());
+    if (!open) return;
+    const frame = window.requestAnimationFrame(() => {
+      const root = rootRef.current;
+      if (!root || document.activeElement !== triggerRef.current) return;
+      const initial = searchRef.current ??
+        root.querySelector<HTMLButtonElement>('[role="option"][aria-selected="true"]') ??
+        root.querySelector<HTMLButtonElement>('[role="option"]');
+      initial?.focus();
+    });
     return () => window.cancelAnimationFrame(frame);
   }, [open, searchable]);
 
@@ -99,22 +106,63 @@ export function Dropdown<T extends string>({
   };
 
   return (
-    <div className={`design-dropdown ${open ? "open" : ""}`} ref={rootRef} onKeyDown={(event) => {
-      if (!open || event.key !== "Escape") return;
-      event.preventDefault();
-      event.stopPropagation();
-      close();
-      triggerRef.current?.focus();
-    }}>
+    <div
+      className={`design-dropdown ${open ? "open" : ""}`}
+      ref={rootRef}
+      onBlur={event => {
+        if (!event.currentTarget.contains(event.relatedTarget)) close();
+      }}
+      onKeyDown={event => {
+        if (event.key === "Escape" && open) {
+          event.preventDefault();
+          event.stopPropagation();
+          close();
+          triggerRef.current?.focus();
+          return;
+        }
+        if (event.altKey || event.ctrlKey || event.metaKey || event.nativeEvent.isComposing) return;
+        const searching = event.target === searchRef.current;
+        const options = Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="option"]'));
+        if (searching && event.key === "Enter") {
+          event.preventDefault();
+          options[0]?.click();
+          return;
+        }
+        if (open && !searching && (event.key === "Home" || event.key === "End")) {
+          event.preventDefault();
+          options[event.key === "Home" ? 0 : options.length - 1]?.focus();
+          return;
+        }
+        if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+        event.preventDefault();
+        if (!open) {
+          setOpen(true);
+          return;
+        }
+        const current = options.findIndex(option => option === event.target);
+        const down = event.key === "ArrowDown";
+        const next = current < 0 ? (down ? 0 : options.length - 1) : current + (down ? 1 : -1);
+        const option = options[next];
+        requestAnimationFrame(() => {
+          if (option) option.focus();
+          else if (next < 0) searchRef.current?.focus();
+        });
+      }}
+    >
       <button
         className="design-dropdown-trigger"
         ref={triggerRef}
         type="button"
         aria-label={ariaLabel}
+        aria-describedby={listId + "-value"}
         aria-expanded={open}
         aria-controls={listId}
         aria-haspopup="listbox"
-        onClick={() => open ? close() : setOpen(true)}
+        onClick={event => {
+          event.currentTarget.focus();
+          if (open) close();
+          else setOpen(true);
+        }}
       >
         <span className="design-dropdown-value">
           {displayedSelection?.leading ? (
@@ -123,7 +171,7 @@ export function Dropdown<T extends string>({
             </i>
           ) : null}
           <span>
-            <strong>{displayedSelection?.label ?? "Choose an option"}</strong>
+            <strong id={listId + "-value"}>{displayedSelection?.label ?? "Choose an option"}</strong>
             {displayedSelection?.meta ? (
               <small>{displayedSelection.meta}</small>
             ) : null}
@@ -143,6 +191,7 @@ export function Dropdown<T extends string>({
               value={query}
               placeholder={searchPlaceholder}
               aria-label={searchPlaceholder}
+              aria-controls={listId}
               onChange={(event) => setQuery(event.target.value)}
             />
           </label>
@@ -151,6 +200,7 @@ export function Dropdown<T extends string>({
           className="design-dropdown-options"
           id={listId}
           role="listbox"
+          tabIndex={-1}
           aria-label={ariaLabel}
         >
           {visibleOptions.map((option) => (
@@ -159,6 +209,7 @@ export function Dropdown<T extends string>({
               key={option.value}
               type="button"
               role="option"
+              tabIndex={-1}
               aria-selected={option.value === value}
               onClick={() => choose(option)}
             >
@@ -179,6 +230,7 @@ export function Dropdown<T extends string>({
               className="design-dropdown-custom"
               type="button"
               role="option"
+              tabIndex={-1}
               aria-selected="false"
               onClick={() =>
                 choose({
@@ -195,10 +247,10 @@ export function Dropdown<T extends string>({
               <em aria-hidden="true">＋</em>
             </button>
           ) : null}
-          {!visibleOptions.length && !showCustomQuery ? (
-            <p className="design-dropdown-empty">No matching option</p>
-          ) : null}
         </div>
+        {!visibleOptions.length && !showCustomQuery && (
+          <p className="design-dropdown-empty" role="status">No matching option</p>
+        )}
       </div>
     </div>
   );

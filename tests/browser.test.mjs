@@ -1,0 +1,216 @@
+import assert from "node:assert/strict";
+import { once } from "node:events";
+import { createServer } from "node:http";
+import { after, before, test } from "node:test";
+import next from "next";
+import { chromium } from "playwright-core";
+
+let browser, app, server, baseURL;
+before(async () => {
+  app = next({ dev: false, hostname: "127.0.0.1" });
+  await app.prepare();
+  server = createServer(app.getRequestHandler()).listen(0, "127.0.0.1");
+  await once(server, "listening");
+  baseURL = "http://127.0.0.1:" + server.address().port;
+  browser = await chromium.launch({ channel: process.env.CHROME_CHANNEL || "chrome" });
+});
+
+after(async () => {
+  await browser?.close();
+  server?.closeAllConnections();
+  server?.close();
+  await app?.close();
+});
+
+test("Gallery uses small previews and recovers from a stalled full photo", async t => {
+  const page = await browser.newPage({ baseURL });
+  t.after(() => page.close());
+  const preview = "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Test.jpg/250px-Test.jpg";
+  const url = preview.replace("250px-", "1280px-");
+  await page.route("**/api/destination-gallery/kyoto*", route => route.fulfill({
+    json: { images: [{ url, preview, alt: "Kyoto test photo", credit: "" }] },
+  }));
+  await page.route(preview, route => route.fulfill({ path: "public/destinations/kyoto.jpg" }));
+  let requests = 0;
+  await page.route(url, () => { requests++; });
+  await page.goto("/destinations/kyoto", { waitUntil: "domcontentloaded" });
+  const thumb = page.getByRole("button", { name: "Show photo 2" });
+  await thumb.locator("img").evaluate(img => img.decode());
+  assert.equal(requests, 0);
+  const started = page.waitForRequest(url);
+  await thumb.click();
+  await started;
+  const recovered = page.locator(`.location-photo img[src="${preview}"]`);
+  await recovered.waitFor({ timeout: 12000 });
+  await recovered.evaluate(img => img.decode());
+  assert.equal(requests, 1);
+});
+
+for (const width of [390, 1366]) {
+  test("Production discovery and trip management at " + width, async t => {
+    const context = await browser.newContext({ baseURL, viewport: { width, height: width === 390 ? 844 : 768 } });
+    t.after(() => context.close());
+    const page = await context.newPage();
+    page.setDefaultTimeout(20000);
+    const errors = [];
+    page.on("pageerror", error => {
+      errors.push(error.message);
+      t.diagnostic(error.message);
+    });
+    page.on("response", response => {
+      if (response.status() >= 400 && response.url().includes("/destinations/")) {
+        t.diagnostic("Destination response " + response.status() + " " + response.url());
+      }
+    });
+    const metrics = [];
+    page.on("response", res => {
+      if (res.url().endsWith("/api/metrics")) metrics.push(res.status());
+    });
+    await page.addInitScript(() => {
+      window.paintTime = 0;
+      window.layoutShift = 0;
+      new PerformanceObserver(list => {
+        for (const entry of list.getEntries()) window.paintTime = entry.startTime;
+      }).observe({ type: "largest-contentful-paint", buffered: true });
+      new PerformanceObserver(list => {
+        for (const entry of list.getEntries()) {
+          if (!entry.hadRecentInput) window.layoutShift += entry.value;
+        }
+      }).observe({ type: "layout-shift", buffered: true });
+    });
+    const receivedMetric = page.waitForResponse(res => res.url().endsWith("/api/metrics") && res.status() === 204);
+    await page.goto("/", { waitUntil: "domcontentloaded" });
+    const button = name => page.getByRole("button", { name, exact: true });
+    const front = page.locator('[data-position="front"]');
+    await front.locator("img").first().evaluate(image => image.decode());
+    await page.waitForFunction(() => window.paintTime > 0);
+    await receivedMetric;
+    const timings = await page.evaluate(() => ({
+      ttfbMs: Math.round(performance.getEntriesByType("navigation")[0].responseStart),
+      lcpMs: Math.round(window.paintTime),
+      layoutShift: window.layoutShift,
+      imageBytes: performance.getEntriesByType("resource").filter(r => r.initiatorType === "img").reduce((n, r) => n + r.transferSize, 0),
+      width: document.documentElement.scrollWidth,
+    }));
+    t.diagnostic(JSON.stringify(timings));
+    assert(timings.width <= width);
+    await button("Dark mode").click();
+    assert.equal(await page.locator("html").getAttribute("data-theme"), "dark");
+    const noTransitions = await page.addStyleTag({ content: ".destination-layer { transition: none !important; }" });
+    const stack = page.locator(".home-featured");
+    await stack.press("ArrowRight");
+    await page.waitForURL(/card=kyoto/);
+    await page.locator('[data-position="departing"]').waitFor({ state: "detached" });
+    await noTransitions.evaluate(node => node.remove());
+    await stack.press("ArrowLeft");
+    await page.waitForURL(url => url.searchParams.get("card") !== "kyoto");
+    await page.locator('[data-position="departing"]').waitFor({ state: "detached" });
+    await stack.press("ArrowRight");
+    await page.waitForURL(/card=kyoto/);
+    const favorite = front.getByRole("button", { name: "Save Kyoto" });
+    // Simulate a write from another tab before its storage event reaches React.
+    await favorite.evaluate(button => button.addEventListener("click", () => {
+      localStorage.setItem("yourtour-favorites", JSON.stringify(["paris", { future: true }]));
+    }, { once: true, capture: true }));
+    await favorite.click();
+    await page.waitForFunction(() => JSON.parse(localStorage.getItem("yourtour-favorites"))?.includes("kyoto"));
+    assert.deepEqual(await page.evaluate(() => JSON.parse(localStorage.getItem("yourtour-favorites"))),
+      ["paris", { future: true }, "kyoto"]);
+    await button("Saved destinations").click();
+    await page.getByRole("link", { name: "See details for Kyoto" }).waitFor();
+    await button("Explore").click();
+    await button("Filters").click();
+    await page.locator("#filter-country").selectOption("japan");
+    await page.locator("#filter-sort").selectOption("Lowest daily cost");
+    await page.locator(".filter-apply").click();
+    await page.getByRole("link", { name: "See details for Kyoto" }).click();
+    await button("Back to explore").click();
+    await page.locator(".clear-active-filters").click();
+    await button("Globe view").click();
+    await button("Browse countries").click();
+    await button("Nigeria").click();
+    await page.locator('[data-destination="obudu"]').click();
+    await button("Back to explore").click();
+    await page.locator('[data-destination="obudu"][aria-current]').waitFor();
+    await button("Close country destinations").click();
+    await button("Default view").click();
+    await front.getByRole("link").click();
+    await button("Build my visit plan").click();
+    const country = button("Starting country");
+    await country.press("Enter");
+    const search = page.getByPlaceholder("Search countries");
+    await page.locator('input[placeholder="Search countries"]:focus').waitFor();
+    await search.fill("zzzzzz");
+    await page.getByText("No matching option").waitFor();
+    await search.fill("Japan");
+    await search.press("ArrowDown");
+    await page.locator('[role="option"]:focus').filter({ hasText: "Japan" }).waitFor();
+    await page.keyboard.press("Escape");
+    assert(await country.evaluate(el => el === document.activeElement));
+    await country.press("Enter");
+    await page.locator('input[placeholder="Search countries"]:focus').waitFor();
+    await page.keyboard.press("Tab");
+    assert(await button("Starting city").evaluate(el => el === document.activeElement));
+    const style = button("Travel style");
+    await style.press("ArrowDown");
+    await page.locator('[role="option"][aria-selected="true"]:focus').waitFor();
+    await page.keyboard.press("End");
+    await page.locator('[role="option"]:focus').filter({ hasText: "Premium" }).waitFor();
+    await page.keyboard.press("Home");
+    await page.locator('[role="option"]:focus').filter({ hasText: "Essential" }).waitFor();
+    await page.keyboard.press("Enter");
+    assert.match(await style.innerText(), /Essential/);
+    const save = button("Save this visit plan");
+    const days = page.locator('input[type="number"]').first();
+    await days.fill("31");
+    assert(await save.isDisabled());
+    await days.fill("3");
+    await page.locator(".trip-day textarea").first().fill("Morning walk");
+    const hiddenTrip = { id: "future-trip", unknownFormat: { notes: ["Keep this"] } };
+    await page.evaluate(row => localStorage.setItem("yourtour-saved-plans", JSON.stringify([row])), hiddenTrip);
+    await save.click();
+    await page.locator("dialog[open]").getByRole("button", { name: "Back to My Plan" }).click();
+    await page.getByText(/Some trip records/).waitFor();
+    const period = page.getByLabel("Filter trips");
+    await period.selectOption("Past");
+    await page.getByText("No trips in this group.").waitFor();
+    await period.selectOption("All trips");
+    await page.getByLabel("Sort trips").selectOption("Lowest cost");
+    await page.locator(".home-plan-edit").click();
+    await page.locator(".trip-day textarea").first().waitFor();
+    assert.equal(await page.locator(".trip-day textarea").first().inputValue(), "Morning walk");
+    const other = await page.context().newPage();
+    other.setDefaultTimeout(12000);
+    await other.goto(page.url(), { waitUntil: "domcontentloaded" });
+    const notes = other.locator(".trip-day textarea").first();
+    async function editElsewhere(text) {
+      await notes.fill(text);
+      await other.getByRole("button", { name: "Save changes" }).click();
+      await other.getByRole("button", { name: "Visit plan saved" }).waitFor();
+    }
+    await editElsewhere("Museum");
+    await page.locator(".trip-day textarea").first().fill("Picnic");
+    await button("Save changes").click();
+    await page.getByText(/changed in another tab/).waitFor();
+    assert.equal(await page.locator(".trip-day textarea").first().inputValue(), "Picnic");
+    await button("Close visit plan").click();
+    await button("Back to My Plan").click();
+    await page.locator(".home-plan-delete").click();
+    await editElsewhere("Gallery");
+    await button("Delete trip").click();
+    await page.getByText(/changed in another tab/).waitFor();
+    assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem("yourtour-saved-plans"))[0].itinerary[0]), "Gallery");
+    await button("Cancel").click();
+    assert.equal(await page.locator(".home-plan").count(), 1);
+    await page.locator(".home-plan-delete").click();
+    await button("Delete trip").click();
+    await page.locator(".home-plan").waitFor({ state: "detached" });
+    assert.deepEqual(await page.evaluate(() => JSON.parse(localStorage.getItem("yourtour-saved-plans"))), [hiddenTrip]);
+    await notes.fill("Lunch");
+    await other.getByRole("button", { name: "Save changes" }).click();
+    await other.getByText(/deleted in another tab/).waitFor();
+    await other.close();
+    assert.deepEqual(errors, []);
+    assert(metrics.every(status => status === 204));
+  });
+}
