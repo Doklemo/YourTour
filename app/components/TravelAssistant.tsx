@@ -9,9 +9,11 @@ import { planError, saveVisitPlan, useSavedPlans, type PlanDetails } from "../sa
 import { destinations, getCountry } from "../data";
 import { BrandLogo } from "./BrandLogo";
 import { ThemeSwitch } from "./ThemeSwitch";
+import { TrashIcon } from "./TrashIcon";
+import { DeleteDialog } from "./DeleteDialog";
 import "./TravelAssistant.css";
 
-type Message = ChatTurn & { id: number; mode?: "ai" | "curated"; contextId?: string; plan?: PlanDetails; savedId?: string; shortlist?: Shortlist };
+import { activateChat, chatTitle, deleteChat, listChats, restoreChat, saveChat, type Conversation, type Message } from "./guide-history";
 
 function normalizeName(text: string) {
   return " " + text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase()
@@ -168,10 +170,11 @@ function speechConstructor() {
   return browser.SpeechRecognition ?? browser.webkitSpeechRecognition;
 }
 
-function GuideIcon({ name }: { name: "back" | "send" | "stop" | "new" | "copy" | "check" }) {
+function GuideIcon({ name }: { name: "back" | "send" | "stop" | "new" | "copy" | "check" | "history" }) {
   return (
     <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">
       {name === "back" && <path d="M19 12H5m7 7-7-7 7-7" />}
+      {name === "history" && <path d="M3 4v6h6M3 10a9 9 0 1 1 1 7M12 7v5l3 2" />}
       {name === "send" && <path d="M12 19V5m-6 6 6-6 6 6" />}
       {name === "stop" && <rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor" />}
       {name === "new" && <path d="M12 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-6M20 4l-8 8-3 1 1-3 8-8 2 2Z" />}
@@ -205,7 +208,14 @@ export function TravelAssistant({ open, onBack, destinationId, destinationName, 
   const nextId = useRef(0);
   const stickToBottom = useRef(true);
   const [messages, setMessages] = useState<Message[]>([]);
-  const [restored, setRestored] = useState(false);
+  const [activeChat, setActiveChat] = useState<Pick<Conversation, "id" | "scope" | "trip">>();
+  const [archive, setArchive] = useState<Conversation[]>();
+  const deleteDialog = useRef<HTMLDialogElement>(null);
+  const [pendingDelete, setPendingDelete] = useState<Conversation>();
+  const [deleteError, setDeleteError] = useState("");
+  const [storageIssue, setStorageIssue] = useState("");
+  const historyButton = useRef<HTMLButtonElement>(null);
+  const savedMessages = useRef<Message[]>([]);
   const [input, setInput] = useState("");
   const [selectedDestination, setSelectedDestination] = useState("");
   const [picker, setPicker] = useState(false);
@@ -241,36 +251,40 @@ export function TravelAssistant({ open, onBack, destinationId, destinationName, 
   }, [picker, open]);
 
   const place = destinationId ?? (selectedDestination || undefined);
-  const conversationKey = `yourtour-guide:${destinationId ?? "home"}`;
+  const scope = destinationId ?? "home";
+
+  function loadChat(chat?: Conversation) {
+    const previous = chat?.messages ?? [];
+    nextId.current = previous.reduce((max, item) => Math.max(max, item.id), 0);
+    savedMessages.current = previous;
+    stickToBottom.current = true;
+    setShowLatest(false);
+    setActiveChat(chat);
+    setMessages(previous);
+    setSelectedDestination(chat?.selectedDestination ?? "");
+  }
 
   useEffect(() => {
     const frame = window.requestAnimationFrame(() => {
       try {
-        const saved: unknown = JSON.parse(sessionStorage.getItem(conversationKey) ?? "[]");
-        if (Array.isArray(saved) && !request.current) {
-          const previous = saved.filter((entry): entry is Message => Boolean(entry &&
-            Number.isSafeInteger(entry.id) && typeof entry.content === "string" &&
-            (entry.role === "user" || entry.role === "assistant")));
-          nextId.current = Math.max(nextId.current, ...previous.map((entry) => entry.id));
-          setMessages(previous);
-        }
+        if (!request.current) loadChat(restoreChat(scope));
       } catch {
-        // Chat remains available when session storage is disabled.
+        setStorageIssue("Unable to restore chat history in this browser.");
       }
-      setRestored(true);
     });
     return () => window.cancelAnimationFrame(frame);
-  }, [conversationKey]);
+  }, [scope]);
 
   useEffect(() => {
-    if (!restored || busy) return;
+    if (!activeChat || !messages.length || busy || messages === savedMessages.current) return;
     try {
-      if (messages.length) sessionStorage.setItem(conversationKey, JSON.stringify(messages.slice(-40)));
-      else sessionStorage.removeItem(conversationKey);
+      saveChat({ ...activeChat, messages, selectedDestination, updated: Date.now() });
+      savedMessages.current = messages;
     } catch {
-      // The current conversation stays available in memory.
+      const frame = requestAnimationFrame(() => setStorageIssue("Chat not saved. Check browser storage before leaving this chat."));
+      return () => cancelAnimationFrame(frame);
     }
-  }, [busy, conversationKey, messages, restored]);
+  }, [activeChat, busy, messages, selectedDestination]);
 
   useEffect(() => {
     if (!open) return;
@@ -301,7 +315,7 @@ export function TravelAssistant({ open, onBack, destinationId, destinationName, 
   useEffect(() => {
     const element = transcript.current;
     if (element && stickToBottom.current) element.scrollTop = messages.length ? element.scrollHeight : 0;
-  }, [messages, busy, open]);
+  }, [messages, busy, open, archive]);
 
   function updateMessage(id: number, content: string, mode?: Message["mode"], plan?: PlanDetails, shortlist?: Shortlist) {
     setMessages((current) => current.some((message) => message.id === id)
@@ -327,7 +341,7 @@ export function TravelAssistant({ open, onBack, destinationId, destinationName, 
       const response = await fetch("/api/location-assistant", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: assistantStreamType },
-        body: JSON.stringify({ message: draft.question, history: draft.history, destinationId: draft.destinationId, tripContext: draft.previous ?? tripContext }),
+        body: JSON.stringify({ message: draft.question, history: draft.history, destinationId: draft.destinationId, tripContext: draft.previous ?? activeChat?.trip ?? tripContext }),
         signal: controller.signal,
       });
       if (!response.ok || !response.body) throw new Error("YourTour couldn’t answer. Try again.");
@@ -364,6 +378,7 @@ export function TravelAssistant({ open, onBack, destinationId, destinationName, 
   function send(text: string, target = place, preferences?: TripContext) {
     const question = text.trim();
     if (!question || request.current) return;
+    if (!activeChat) setActiveChat({ id: crypto.randomUUID(), scope, trip: tripContext });
     const recent = messages.slice(-20);
     const history = recent.map(({ role, content }) => ({ role, content }));
     const message: Message = { id: ++nextId.current, role: "user", content: question, contextId: target };
@@ -387,16 +402,27 @@ export function TravelAssistant({ open, onBack, destinationId, destinationName, 
     compose.current?.focus();
   }
 
-  function reset() {
+  function switchChat(chat?: Conversation) {
+    try {
+      activateChat(chat?.scope ?? scope, chat?.id ?? "");
+    } catch {
+      setStorageIssue("Chat history is unavailable in this browser.");
+    }
+    if (chat && chat.scope !== scope) {
+      window.location.assign(chat.scope === "home" ? "/?assistant=1" : `/destinations/${encodeURIComponent(chat.scope)}?assistant=1`);
+      return;
+    }
     stop();
-    setMessages([]);
+    speech.current?.abort();
+    setArchive(undefined);
+    loadChat(chat);
     setInput("");
-    setSelectedDestination("");
     setPicker(false);
     setError("");
     setRetry(undefined);
     setCopied(undefined);
-    setAnnouncement("New chat started.");
+    setAnnouncement(chat ? "Conversation reopened." : "New chat started.");
+    requestAnimationFrame(() => compose.current?.focus({ preventScroll: true }));
   }
 
   function startVoice() {
@@ -459,12 +485,64 @@ export function TravelAssistant({ open, onBack, destinationId, destinationName, 
             <ThemeSwitch />
           </div>
           <div className="guide-topbar-controls">
-            <h1 id="guide-heading">{destinationName ? `AI tour guide for ${destinationName}` : "YourTour AI tour guide"}</h1>
-            <button type="button" ref={backButton} className="guide-back" aria-label={destinationId ? "Back to Location Details" : "Back to Home"} onClick={onBack}><GuideIcon name="back" />Back</button>
-            {messages.length > 0 && <button type="button" className="guide-round" aria-label="New chat" title="New chat" onClick={reset}><GuideIcon name="new" /></button>}
+            <button type="button" ref={backButton} className="guide-round" aria-label={archive ? "Back to chat" : destinationId ? "Back to Location Details" : "Back to Home"} onClick={() => {
+              if (!archive) return onBack();
+              setArchive(undefined);
+              requestAnimationFrame(() => historyButton.current?.focus());
+            }}><GuideIcon name="back" /></button>
+            <h1 id="guide-heading">{archive ? "Chat history" : destinationName ? `AI tour guide for ${destinationName}` : "YourTour AI tour guide"}</h1>
+            {archive && <button type="button" className="guide-start" onClick={() => switchChat()}>New chat</button>}
+            {!archive && <button type="button" ref={historyButton} className="guide-round" aria-label="Chat history" title="Chat history" disabled={busy} onClick={() => {
+              setPicker(false);
+              speech.current?.abort();
+              try {
+                setArchive(listChats());
+                requestAnimationFrame(() => backButton.current?.focus());
+              } catch {
+                setStorageIssue("Unable to read chat history in this browser.");
+              }
+            }}><GuideIcon name="history" /></button>}
+            {!archive && messages.length > 0 && <button type="button" className="guide-round" aria-label="New chat" title="New chat" disabled={busy} onClick={() => switchChat()}><GuideIcon name="new" /></button>}
           </div>
         </header>
-        <div className="guide-transcript" ref={transcript} role="region" aria-label="Conversation" tabIndex={0} onScroll={(event) => {
+        {archive && <div className="guide-history">
+          <p>{archive.length ? "Saved in this browser, most recent first." : "No saved chats yet. Start a chat and it’ll appear here."}</p>
+          <ul>
+            {archive.map(chat => <li key={chat.id}>
+              <button type="button" className="guide-history-entry" aria-current={activeChat?.id === chat.id ? "true" : undefined} onClick={() => switchChat(chat)}>
+                <strong>{chatTitle(chat)}</strong>
+                <span>{destinations.find(item => item.id === (chat.selectedDestination || chat.scope))?.name ?? "YourTour guide"} · {new Date(chat.updated).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" })}{activeChat?.id === chat.id && " · Current"}</span>
+              </button>
+              <button type="button" className="guide-round guide-history-delete" title="Delete chat" aria-label={`Delete chat: ${chatTitle(chat)}`} onClick={() => {
+                setPendingDelete(chat);
+                setDeleteError("");
+                deleteDialog.current?.showModal();
+              }}><TrashIcon /></button>
+            </li>)}
+          </ul>
+          {open && <DeleteDialog dialogRef={deleteDialog} item="chat" error={deleteError}
+            onClose={() => setPendingDelete(undefined)}
+            onConfirm={() => {
+              if (!pendingDelete) return;
+              try {
+                deleteChat(pendingDelete);
+                if (activeChat?.id === pendingDelete.id) {
+                  loadChat();
+                  setInput("");
+                  setRetry(undefined);
+                  setError("");
+                }
+                deleteDialog.current?.close();
+                setArchive(archive.filter(item => item.id !== pendingDelete.id));
+                backButton.current?.focus();
+              } catch {
+                setDeleteError("Couldn’t delete this chat. Please try again.");
+              }
+            }}>
+            <strong>{pendingDelete && chatTitle(pendingDelete)}</strong> will be removed from Chat History in this browser. Trips saved to My Plan will stay.
+          </DeleteDialog>}
+        </div>}
+        <div hidden={!!archive} className="guide-transcript" ref={transcript} role="region" aria-label="Conversation" tabIndex={0} onScroll={(event) => {
           const area = event.currentTarget;
           stickToBottom.current = area.scrollHeight - area.scrollTop - area.clientHeight < 64;
           setShowLatest(!stickToBottom.current);
@@ -530,7 +608,8 @@ export function TravelAssistant({ open, onBack, destinationId, destinationName, 
             void answer(retry);
           }}>Retry</button>}</div>}
         </div>
-        <div className="guide-footer">
+        {storageIssue && <p role="alert" className="app-error">{storageIssue}</p>}
+        <div hidden={!!archive} className="guide-footer">
           {!!messages.length && showLatest && <button type="button" className="guide-round guide-latest" aria-label="Jump to latest message" onClick={() => {
             const area = transcript.current;
             if (area) area.scrollTop = area.scrollHeight;

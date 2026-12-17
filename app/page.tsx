@@ -15,6 +15,8 @@ import { deleteVisitPlan, localDate, TripConflict, useSavedPlans, type SavedPlan
 import { countries, destinations, type Destination } from "./data";
 import { destinationBadges } from "./destination-badges";
 import { TripActions } from "./components/TripActions";
+import { TrashIcon } from "./components/TrashIcon";
+import { DeleteDialog } from "./components/DeleteDialog";
 import "./home.css";
 
 const countryNames = new Map(countries.map((country) => [country.id, country.name]));
@@ -398,9 +400,7 @@ export default function Home() {
                         <p>{plan.city ? `From ${plan.city} · ` : ""}{plan.adults + plan.children} {plan.adults + plan.children === 1 ? "traveller" : "travellers"} · {plan.style}</p>
                       </div>
                       <button type="button" className="home-plan-delete" title="Delete trip" aria-label={`Delete trip to ${plan.destination}, ${formatPlanDate(plan.startDate)}`} onClick={() => requestDelete(plan)}>
-                        <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                          <path d="M3 6h18M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M5 6l1 13a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-13M10 10v7m4-7v7" />
-                        </svg>
+                        <TrashIcon />
                       </button>
                       <TripActions plan={plan} />
                     </li>
@@ -429,15 +429,9 @@ export default function Home() {
 
       </div>
 
-      <dialog ref={deleteDialog} className="home-delete-dialog" aria-labelledby="delete-trip-title" aria-describedby="delete-trip-description" onCancel={(event) => { if (deleting) event.preventDefault(); }}>
-        <h2 id="delete-trip-title">Delete this trip?</h2>
-        <p id="delete-trip-description">Your trip to <strong>{planToDelete?.title || planToDelete?.destination}</strong>{planToDelete?.startDate ? ` (${formatPlanDate(planToDelete.startDate)})` : ""} will be removed from My Plan on this device.</p>
-        {deleteError && <p className="home-plan-delete-error app-error" role="alert">{deleteError}</p>}
-        <div className="home-delete-actions">
-          <button type="button" disabled={deleting} onClick={() => deleteDialog.current?.close()}>Cancel</button>
-          <button type="button" className="home-delete-confirm" disabled={deleting} onClick={confirmDelete}>{deleting ? "Deleting…" : "Delete trip"}</button>
-        </div>
-      </dialog>
+      <DeleteDialog dialogRef={deleteDialog} item="trip" busy={deleting} error={deleteError} onConfirm={confirmDelete}>
+        Your trip to <strong>{planToDelete?.title || planToDelete?.destination}</strong>{planToDelete?.startDate ? ` (${formatPlanDate(planToDelete.startDate)})` : ""} will be removed from My Plan on this device.
+      </DeleteDialog>
 
       <nav className="home-dock" aria-label="YourTour navigation">
         {([

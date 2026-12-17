@@ -501,44 +501,6 @@
 :root[data-theme="dark"] .home-plan-delete:hover { color: #fda29b; }
 .home-plan-notice:empty { margin: 0; }
 
-.home-delete-dialog {
-  --delete-color: #b42318;
-  --delete-ink: #fff;
-  position: fixed;
-  inset: 0;
-  width: min(calc(100% - 32px), 440px);
-  max-height: calc(100dvh - 32px);
-  margin: auto;
-  padding: 22px;
-  overflow: auto;
-  border: 1px solid var(--app-line);
-  border-radius: 20px;
-  background: var(--app-surface);
-  color: var(--app-ink);
-  box-shadow: 0 16px 48px var(--app-shadow);
-}
-
-:root[data-theme="dark"] .home-delete-dialog {
-  --delete-color: #fda29b;
-  --delete-ink: #371511;
-}
-
-.home-delete-dialog h2 { margin: 0 0 8px; font-size: 22px; font-weight: 650; }
-.home-delete-dialog p { margin: 0; color: var(--app-muted); font-size: var(--text-body); line-height: 1.55; overflow-wrap: anywhere; }
-.home-delete-dialog .home-plan-delete-error { margin-top: 10px; color: var(--delete-color); }
-.home-delete-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 20px; }
-.home-delete-actions button {
-  min-height: 44px;
-  padding: 8px 16px;
-  border-radius: 100px;
-  background: var(--app-canvas);
-  color: var(--app-ink);
-  font-size: var(--text-body);
-  font-weight: 600;
-}
-.home-delete-actions .home-delete-confirm { background: var(--delete-color); color: var(--delete-ink); }
-.home-delete-actions button:disabled { cursor: wait; opacity: .7; }
-
 @media (min-width: 1024px) {
   .destination-stack .home-card {
     aspect-ratio: auto;

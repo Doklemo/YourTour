@@ -26,6 +26,53 @@ after(async () => {
   await app?.close();
 });
 
+test("Guide history restores separate conversations and continues the selected one", async t => {
+  const page = await browser.newPage({ baseURL, viewport: { width: 390, height: 844 } });
+  t.after(() => page.close());
+  page.setDefaultTimeout(12000);
+  const requests = [];
+  await page.route("**/api/location-assistant", route => {
+    requests.push(route.request().postDataJSON());
+    return route.fulfill({
+      contentType: "application/x-ndjson",
+      body: '{"type":"delta","text":"Try a tea ceremony."}\n{"type":"done","mode":"ai"}\n',
+    });
+  });
+  await page.goto("/?assistant=1");
+  const button = name => page.getByRole("button", { name, exact: true });
+  const ask = async message => {
+    await page.locator("#guide-question").fill(message);
+    await button("Send message").click();
+    await page.locator(".guide-message-tools").last().waitFor();
+  };
+  await ask("Kyoto tea");
+  await button("New chat").click();
+  await ask("Paris museums");
+  await page.reload();
+  await page.getByText("Paris museums", { exact: true }).waitFor();
+  await button("Chat history").click();
+  assert.equal(await page.locator(".guide-history-entry").count(), 2);
+  await page.locator(".guide-history-entry").filter({ hasText: "Kyoto tea" }).click();
+  await ask("What about rain?");
+  await page.locator(".guide-message-tools").nth(1).waitFor();
+  assert.deepEqual(requests[1].history, []);
+  assert.deepEqual(requests[2].history.map(turn => turn.content), ["Kyoto tea", "Try a tea ceremony."]);
+  await page.reload();
+  await page.getByText("What about rain?", { exact: true }).waitFor();
+  await button("Chat history").click();
+  await page.evaluate(() => localStorage.setItem("yourtour-saved-plans", "[]"));
+  await button("Delete chat: Paris museums").click();
+  const dialog = page.getByRole("dialog", { name: "Delete this chat?" });
+  await dialog.getByText("Paris museums", { exact: true }).waitFor();
+  await button("Cancel").click();
+  assert.equal(await page.locator(".guide-history-entry").count(), 2);
+  await button("Delete chat: Paris museums").click();
+  await dialog.getByRole("button", { name: "Delete chat" }).click();
+  await page.locator(".guide-history-entry").filter({ hasText: "Paris museums" }).waitFor({ state: "detached" });
+  assert.equal(await page.evaluate(() => localStorage.getItem("yourtour-saved-plans")), "[]");
+  assert.equal(await page.locator(".guide-history-entry").count(), 1);
+});
+
 test("Guide welcome layout and accessible composer", async t => {
   const page = await browser.newPage({ baseURL, reducedMotion: "reduce" });
   t.after(() => page.close());
