@@ -437,14 +437,15 @@ export default function Home() {
         {([
           ["explore", "home", "Explore"],
           ["plans", "plans", "My Plan"],
-          ["guide", "orb", "YourTour guide"],
           ["saved", "heart", "Saved destinations"],
         ] as const).map(([target, icon, label]) => (
-          <button type="button" key={target} title={label} aria-label={label} aria-pressed={target === "guide" ? undefined : screen === target} ref={target === "guide" ? assistantLaunch : undefined} onClick={() => target === "guide" ? assistant.show() : setScreen(target)}>
-            {icon === "orb" ? <span className="home-orb" aria-hidden="true" /> : <Icon name={icon} />}
+          <button type="button" key={target} title={label} aria-label={label} aria-pressed={screen === target} onClick={() => setScreen(target)}>
+            <Icon name={icon} />
           </button>
         ))}
       </nav>
+      <button type="button" className="home-guide-launch" ref={assistantLaunch}
+        aria-label="YourTour AI guide" title="YourTour AI guide" onClick={assistant.show} />
     </div>
     <HomeAssistant open={assistant.open} onBack={assistant.back} />
     </main>

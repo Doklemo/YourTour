@@ -287,7 +287,7 @@
   bottom: max(14px, env(safe-area-inset-bottom));
   left: 50%;
   display: flex;
-  width: min(280px, calc(100% - 40px));
+  width: min(208px, calc(100% - 168px));
   height: 64px;
   align-items: center;
   padding: 4px;
@@ -313,7 +313,28 @@
 .home-dock button:hover { color: var(--app-ink); }
 .home-dock button[aria-pressed="true"] { background: var(--app-canvas); color: var(--app-accent); }
 .home-dock .home-icon { width: 20px; height: 20px; }
-.home-orb { width: 58px; height: 58px; background: url("/home/orb.svg") center / contain no-repeat; }
+.home-guide-launch {
+  position: fixed;
+  z-index: 10;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(18px, calc(env(safe-area-inset-bottom) + 4px));
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--app-surface) url("/home/orb.svg") center calc(50% + 5px) / 72px 72px no-repeat;
+  box-shadow: 0 6px 22px var(--app-shadow);
+  touch-action: manipulation;
+}
+@media (min-width: 701px) {
+  .home-guide-launch { right: max(32px, env(safe-area-inset-right)); bottom: 28px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .home-guide-launch { transition: transform 160ms ease-out; }
+  @media (hover: hover) and (pointer: fine) {
+    .home-guide-launch:hover { transform: translateY(-3px); }
+  }
+  .home-guide-launch:active { transform: scale(.96); }
+}
 
 .home-secondary { padding-bottom: var(--space-panel); }
 .home-secondary > h1 { margin-bottom: var(--space-section); font-size: var(--text-title); font-weight: 500; }
