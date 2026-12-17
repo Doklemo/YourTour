@@ -194,11 +194,12 @@
 @media (prefers-reduced-motion: reduce) {
   .destination-layer { transition-duration: .01ms; }
 }
-.home-carousel-controls { display: flex; justify-content: center; padding-top: 4px; }
+.home-carousel-controls { display: flex; min-width: 0; justify-content: center; padding-top: 4px; }
 .home-carousel-controls button { display: grid; width: 32px; height: 32px; place-items: center; }
 .home-carousel-controls button::after { width: 7px; height: 7px; border-radius: 50%; background: var(--app-muted); content: ""; }
 .home-carousel-controls button[aria-pressed="true"]::after { width: 15px; border-radius: 12px; background: var(--app-accent); }
 
+.home-more { grid-column: 1 / -1; min-height: 44px; color: var(--app-accent); }
 .home-card-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -299,6 +300,7 @@
 }
 
 .home-dock button {
+  touch-action: manipulation;
   display: grid;
   flex: 1;
   min-width: 0;
@@ -308,6 +310,7 @@
   color: var(--app-muted);
 }
 
+.home-dock button:active { background: var(--app-canvas); color: var(--app-accent); }
 .home-dock button[aria-pressed="true"],
 .home-dock button:hover { color: var(--app-ink); }
 .home-dock button[aria-pressed="true"] { background: var(--app-canvas); color: var(--app-accent); }

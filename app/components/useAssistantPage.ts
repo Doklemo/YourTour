@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useSyncExternalStore, type RefObject } from "react";
+import { useCallback, useEffect, useRef, useSyncExternalStore, type RefObject } from "react";
 
 const changeEvent = "yourtour-assistant-view";
 const historyKey = "yourtourAssistantPage";
@@ -44,7 +44,7 @@ export function useAssistantPage(launchRef: RefObject<HTMLButtonElement | null>)
     window.dispatchEvent(new Event(changeEvent));
   }
 
-  function back() {
+  const back = useCallback(() => {
     if (window.history.state?.[historyKey]) {
       window.history.back();
       return;
@@ -54,7 +54,7 @@ export function useAssistantPage(launchRef: RefObject<HTMLButtonElement | null>)
     url.searchParams.delete("assistant");
     window.history.replaceState(null, "", url);
     window.dispatchEvent(new Event(changeEvent));
-  }
+  }, []);
 
   return { open, show, back };
 }

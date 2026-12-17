@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
+import { memo, useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
 import { activeFilterChips, defaultFilters, matchesFilters, sortPlaces, SearchFilters } from "./components/SearchFilters";
 import { DestinationStack } from "./components/DestinationStack";
 import ExploreGlobe from "./components/ExploreGlobe";
@@ -18,7 +18,10 @@ import { TripActions } from "./components/TripActions";
 import "./home.css";
 
 const countryNames = new Map(countries.map((country) => [country.id, country.name]));
-const featuredIds = ["paris", "kyoto", "lekki", "fuji", "dolomites", "obudu"];
+const featuredIds = [
+  "paris", "kyoto", "lekki", "fuji", "dolomites", "obudu",
+  "santorini", "cape-town", "bali", "cappadocia", "rio-de-janeiro", "banff",
+];
 const featured = featuredIds.flatMap((id) => destinations.find((place) => place.id === id) ?? []);
 const places = [...featured, ...destinations.filter((place) => !featuredIds.includes(place.id))];
 const locationEvent = "yourtour-location";
@@ -41,6 +44,35 @@ function subscribeToLocation(callback: () => void) {
 
 const emptyLocation = () => "";
 const locationSearch = () => window.location.search;
+const HomeAssistant = memo(TravelAssistant);
+
+// Mount each batch as it approaches the viewport. Earlier batches stay mounted
+// without re-rendering when the next one opens.
+function CardBatch({ items, renderCard, offset = 0, returnTo }: {
+  items: Destination[];
+  renderCard: (place: Destination) => ReactNode;
+  offset?: number;
+  returnTo: number;
+}) {
+  const next = offset + 6;
+  const [expanded, setExpanded] = useState(false);
+  const more = useRef<HTMLButtonElement>(null);
+  const showNext = expanded || returnTo >= next;
+  useEffect(() => {
+    if (!more.current || !window.IntersectionObserver) return;
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) setExpanded(true);
+    }, { rootMargin: "500px" });
+    observer.observe(more.current);
+    return () => observer.disconnect();
+  }, [showNext, items.length]);
+  return <>
+    {items.slice(offset, next).map(renderCard)}
+    {next < items.length && (showNext
+      ? <CardBatch items={items} renderCard={renderCard} offset={next} returnTo={returnTo} />
+      : <button className="home-more" ref={more} type="button" onClick={() => setExpanded(true)}>Show more destinations</button>)}
+  </>;
+}
 
 
 function formatPlanDate(value: string) {
@@ -113,7 +145,6 @@ export default function Home() {
   const [filtersOpen, setFiltersOpen] = useState(false);
   const location = useSyncExternalStore(subscribeToLocation, locationSearch, emptyLocation);
   const { favorites, toggleFavorite, favoriteError } = useFavorites();
-  const savedPlaces = places.filter(place => favorites.includes(place.id));
   const { plans, storageError, partial } = useSavedPlans();
   const deleteDialog = useRef<HTMLDialogElement>(null);
   const [period, setPeriod] = useState("All trips");
@@ -137,6 +168,8 @@ export default function Home() {
   const globe = url.get("view") === "globe" || url.has("country");
   const tab = url.get("tab");
   const screen: Screen = tab === "plans" || tab === "saved" ? tab : "explore";
+  const savedPlaces = screen === "saved" ? places.filter(place => favorites.includes(place.id)) : [];
+  const returnTo = url.get("returnTo");
   const query = url.get("q") ?? "";
   const browseAll = url.has("all");
   const featuredIndex = Math.max(0, featured.findIndex(place => place.id === url.get("card")));
@@ -164,12 +197,13 @@ export default function Home() {
   const chips = activeFilterChips(filters);
   const filterCount = chips.length;
   const hasSearch = Boolean(term || filterCount || browseAll);
-  const candidates = term ? places.filter(place => {
+  const searching = screen === "explore" && !globe && hasSearch;
+  const candidates = searching && term ? places.filter(place => {
     const searchable = [place.name, place.region, countryNames.get(place.countryId), place.eyebrow, ...destinationBadges(place).map(b => b.label),
       place.id === "paris" ? "Eiffel Tower" : "", ...place.activities].join(" ").toLocaleLowerCase();
     return searchable.includes(term);
   }) : places;
-  const results = hasSearch ? sortPlaces(candidates.filter(place => matchesFilters(place, filters, favorites)), filters.sort) : featured;
+  const results = searching ? sortPlaces(candidates.filter(place => matchesFilters(place, filters, favorites)), filters.sort) : featured;
 
   function updateLocation(changes: Record<string, string | number | boolean>) {
     const params = new URLSearchParams(window.location.search);
@@ -183,6 +217,8 @@ export default function Home() {
   }
 
   function setScreen(next: Screen) {
+    window.scrollTo({ top: 0, behavior: "instant" });
+    if (next === screen) return;
     updateLocation({ tab: next === "explore" ? "" : next });
   }
 
@@ -293,7 +329,7 @@ export default function Home() {
             {hasSearch ? (
               <>
                 <p className="home-result-count" role="status">{results.length ? `${results.length} ${results.length === 1 ? "destination" : "destinations"}` : "No destinations match your search."}</p>
-                <div className="home-card-grid">{results.map(renderCard)}</div>
+                <div className="home-card-grid"><CardBatch key={location} items={results} renderCard={renderCard} returnTo={results.findIndex(p => p.id === returnTo)} /></div>
               </>
             ) : (
               <div className="home-discovery">
@@ -367,7 +403,7 @@ export default function Home() {
           <section className="home-secondary">
             <h1 className="saved-title">Saved destinations</h1>
             {favoriteError && !savedPlaces.length ? null : savedPlaces.length ? (
-              <div className="home-card-grid">{savedPlaces.map(renderCard)}</div>
+              <div className="home-card-grid"><CardBatch items={savedPlaces} renderCard={renderCard} returnTo={savedPlaces.findIndex(p => p.id === returnTo)} /></div>
             ) : (
               <DestinationEmptyState saved onBrowse={() => selectView(false)} />
             )}
@@ -399,7 +435,7 @@ export default function Home() {
         ))}
       </nav>
     </main>
-    <TravelAssistant open={assistant.open} onBack={assistant.back} />
+    <HomeAssistant open={assistant.open} onBack={assistant.back} />
     </>
   );
 }
