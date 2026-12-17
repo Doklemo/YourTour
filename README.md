@@ -35,16 +35,19 @@ Production browser events appear in the server logs under `yourtour`. The metric
 
 Open the guide from the home navigation or a destination page. The destination
 entry point includes your current trip estimate. Replies use the curated guide
-by default. To enable streamed OpenAI replies, configure these server-side
-environment variables:
+by default. To enable Groq, set these server-only variables in `.env.local`
+or in the hosting environment and restart the app.
 
 ```text
-OPENAI_API_KEY=your_server_side_key
-OPENAI_MODEL=gpt-5.6-luna
+GROQ_API_KEY=your_server_side_key
+GROQ_MODEL=openai/gpt-oss-120b
 ```
 
-`OPENAI_MODEL` is optional. If the AI service is unavailable, the assistant
-automatically falls back to the curated guide so the feature remains useful.
+`GROQ_MODEL` is optional. Groq takes priority over the existing OpenAI
+configuration. The configured provider receives the question, up to eight
+recent messages and relevant destination and trip context. If the provider
+cannot start a reply, the guide uses the local catalogue. A partial reply
+offers a retry instead of combining answers from different sources.
 
 This starter does not use `wrangler.jsonc`.
 

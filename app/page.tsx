@@ -268,8 +268,8 @@ export default function Home() {
   }
 
   return (
-    <>
-    <main className="tour-home" hidden={assistant.open}>
+    <main>
+    <div className="tour-home" hidden={assistant.open}>
       <div className="tour-home-shell">
         {favoriteError && <p className="storage-alert app-error" role="alert">{favoriteError}</p>}
         <header className="home-heading">
@@ -368,27 +368,44 @@ export default function Home() {
               </div>
               {!visiblePlans.length && <p role="status">No trips in this group.</p>}
               <ul className="home-plan-list">
-                {visiblePlans.map((plan) => (
-                  <li key={plan.id} className="home-plan">
-                    <div>
-                      <p className="home-plan-country">{plan.title && plan.destination + ", "}{plan.country}</p>
-                      <h3>{plan.title || plan.destination}</h3>
-                      <p>{formatPlanDate(plan.startDate)} · {plan.days} {plan.days === 1 ? "day" : "days"}</p>
-                      <p>{plan.city ? `From ${plan.city} · ` : ""}{plan.adults + plan.children} {plan.adults + plan.children === 1 ? "traveller" : "travellers"} · {plan.style}</p>
-                    </div>
-                    <div className="home-plan-actions">
-                      <button type="button" className="home-plan-delete" aria-label={`Delete trip to ${plan.destination}, ${formatPlanDate(plan.startDate)}`} onClick={() => requestDelete(plan)}>Delete</button>
-                      <Link
-                        href={`/destinations/${encodeURIComponent(plan.destinationId)}?plan=${encodeURIComponent(plan.id)}`}
-                        className="home-plan-edit"
-                        aria-label={`Edit trip to ${plan.destination}, ${formatPlanDate(plan.startDate)}`}
-                      >
-                        Edit plan <Icon name="arrow" />
-                      </Link>
-                    </div>
-                    <TripActions plan={plan} />
-                  </li>
-                ))}
+                {visiblePlans.map((plan) => {
+                  const photo = destinations.find(place => place.id === plan.destinationId)?.image;
+                  return (
+                    <li key={plan.id} className="home-plan">
+                      {photo && (
+                        <div className="home-plan-photo">
+                          <Image src={photo} alt="" fill sizes="(max-width: 600px) 90vw, 240px"
+                            unoptimized={photo.startsWith("/api/")}
+                            onError={event => { event.currentTarget.hidden = true; }} />
+                        </div>
+                      )}
+                      <div className="home-plan-info">
+                        <p className="home-plan-country">{plan.title && plan.destination + ", "}{plan.country}</p>
+                        <div className="home-plan-title">
+                          <h3>{plan.title || plan.destination}</h3>
+                          <Link
+                            href={`/destinations/${encodeURIComponent(plan.destinationId)}?plan=${encodeURIComponent(plan.id)}`}
+                            className="home-plan-edit"
+                            aria-label={`Edit trip to ${plan.destination}, ${formatPlanDate(plan.startDate)}`}
+                          >
+                            <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                              <path d="m15 5 4 4M3 21l5-1L21 7a2.83 2.83 0 0 0-4-4L4 16Z" />
+                            </svg>
+                            Edit plan
+                          </Link>
+                        </div>
+                        <p>{formatPlanDate(plan.startDate)} · {plan.days} {plan.days === 1 ? "day" : "days"}</p>
+                        <p>{plan.city ? `From ${plan.city} · ` : ""}{plan.adults + plan.children} {plan.adults + plan.children === 1 ? "traveller" : "travellers"} · {plan.style}</p>
+                      </div>
+                      <button type="button" className="home-plan-delete" title="Delete trip" aria-label={`Delete trip to ${plan.destination}, ${formatPlanDate(plan.startDate)}`} onClick={() => requestDelete(plan)}>
+                        <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                          <path d="M3 6h18M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M5 6l1 13a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-13M10 10v7m4-7v7" />
+                        </svg>
+                      </button>
+                      <TripActions plan={plan} />
+                    </li>
+                  );
+                })}
               </ul>
               </>
             ) : partial ? (
@@ -434,8 +451,8 @@ export default function Home() {
           </button>
         ))}
       </nav>
-    </main>
+    </div>
     <HomeAssistant open={assistant.open} onBack={assistant.back} />
-    </>
+    </main>
   );
 }

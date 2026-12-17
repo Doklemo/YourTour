@@ -42,9 +42,25 @@
 
 .guide-composer:focus-within,
 .home-search:focus-within,
-.location-details .location-planner :is(.planner-fields input, .planner-fields select, .design-dropdown-trigger):focus-within {
+.location-details .location-planner :is(.planner-fields input, .planner-fields select, .design-dropdown-trigger, .trip-day textarea):focus-within {
   outline: none;
   box-shadow: var(--app-field-focus-shadow);
+}
+
+/* The search wrapper draws the focus shadow for the entire control. */
+.tour-home .home-search input:focus { outline: none; }
+
+.home-search input,
+.location-planner :is(.planner-fields input, .planner-fields select, .design-dropdown-trigger, .trip-day textarea) {
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (forced-colors: active) {
+  .home-search:focus-within,
+  .location-details .location-planner :is(.planner-fields input, .planner-fields select, .design-dropdown-trigger, .trip-day textarea):focus-within {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
 }
 
 .brand-wordmark { display: block; width: 100%; height: auto; filter: invert(1) hue-rotate(180deg) brightness(.75); }

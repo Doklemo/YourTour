@@ -7,7 +7,7 @@ import {
   Dropdown,
   type DropdownOption,
 } from "../../components/Dropdown";
-import majorCityData from "../../major-cities.json";
+import { majorCities, tripBudget, type OriginCountry } from "../../trip-budget";
 import { useFavorites } from "../../components/useFavorites";
 import { ThemeSwitch } from "../../components/ThemeSwitch";
 import { TravelAssistant } from "../../components/TravelAssistant";
@@ -18,6 +18,7 @@ import Image from "next/image";
 import { findSavedPlan, localDate, planError, saveVisitPlan, TripConflict, type SavedPlan } from "../../saved-plans";
 import { destinationBadges } from "../../destination-badges";
 import { dayLabel, itineraryFor } from "../../itinerary";
+import type { Shortlist } from "../../assistant-protocol";
 import { useExchange } from "../../components/useExchange";
 import "./location.css";
 
@@ -56,24 +57,6 @@ function GalleryPhoto({ src, preview, alt, sizes, thumbnail = false }: {
   );
 }
 
-type OriginCountry = {
-  name: string;
-  isoA2: string;
-  continent: string;
-};
-
-type MajorCity = {
-  name: string;
-  latitude: number;
-  longitude: number;
-  population: number;
-};
-
-type Coordinate = {
-  latitude: number;
-  longitude: number;
-};
-
 type GalleryImage = {
   url: string;
   preview?: string;
@@ -110,46 +93,6 @@ const currencies = {
 
 type CurrencyCode = keyof typeof currencies;
 
-const majorCities = majorCityData as Record<string, MajorCity[]>;
-const lagosCoordinate = { latitude: 6.455, longitude: 3.384 };
-const destinationCoordinateOverrides: Record<string, Coordinate> = {
-  obudu: { latitude: 6.668, longitude: 9.164 },
-  olumo: { latitude: 7.155, longitude: 3.346 },
-  lekki: { latitude: 6.441, longitude: 3.535 },
-  yankari: { latitude: 9.753, longitude: 10.505 },
-  calabar: { latitude: 4.975, longitude: 8.342 },
-  "gurara-falls": { latitude: 9.302, longitude: 7.579 },
-  "kajuru-castle": { latitude: 10.322, longitude: 7.684 },
-  "zuma-rock": { latitude: 9.131, longitude: 7.234 },
-  "gashaka-gumti": { latitude: 6.91, longitude: 11.22 },
-  "idane-hills": { latitude: 7.1, longitude: 5.1 },
-};
-
-function normalizePlaceName(value: string) {
-  return value
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase()
-    .replace(/&/g, "and")
-    .replace(/[^a-z0-9]+/g, " ")
-    .trim();
-}
-
-function haversineDistanceKm(from: Coordinate, to: Coordinate) {
-  const earthRadiusKm = 6371;
-  const toRadians = (degrees: number) => (degrees * Math.PI) / 180;
-  const latitudeDelta = toRadians(to.latitude - from.latitude);
-  const longitudeDelta = toRadians(to.longitude - from.longitude);
-  const fromLatitude = toRadians(from.latitude);
-  const toLatitude = toRadians(to.latitude);
-  const value =
-    Math.sin(latitudeDelta / 2) ** 2 +
-    Math.cos(fromLatitude) *
-      Math.cos(toLatitude) *
-      Math.sin(longitudeDelta / 2) ** 2;
-  return earthRadiusKm * 2 * Math.atan2(Math.sqrt(value), Math.sqrt(1 - value));
-}
-
 function formatPopulation(population: number) {
   if (population >= 1_000_000) {
     return `${(population / 1_000_000).toFixed(1)}m people`;
@@ -165,21 +108,6 @@ function flagFromIso(isoA2: string) {
       .split("")
       .map((letter) => 127397 + letter.charCodeAt(0)),
   );
-}
-
-function originMultiplier(
-  origin: OriginCountry | undefined,
-  destinationIso: string,
-) {
-  if (!origin) return 1;
-  if (origin.isoA2 === destinationIso) return 0.18;
-  if (origin.continent === "Africa") return 1;
-  if (origin.continent === "Europe") return 0.86;
-  if (origin.continent === "Asia") return 0.98;
-  if (origin.continent === "North America") return 1.18;
-  if (origin.continent === "South America") return 1.24;
-  if (origin.continent === "Oceania") return 1.3;
-  return 1.05;
 }
 
 export default function DestinationPage() {
@@ -239,11 +167,31 @@ export default function DestinationPage() {
     const search = new URLSearchParams(window.location.search);
     const id = search.get("plan");
     if (!id) {
-      if (!search.has("build")) return;
+      if (!search.has("build") && !search.has("recommendation")) return;
       const frame = requestAnimationFrame(() => {
         const length = Number(search.get("days"));
         if (Number.isInteger(length) && length >= 1 && length <= 30) setDays(length);
-        setPlannerOpen(true);
+        if (search.has("recommendation")) {
+          try {
+            const chat: { id: number; shortlist?: Shortlist }[] = JSON.parse(sessionStorage.getItem("yourtour-guide:home") ?? "[]");
+            const list = chat.find(item => item.id === Number(search.get("recommendation")))?.shortlist;
+            if (list?.picks.some(pick => pick.id === params.slug)) {
+              const trip = list.trip;
+              if (trip.city && trip.originIso) {
+                setCity(trip.city);
+                setOriginIso(trip.originIso);
+              }
+              if (trip.days) setDays(trip.days);
+              if (trip.adults) setAdults(trip.adults);
+              setChildren(trip.children ?? 0);
+              setStartDate(trip.startDate ?? "");
+              if (trip.style && ["Essential", "Comfort", "Premium"].includes(trip.style)) setStyle(trip.style);
+            }
+          } catch {
+            // Use planner defaults when the original conversation is unavailable.
+          }
+        }
+        if (search.has("build")) setPlannerOpen(true);
       });
       return () => cancelAnimationFrame(frame);
     }
@@ -377,8 +325,6 @@ export default function DestinationPage() {
 
   const selectedOrigin = origins.find((item) => item.isoA2 === originIso);
   const citySuggestions = majorCities[originIso] ?? [];
-  const selectedCity = citySuggestions.find((item) => item.name === city);
-  const travellers = adults + children * 0.65;
   const originOptions: DropdownOption<string>[] = origins.map((item) => ({
     value: item.isoA2,
     label: item.name,
@@ -408,6 +354,9 @@ export default function DestinationPage() {
   const breakdown = useMemo(() => {
     if (!destination || !country) {
       return {
+        seasonalNights: 0,
+        weekendNights: 0,
+        dateAdjustment: 0,
         transport: 0,
         stay: 0,
         food: 0,
@@ -420,130 +369,34 @@ export default function DestinationPage() {
       };
     }
 
-    const styleMultiplier: Record<string, number> = {
-      Essential: 0.72,
-      Comfort: 1,
-      Premium: 1.68,
-    };
-    const destinationCities = majorCities[country.isoA2] ?? [];
-    const normalizedDestination = normalizePlaceName(destination.name);
-    const normalizedRegion = normalizePlaceName(destination.region);
-    const matchedDestinationCity = destinationCities.find((item) => {
-      const normalizedCity = normalizePlaceName(item.name);
-      return (
-        normalizedDestination === normalizedCity ||
-        normalizedDestination.startsWith(`${normalizedCity} `) ||
-        normalizedRegion === normalizedCity ||
-        normalizedRegion.startsWith(`${normalizedCity} `)
-      );
-    });
-    const destinationCoordinate =
-      destinationCoordinateOverrides[destination.id] ??
-      matchedDestinationCity ?? {
-        latitude: country.latitude,
-        longitude: country.longitude,
-      };
-    const originCoordinate = selectedCity
-      ? {
-          latitude: selectedCity.latitude,
-          longitude: selectedCity.longitude,
-        }
-      : undefined;
-    const travelDistanceKm = originCoordinate
-      ? Math.round(haversineDistanceKm(originCoordinate, destinationCoordinate))
-      : 0;
-    const passengerUnits = adults + children * 0.72;
-    let transportMode = "Estimated return travel";
-    let transport: number;
-
-    if (
-      originCoordinate &&
-      selectedOrigin?.isoA2 === country.isoA2
-    ) {
-      let perPassengerCost: number;
-      if (travelDistanceKm <= 40) {
-        transportMode = "Local road transfer";
-        perPassengerCost = 12_000 + travelDistanceKm * 100;
-      } else if (travelDistanceKm <= 180) {
-        transportMode = "Regional road transfer";
-        perPassengerCost = 18_000 + travelDistanceKm * 120;
-      } else if (travelDistanceKm <= 550) {
-        transportMode = "Intercity road or rail";
-        perPassengerCost = 32_000 + travelDistanceKm * 150;
-      } else {
-        transportMode = "Domestic return flight";
-        perPassengerCost = 70_000 + travelDistanceKm * 135;
-      }
-      const domesticPriceIndex = Math.min(
-        4,
-        Math.max(0.55, destination.dailyCost / 95_000),
-      );
-      transport = perPassengerCost * domesticPriceIndex * passengerUnits;
-    } else {
-      const referenceDistanceKm = haversineDistanceKm(
-        lagosCoordinate,
-        destinationCoordinate,
-      );
-      const routeRatio =
-        originCoordinate && referenceDistanceKm > 0
-          ? travelDistanceKm / referenceDistanceKm
-          : 1;
-      const routeFactor = Math.min(1.65, Math.max(0.65, 0.65 + routeRatio * 0.35));
-      transportMode = "International return flight";
-      transport =
-        destination.travelCost *
-        originMultiplier(selectedOrigin, country.isoA2) *
-        routeFactor *
-        passengerUnits;
-    }
-    const dailyBase =
-      destination.dailyCost * days * travellers * styleMultiplier[style];
-    const nights = Math.max(days - 1, 0);
-    const rooms = Math.ceil((adults + children) / 2);
-    const nightly = nightlyOverride === "" ? destination.dailyCost * styleMultiplier[style] * 0.45 : Number(nightlyOverride);
-    const stay = nights * rooms * nightly;
-    if (transportOverride !== "") {
-      transport = Number(transportOverride);
-      transportMode = "Your group fare";
-    }
-    const food = dailyBase * 0.22;
-    const local = dailyBase * 0.13;
-    const experiences = dailyBase * 0.2;
-    const subtotal = transport + stay + food + local + experiences;
-    const buffer = subtotal * 0.1;
-
-    return {
-      transport,
-      stay,
-      food,
-      local,
-      experiences,
-      buffer,
-      total: subtotal + buffer,
-      travelDistanceKm,
-      transportMode,
-    };
+    return tripBudget(destination, country, selectedOrigin, { city, days, adults, children, style, startDate, transportOverride, nightlyOverride });
   }, [
     adults,
     children,
     country,
     days,
     destination,
-    selectedCity,
+    city,
     selectedOrigin,
+    startDate,
     style,
-    travellers,
     transportOverride,
     nightlyOverride,
   ]);
 
   const displayCurrency = exchange.quote ? currency : "NGN";
-  const formatMoney = (value: number) =>
-    new Intl.NumberFormat("en", {
+  const moneyFormatter = new Intl.NumberFormat("en", {
       style: "currency",
       currency: displayCurrency,
       maximumFractionDigits: displayCurrency === "NGN" ? 0 : 2,
-    }).format(value * (exchange.quote?.rate ?? 1));
+    });
+  const scale = displayCurrency === "NGN" ? 1 : 100;
+  const minorUnits = (value: number) => Math.round(value * (exchange.quote?.rate ?? 1) * scale);
+  const formatMoney = (value: number) => moneyFormatter.format(minorUnits(value) / scale);
+  const formattedTotal = moneyFormatter.format(
+    [breakdown.transport, breakdown.stay, breakdown.food, breakdown.local, breakdown.experiences, breakdown.buffer]
+      .reduce((sum, value) => sum + minorUnits(value), 0) / scale,
+  );
 
   if (!destination || !country) {
     return (
@@ -567,6 +420,10 @@ export default function DestinationPage() {
     const back = new URLSearchParams(search.get("back") ?? "");
     if (editingPlanId || search.has("plan")) {
       router.push("/?tab=plans");
+    } else if (search.get("from") === "guide") {
+      const origin = getDestination(search.get("guideOrigin") ?? "");
+      back.set("assistant", "1");
+      router.push((origin ? "/destinations/" + origin.id : "/") + "?" + back);
     } else if (search.get("from") === "home") {
       router.push(back.size ? "/?" + back : "/");
     } else {
@@ -617,8 +474,8 @@ export default function DestinationPage() {
   const isSaved = favorites.includes(destination.id);
 
   return (
-    <>
-    <main className="location-details" hidden={assistant.open}>
+    <main>
+    <div className="location-details" hidden={assistant.open}>
       {favoriteError && <p className="storage-alert app-error" role="alert">{favoriteError}</p>}
       <header className="location-topline">
         <div className="location-topline-brand">
@@ -957,7 +814,7 @@ export default function DestinationPage() {
                 {city || selectedOrigin?.name || "Your city"} to{" "}
                 {destination.name} · {days} days
               </span>
-              <strong>{formatMoney(breakdown.total)}</strong>
+              <strong>{formattedTotal}</strong>
               <small>
                 Early estimate for {adults + children} traveller
                 {adults + children === 1 ? "" : "s"} · includes a 10% buffer
@@ -977,7 +834,12 @@ export default function DestinationPage() {
                 <strong>{formatMoney(breakdown.transport)}</strong>
               </span>
               <span>
-                <i>Accommodation<small>{days - 1} {days === 2 ? "night" : "nights"} · {Math.ceil((adults + children) / 2)} {adults + children > 2 ? "rooms" : "room"}</small></i>
+                <i>Accommodation<small>{days - 1} {days === 2 ? "night" : "nights"} · {Math.ceil((adults + children) / 2)} {adults + children > 2 ? "rooms" : "room"}</small>
+                  {days > 1 && <small>{nightlyOverride !== "" ? "Your room rate applies to every night" :
+                    !startDate ? "Choose a date to include seasonal and weekend adjustments" :
+                    breakdown.dateAdjustment ? `Includes ${formatMoney(breakdown.dateAdjustment)} extra · ${breakdown.seasonalNights} in-season, ${breakdown.weekendNights} Fri/Sat` :
+                    "Base rate for all nights"}</small>}
+                </i>
                 <strong>{formatMoney(breakdown.stay)}</strong>
               </span>
               <span>
@@ -999,7 +861,9 @@ export default function DestinationPage() {
             </div>
             <p className="estimate-note">
               {destination.countryEstimate ? "Country average" : "Estimated daily cost"} of {formatMoney(destination.dailyCost)} per person
-              before style adjustments. Room estimates use 45% per night for up to two guests.
+              before style adjustments. Rooms use 45% per night for up to two guests.
+              We assume an extra 10% of the base room rate during {destination.bestTime} and 5% on Friday and Saturday nights.
+              Both apply when dates overlap. These are planning assumptions, not live prices.
               Food, local travel and activities use 22%, 13% and 20% per day, with children at 65%.
               Entered prices replace the corresponding estimates. The total includes a 10% buffer.
             </p>
@@ -1117,7 +981,7 @@ export default function DestinationPage() {
           {planSaved && <button className="location-plan-return" type="button" onClick={() => router.push("/?tab=plans")}>Back to My Plan</button>}
         </footer>
       </dialog>
-    </main>
+    </div>
       <TravelAssistant
         key={destination.id}
         open={assistant.open}
@@ -1131,11 +995,11 @@ export default function DestinationPage() {
         }}
         tripContext={{
           originIso, city, startDate, days, adults, children, style, currency: displayCurrency,
-          estimatedTotal: formatMoney(breakdown.total),
+          estimatedTotal: formattedTotal,
           transportMode: breakdown.transportMode,
           travelDistanceKm: breakdown.travelDistanceKm,
         }}
       />
-    </>
+    </main>
   );
 }

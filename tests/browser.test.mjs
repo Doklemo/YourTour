@@ -7,11 +7,15 @@ import { chromium } from "playwright-core";
 
 let browser, app, server, baseURL;
 before(async () => {
-  app = next({ dev: false, hostname: "127.0.0.1" });
-  await app.prepare();
-  server = createServer(app.getRequestHandler()).listen(0, "127.0.0.1");
-  await once(server, "listening");
-  baseURL = "http://127.0.0.1:" + server.address().port;
+  if (process.env.YOURTOUR_TEST_PORT) {
+    baseURL = "http://127.0.0.1:" + Number(process.env.YOURTOUR_TEST_PORT);
+  } else {
+    app = next({ dev: false, hostname: "127.0.0.1" });
+    await app.prepare();
+    server = createServer(app.getRequestHandler()).listen(0, "127.0.0.1");
+    await once(server, "listening");
+    baseURL = "http://127.0.0.1:" + server.address().port;
+  }
   browser = await chromium.launch({ channel: process.env.CHROME_CHANNEL || "chrome" });
 });
 
@@ -20,6 +24,36 @@ after(async () => {
   server?.closeAllConnections();
   server?.close();
   await app?.close();
+});
+
+test("Guide welcome layout and accessible composer", async t => {
+  const page = await browser.newPage({ baseURL, reducedMotion: "reduce" });
+  t.after(() => page.close());
+  await page.goto("/?assistant=1", { waitUntil: "domcontentloaded" });
+  const guide = page.locator(".travel-guide");
+  await guide.waitFor();
+  const field = guide.getByRole("textbox", { name: "Ask your tour guide" });
+  await field.waitFor();
+  const options = guide.getByRole("group", { name: "Ideas to get started" });
+  assert.equal(await options.getByRole("button").count(), 6);
+  assert.equal(await options.locator("img").count(), 6);
+  await guide.locator(".guide-welcome img").evaluateAll(images => Promise.all(images.map(img => img.decode())));
+  await page.evaluate(() => document.fonts.ready);
+  for (const [width, height] of [[1440, 900], [390, 844], [320, 640]]) {
+    await page.setViewportSize({ width, height });
+    const layout = await guide.locator(".guide-layout").boundingBox();
+    if (width >= 1024) assert.ok(Math.abs(layout.width - width * 0.6) < 1);
+    for (const selector of [".guide-layout", ".guide-orb", ".guide-greeting", ".guide-intro p", ".guide-suggestions"]) {
+      const box = await guide.locator(selector).boundingBox();
+      assert.ok(Math.abs(box.x + box.width / 2 - width / 2) < 1, selector + " centered at " + width);
+    }
+    const cells = await options.getByRole("button").evaluateAll(items => items.map(item => item.getBoundingClientRect().toJSON()));
+    assert.equal(new Set(cells.map(cell => cell.x)).size, 2);
+    assert.equal(new Set(cells.map(cell => cell.y)).size, 3);
+    assert.ok(cells.every(cell => cell.x >= 0 && cell.right <= width));
+    const input = await field.boundingBox();
+    assert.ok(input.y + input.height <= height);
+  }
 });
 
 test("Gallery uses small previews and recovers from a stalled full photo", async t => {

@@ -567,5 +567,4 @@
   line-height: 1.5;
   resize: vertical;
 }
-.trip-day textarea:focus { box-shadow: var(--app-field-focus-shadow); }
 .location-planner .estimate-note:empty { display: none; }

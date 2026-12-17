@@ -20,7 +20,7 @@ export type PlanInputs = {
   nightlyOverride?: string;
 };
 
-type PlanDetails = PlanInputs & {
+export type PlanDetails = PlanInputs & {
   destinationId: string;
   destination: string;
   country: string;
