@@ -182,7 +182,35 @@
 .guide-user { justify-content: flex-end; }
 .guide-user .guide-message-content { max-width: 88%; padding: 9px 15px; border-radius: 18px 18px 5px 18px; background: var(--app-surface); }
 .guide-user p, .guide-answer { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
-.guide-answer { padding-top: 4px; }
+.guide-answer { padding-top: 4px; container-type: inline-size; }
+.guide-table {
+  margin-block: 12px;
+  border: 1px solid var(--app-line);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--app-surface);
+  white-space: normal;
+  font-size: 14px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+.guide-table table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.guide-table :is(th, td) { padding: 12px; text-align: left; vertical-align: top; }
+.guide-table th { font-weight: 600; }
+.guide-table thead { background: var(--app-canvas); color: var(--app-muted); font-size: 13px; }
+.guide-table tbody tr { border-top: 1px solid var(--app-line); }
+.guide-table td > span { display: none; }
+.guide-table-total { background: color-mix(in srgb, var(--app-accent) 8%, var(--app-surface)); font-weight: 600; }
+@container (max-width: 520px) {
+  .guide-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .guide-table :is(table, tbody, tr, th, td) { display: block; }
+  .guide-table tbody tr { padding: 14px; }
+  .guide-table tbody tr:first-child { border-top: 0; }
+  .guide-table :is(th, td) { padding: 0; }
+  .guide-table th { font-size: 15px; }
+  .guide-table td { margin-top: 8px; }
+  .guide-table td > span { display: block; font-size: 12px; font-weight: 500; color: var(--app-muted); }
+}
 .guide-message-tools { display: flex; align-items: center; gap: 6px; color: var(--app-muted); font-size: var(--text-small); }
 .guide-message-tools .guide-round svg { width: 16px; height: 16px; }
 .guide-thinking { display: inline-flex; align-items: center; gap: 7px; padding-top: 7px; color: var(--app-muted); font-size: var(--text-body); }
@@ -240,9 +268,8 @@
   cursor: pointer;
 }
 .guide-latest {
-  position: absolute;
-  bottom: calc(100% + 12px);
-  left: calc(50% - 22px);
+  display: grid;
+  margin: 4px auto 8px;
   background: var(--app-surface);
   box-shadow: 0 2px 12px var(--app-shadow);
 }
