@@ -7,20 +7,31 @@ function normalize(text: string) {
   return " " + text.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replace(/[^a-z0-9]+/g, " ").trim() + " ";
 }
 
-function mentioned(text: string, places: Destination[]) {
-  const value = normalize(text);
-  let match: Destination | undefined;
-  let longest = 0;
+// Match the longest name at each position, while retaining the traveller's order.
+const matchers = new WeakMap<Destination[], (text: string) => Destination[]>();
+
+function matcher(places: Destination[]) {
+  const cached = matchers.get(places);
+  if (cached) return cached;
+  const aliases = new Map<string, Destination>();
   for (const place of places) {
-    for (const alias of [place.name, place.id, ...place.name.split(" & ")]) {
-      const name = normalize(alias);
-      const index = value.indexOf(name);
-      if (name.length <= longest || index < 0 || value.slice(0, index).endsWith(" from")) continue;
-      match = place;
-      longest = name.length;
+    for (const alias of [place.name, place.id, ...place.name.split(" & "), ...(place.id === "amazon-manaus" ? ["Manaus"] : [])]) {
+      aliases.set(normalize(alias).trim(), place);
     }
   }
-  return match;
+  const pattern = new RegExp(" (?:" + [...aliases.keys()].sort((a, b) => b.length - a.length).join("|") + ")(?= )", "g");
+  const find = (text: string) => {
+    const value = normalize(text);
+    const result = new Set<Destination>();
+    for (const match of value.matchAll(pattern)) {
+      if (value.slice(0, match.index).endsWith(" from")) continue;
+      const place = aliases.get(match[0].trim());
+      if (place) result.add(place);
+    }
+    return [...result];
+  };
+  matchers.set(places, find);
+  return find;
 }
 
 function ordinal(text: string) {
@@ -30,9 +41,30 @@ function ordinal(text: string) {
 }
 
 export function conversationIntent(message: string, history: ChatTurn[], places: Destination[], selected?: Destination) {
-  let topic: Destination | undefined;
+  const mentioned = matcher(places);
+  let topic = selected;
+  let comparing = false;
   let options: Destination[] = [];
   let hasPlan = false;
+  function resolve(text: string) {
+    const names = mentioned(text);
+    const choice = options[ordinal(text)];
+    if (names.length > 1) return names;
+    if (choice) return [choice];
+    if (names.length) {
+      const other = names[0];
+      if (comparing && /\b(?:add|include|also|as well|too)\b/i.test(text)) {
+        return [...new Set([...options, other])];
+      }
+      if (topic && topic !== other && /\b(?:compare|versus|vs|compared|better than|cheaper than|how about .+ too)\b/i.test(text)) {
+        return [topic, other];
+      }
+      return names;
+    }
+    if (options.length > 1 && (comparing || /\b(?:compare|both|those|these|them|of the (?:two|three))\b/i.test(text)
+      || (!topic && /\b(?:which|cheapest|best of)\b/i.test(text)))) return options;
+    return topic ? [topic] : [];
+  }
   for (const turn of history) {
     if (turn.role === "assistant") {
       if (turn.content.startsWith("Trip search")) {
@@ -40,21 +72,33 @@ export function conversationIntent(message: string, history: ChatTurn[], places:
         options = Array.from(turn.content.matchAll(/\*\*([^*]+)\*\* —/g))
           .flatMap(([, name]) => places.find(place => place.name === name) ?? []);
         topic = undefined;
+        comparing = false;
         hasPlan = false;
-      } else if (turn.content.includes("**Day 1**")) {
-        topic = mentioned(turn.content.split(" · ")[0], places) ?? topic;
+      } else if (turn.content.includes("**Day 1**") && turn.content.startsWith("**") && turn.content.split("\n")[0].includes(" · ")) {
+        topic = mentioned(turn.content.split(" · ")[0])[0] ?? topic;
+        comparing = false;
         hasPlan = true;
+      } else if (!topic && !options.length) {
+        const suggestions = mentioned(turn.content);
+        if (suggestions.length > 1) options = suggestions;
       }
       continue;
     }
-    const named = mentioned(turn.content, places) ?? options[ordinal(turn.content)];
-    if (named && named !== topic) {
-      topic = named;
+    const targets = resolve(turn.content);
+    if (targets.length > 1) {
+      options = targets;
+      comparing = true;
+      topic = undefined;
       hasPlan = false;
+    } else if (targets.length) {
+      if (topic !== targets[0]) hasPlan = false;
+      topic = targets[0];
+      comparing = false;
     }
   }
-  const named = mentioned(message, places) ?? options[ordinal(message)];
-  const destination = selected ?? named ?? topic;
+  const targets = resolve(message);
+  const named = mentioned(message)[0] ?? options[ordinal(message)];
+  const destination = targets.length === 1 ? targets[0] : undefined;
   const previousSearch = history.at(-1)?.role === "assistant" && history.at(-1)?.content.startsWith("Trip search");
   const explicitPlan = /\bitinerar(?:y|ies)\b|\bday.by.day\b/i.test(message);
   const newSearch = /\b(?:other|different|new|more|alternative) (?:destinations?|getaways?|trip ideas)\b|\bwhere (?:should|can|could) (?:i|we) (?:go|travel|fly) from\b|\b(?:recommend|suggest|find|show|which)\b.*\b(?:destinations?|getaways?|trip ideas)\b/i.test(message);
@@ -65,7 +109,7 @@ export function conversationIntent(message: string, history: ChatTurn[], places:
   );
   const discovery = !selected && !explicitPlan && (
     (newSearch && !named && !/\b(?:these|those|of the|of them)\b/i.test(message)) || refinement ||
-    (!destination && !comparison && !options.length && (
+    (!targets.length && !comparison && !options.length && (
       /\b(recommend\w*|suggest\w*|where (can|should|could|to)|destinations?|places to (go|visit)|getaways?|trip ideas)\b/i.test(message)
       || (amountPattern.test(message) && /\b(travel|trip|vacation|holiday|from)\b/i.test(message))
     ))
@@ -75,5 +119,6 @@ export function conversationIntent(message: string, history: ChatTurn[], places:
   const itinerary = !!destination && !discovery && (revision ||
     (!/^(?:which|why|how much|what does|tell me|explain|compare)\b/i.test(message) &&
       (explicitPlan || /\b(?:plan(?:ning)? (?:a |my |the |our |for |me )|schedule\b|(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten)[ -]days?\b)/i.test(message))));
-  return { destination: discovery ? undefined : destination, discovery, itinerary };
+  return { destination: discovery ? undefined : destination, discovery, itinerary,
+    comparisonPlaces: !discovery && targets.length > 1 ? targets : [] };
 }

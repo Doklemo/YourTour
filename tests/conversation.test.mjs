@@ -51,3 +51,32 @@ test("distinguish a revision from a question about the itinerary", () => {
   check("How much does this itinerary cost?", history, "kyoto");
   check("Which of those would you recommend?", [], undefined);
 });
+
+test("compare distinct destinations in order and remember the group", () => {
+  const request = "Compare Kyoto, Paris, Kyoto and Vancouver Island for 3 days from Lagos";
+  const history = [user(request), assistant("Here are the tradeoffs.")];
+  for (const result of [
+    conversationIntent(request, [], places),
+    conversationIntent("Which of the three is best for hiking?", history, places),
+  ]) {
+    assert.deepEqual(result.comparisonPlaces.map(p => p.name), ["Kyoto", "Paris", "Vancouver Island"]);
+    assert.equal(result.itinerary, false);
+    assert.equal(result.discovery, false);
+  }
+  check("Plan three days in the second one", history, "paris", "plan");
+  check("Tell me about Kyoto", history, "kyoto");
+  check("Which month is best?", [...history, user("Tell me about Kyoto")], "kyoto");
+  check("Plan the second one", [assistant("Consider Paris or Kyoto.")], "kyoto", "plan");
+  check("Recommend new destinations", history, undefined, "search");
+});
+
+test("compare against an active place and exclude departure cities", () => {
+  const selected = places.find(p => p.id === "kyoto");
+  const ids = (message, history = [], place) =>
+    conversationIntent(message, history, places, place).comparisonPlaces.map(p => p.id);
+  assert.deepEqual(ids("Compare it with Paris", [], selected), ["kyoto", "paris"]);
+  assert.deepEqual(ids("Compare it with Paris", kyoto), ["kyoto", "paris"]);
+  assert.deepEqual(ids("Compare them", shortlist), ["obudu", "calabar"]);
+  assert.deepEqual(ids("Add Obudu too", [user("Paris vs Kyoto")]), ["paris", "kyoto", "obudu"]);
+  check("Travel from Paris to Kyoto", [], "kyoto");
+});

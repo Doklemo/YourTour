@@ -9,23 +9,12 @@ import { planError, saveVisitPlan, useSavedPlans, type PlanDetails } from "../sa
 import { destinations, getCountry } from "../data";
 import { BrandLogo } from "./BrandLogo";
 import { ThemeSwitch } from "./ThemeSwitch";
-import { Answer } from "./GuideAnswer";
+import { Answer, responseDestinations } from "./GuideAnswer";
 import { TrashIcon } from "./TrashIcon";
 import { DeleteDialog } from "./DeleteDialog";
 import "./TravelAssistant.css";
 
 import { activateChat, chatTitle, deleteChat, listChats, restoreChat, saveChat, type Conversation, type Message } from "./guide-history";
-
-function normalizeName(text: string) {
-  return " " + text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase()
-    .replace(/&/g, " and ").replace(/[^a-z0-9]+/g, " ").trim() + " ";
-}
-
-const catalogueNames = destinations.map(place => ({
-  place,
-  names: [...new Set([place.name, place.id, ...place.name.split(" & "),
-    place.id === "amazon-manaus" ? "Manaus" : place.name].map(normalizeName))],
-}));
 
 function detailsQuery(message: Message, destinationId?: string) {
   const back = new URLSearchParams(window.location.search);
@@ -53,12 +42,8 @@ function Recommendations({ answer, question, shortlist, query, destinationId, fa
   const [edges, setEdges] = useState({ previous: false, next: false });
   const matches = useMemo(() => {
     if (shortlist) return shortlist.picks.flatMap(pick => destinations.filter(place => place.id === pick.id));
-    const text = normalizeName(answer);
-    const found = catalogueNames.flatMap(({ place, names }) => {
-      const index = Math.min(...names.map(name => text.indexOf(name)).filter(i => i >= 0));
-      return Number.isFinite(index) ? [{ place, index }] : [];
-    }).sort((a, b) => a.index - b.index);
-    if (found.length) return found.slice(0, 5).map(item => item.place);
+    const found = responseDestinations(answer);
+    if (found.length) return found.slice(0, 5);
     return destinations.filter(place => place.id === (destinationId ?? question?.contextId));
   }, [answer, destinationId, question?.contextId, shortlist]);
   useEffect(() => {

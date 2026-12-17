@@ -16,9 +16,14 @@ const names = [...aliases.keys()].sort((a, b) => b.length - a.length)
   .map(name => name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|");
 const destinationPattern = new RegExp("(?<![\\p{L}\\p{N}_])(" + names + ")(?![\\p{L}\\p{N}_])", "giu");
 
+export function responseDestinations(text: string) {
+  const ids = new Set(Array.from(text.replace(/[\u00a0\u202f]/g, " ").matchAll(destinationPattern), match => aliases.get(match[0].toLowerCase())));
+  return [...ids].flatMap(id => destinations.find(place => place.id === id) ?? []);
+}
+
 function destinationText(text: string, query?: string) {
   if (!query) return text;
-  return text.split(destinationPattern).map((part, index) => {
+  return text.replace(/[\u00a0\u202f]/g, " ").split(destinationPattern).map((part, index) => {
     if (index % 2 === 0) return part;
     const id = aliases.get(part.toLowerCase());
     return id ? <Link key={index} href={`/destinations/${id}?${query}`} prefetch={false}>{part}</Link> : part;
