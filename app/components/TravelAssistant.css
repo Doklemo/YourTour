@@ -183,6 +183,26 @@
 .guide-user .guide-message-content { max-width: 88%; padding: 9px 15px; border-radius: 18px 18px 5px 18px; background: var(--app-surface); }
 .guide-user p, .guide-answer { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
 .guide-answer { padding-top: 4px; container-type: inline-size; }
+.guide-answer :is(p, ol, ul, blockquote, pre) { margin: 0; }
+.guide-answer > * + * { margin-top: 12px; }
+.guide-answer :is(p, ol, ul, blockquote, pre) + :is(p, ol, ul, blockquote, pre) { margin-top: 10px; }
+.guide-answer :is(h2, h3, h4, h5, h6) {
+  font: 650 16px/1.35 var(--font-display);
+  margin: 20px 0 8px;
+  text-wrap: balance;
+}
+.guide-answer h2 { font-size: 21px; }
+.guide-answer h3 { font-size: 18px; }
+.guide-answer > :first-child { margin-top: 0; }
+.guide-answer :is(ul, ol) { padding-inline-start: 1.5em; list-style-position: outside; }
+.guide-answer ul { list-style-type: disc; }
+.guide-answer ol { list-style-type: decimal; }
+.guide-answer li { padding-inline-start: 4px; }
+.guide-answer li::marker { color: var(--app-accent); font-weight: 600; }
+.guide-answer li + li, .guide-answer li > :is(ul, ol) { margin-top: 6px; }
+.guide-answer li ul { list-style-type: circle; }
+.guide-answer blockquote { padding-inline-start: 12px; border-inline-start: 3px solid var(--app-line); }
+.guide-answer pre { white-space: pre-wrap; }
 .guide-table {
   margin-block: 12px;
   border: 1px solid var(--app-line);

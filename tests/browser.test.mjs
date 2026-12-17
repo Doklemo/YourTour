@@ -73,6 +73,43 @@ test("Guide history restores separate conversations and continues the selected o
   assert.equal(await page.locator(".guide-history-entry").count(), 1);
 });
 
+test("Guide formats streamed and restored headings, lists and prices", async t => {
+  const page = await browser.newPage({ baseURL, viewport: { width: 390, height: 844 } });
+  t.after(() => page.close());
+  const parts = [
+    "## Krabi tips\n\n- **Pack** water\n- Bring sunscreen\n\n### Route\n\n3. Beach",
+    "\n   - Swim\n   - Rest\n4. Market\n\n| Item | THB | NGN |\n|---|---|---|\n| **Total** | 100 | 4,500 |",
+    "\n\n**Krabi · 1 day**\n\n**Day 1**\n• Take a walk",
+  ];
+  await page.route("**/api/location-assistant", route => route.fulfill({
+    contentType: "application/x-ndjson",
+    body: [...parts.map(text => ({ type: "delta", text })), { type: "done", mode: "ai" }]
+      .map(event => JSON.stringify(event)).join("\n") + "\n",
+  }));
+  await page.goto("/?assistant=1");
+  await page.locator("#guide-question").fill("Krabi tips");
+  await page.getByRole("button", { name: "Send message" }).click();
+  const answer = page.locator(".guide-answer");
+  for (const width of [390, 1440]) {
+    if (width === 1440) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.locator(".guide-topbar .theme-switch").click();
+      await page.reload();
+    }
+    await page.locator(".guide-message-tools").waitFor();
+    assert.equal(await answer.locator("h2").innerText(), "Krabi · 1 day");
+    assert.deepEqual(await answer.locator("h3").allInnerTexts(), ["Krabi tips", "Day 1"]);
+    assert.equal(await answer.locator("h4").innerText(), "Route");
+    assert.equal(await answer.locator("ul strong").innerText(), "Pack");
+    assert.equal(await answer.locator("ol").getAttribute("start"), "3");
+    assert.equal(await answer.locator("ol > li").count(), 2);
+    assert.equal(await answer.locator("ol ul li").count(), 2);
+    assert.equal(await answer.locator(".guide-table-total td").count(), 2);
+    assert.equal(await answer.locator("td > span").first().isVisible(), width === 390);
+    assert.ok(await answer.evaluate(el => el.scrollWidth <= el.clientWidth + 1));
+  }
+});
+
 test("Guide welcome layout and accessible composer", async t => {
   const page = await browser.newPage({ baseURL, reducedMotion: "reduce" });
   t.after(() => page.close());

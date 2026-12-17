@@ -9,6 +9,7 @@ import { planError, saveVisitPlan, useSavedPlans, type PlanDetails } from "../sa
 import { destinations, getCountry } from "../data";
 import { BrandLogo } from "./BrandLogo";
 import { ThemeSwitch } from "./ThemeSwitch";
+import { Answer } from "./GuideAnswer";
 import { TrashIcon } from "./TrashIcon";
 import { DeleteDialog } from "./DeleteDialog";
 import "./TravelAssistant.css";
@@ -182,62 +183,6 @@ function GuideIcon({ name }: { name: "back" | "send" | "stop" | "new" | "copy" |
       {name === "copy" && <><rect x="8" y="8" width="12" height="12" rx="2" /><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" /></>}
     </svg>
   );
-}
-
-function inlineText(content: string) {
-  return content.split(/(\*\*[^*\n]+\*\*)/).map((part, index) =>
-    part.startsWith("**") && part.endsWith("**") ? <strong key={index}>{part.slice(2, -2)}</strong> : part
-  );
-}
-
-function tableCells(line: string) {
-  return line.trim().replace(/^\||(?<!\\)\|$/g, "").split(/(?<!\\)\|/)
-    .map(cell => cell.trim().replace(/\\\|/g, "|"));
-}
-
-function Answer({ content }: { content: string }) {
-  const lines = content.split(/\r?\n/);
-  const blocks = [];
-  let start = 0;
-  for (let i = 0; i + 1 < lines.length; i++) {
-    if (!lines[i].includes("|") || !lines[i + 1].includes("|")) continue;
-    const headers = tableCells(lines[i]);
-    const divider = tableCells(lines[i + 1]);
-    if (headers.length < 2 || headers.length !== divider.length ||
-        !divider.every(cell => /^:?-+:?$/.test(cell))) continue;
-
-    if (start < i) blocks.push(<div key={start}>{inlineText(lines.slice(start, i).join("\n").trimEnd())}</div>);
-    const rows = [];
-    let end = i + 2;
-    while (end < lines.length && lines[end].includes("|")) {
-      const cells = tableCells(lines[end]);
-      if (cells.length > headers.length) break;
-      rows.push(cells);
-      end++;
-    }
-    blocks.push(
-      <div className="guide-table" key={i}>
-        <table>
-          <thead><tr>{headers.map((label, col) => <th key={col} scope="col">{inlineText(label)}</th>)}</tr></thead>
-          <tbody>{rows.map((cells, row) => (
-            <tr key={row} className={/^(?:\*\*)?(?:grand )?total\b/i.test(cells[0]) ? "guide-table-total" : undefined}>
-              <th scope="row">{inlineText(cells[0])}</th>
-              {headers.slice(1).map((label, col) => (
-                <td key={col}>
-                  <span aria-hidden="true">{inlineText(label)}</span>
-                  <div>{inlineText(cells[col + 1] ?? "")}</div>
-                </td>
-              ))}
-            </tr>
-          ))}</tbody>
-        </table>
-      </div>
-    );
-    start = end;
-    i = end - 1;
-  }
-  if (start < lines.length) blocks.push(<div key={start}>{inlineText(lines.slice(start).join("\n").trimStart())}</div>);
-  return <div className="guide-answer">{blocks}</div>;
 }
 
 export function TravelAssistant({ open, onBack, destinationId, destinationName, tripContext, onPlan }: {
