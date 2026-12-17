@@ -18,7 +18,7 @@ import Image from "next/image";
 import { findSavedPlan, localDate, planError, saveVisitPlan, TripConflict, type SavedPlan } from "../../saved-plans";
 import { destinationBadges } from "../../destination-badges";
 import { dayLabel, itineraryFor } from "../../itinerary";
-import type { Shortlist } from "../../assistant-protocol";
+import { restoreChat } from "../../components/guide-history";
 import { useExchange } from "../../components/useExchange";
 import "./location.css";
 
@@ -173,8 +173,8 @@ export default function DestinationPage() {
         if (Number.isInteger(length) && length >= 1 && length <= 30) setDays(length);
         if (search.has("recommendation")) {
           try {
-            const chat: { id: number; shortlist?: Shortlist }[] = JSON.parse(sessionStorage.getItem("yourtour-guide:home") ?? "[]");
-            const list = chat.find(item => item.id === Number(search.get("recommendation")))?.shortlist;
+            const chat = restoreChat(search.get("guideOrigin") || "home");
+            const list = chat?.messages.find(item => item.id === Number(search.get("recommendation")))?.shortlist;
             if (list?.picks.some(pick => pick.id === params.slug)) {
               const trip = list.trip;
               if (trip.city && trip.originIso) {

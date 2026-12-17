@@ -171,6 +171,7 @@
 .guide-place-body { display: flex; flex-direction: column; flex: 1; padding: 13px 14px 4px; }
 .guide-place-body :is(small,p) { color: var(--app-muted); font-size: 12px; margin: 0; }
 .guide-place-body h3 { margin: 3px 0; font-size: 19px; line-height: 1.2; overflow-wrap: anywhere; }
+.guide-place-body h3 a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .guide-place-body strong { color: var(--app-ink); font-size: 14px; }
 .guide-place-body p { padding-bottom: 13px; }
 .guide-details { display: grid; place-items: center; margin-top: auto; min-height: 42px; background: var(--app-control); color: var(--app-on-control); border-radius: 24px; font-weight: 600; }
@@ -192,6 +193,7 @@
   overflow-wrap: anywhere;
 }
 .guide-answer a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: 3px; }
+.guide-answer :is(strong, h2, h3, h4, h5, h6) a { font-weight: inherit; }
 @media (hover: hover) and (pointer: fine) {
   .guide-answer a:hover { text-decoration-thickness: 2px; }
 }

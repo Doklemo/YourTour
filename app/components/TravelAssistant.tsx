@@ -27,8 +27,17 @@ const catalogueNames = destinations.map(place => ({
     place.id === "amazon-manaus" ? "Manaus" : place.name].map(normalizeName))],
 }));
 
-function Recommendations({ answer, question, shortlist, messageId, destinationId, favorites, toggleFavorite, onPlan, onBack, create, busy }: {
-  messageId: number;
+function detailsQuery(message: Message, destinationId?: string) {
+  const back = new URLSearchParams(window.location.search);
+  back.set("assistant", "1");
+  const params = new URLSearchParams({ from: "guide", back: back.toString() });
+  if (message.shortlist) params.set("recommendation", String(message.id));
+  if (destinationId) params.set("guideOrigin", destinationId);
+  return params.toString();
+}
+
+function Recommendations({ answer, question, shortlist, query, destinationId, favorites, toggleFavorite, onPlan, onBack, create, busy }: {
+  query: string;
   shortlist?: Shortlist;
   answer: string;
   question?: Message;
@@ -75,11 +84,6 @@ function Recommendations({ answer, question, shortlist, messageId, destinationId
   if (!matches.length) return null;
   const requested = Number(question?.content.match(/\b(\d{1,2})[ -]days?\b/i)?.[1]);
   const days = shortlist?.trip.days ?? (requested >= 1 && requested <= 30 ? requested : undefined);
-  const back = new URLSearchParams(window.location.search);
-  back.set("assistant", "1");
-  const params = new URLSearchParams({ from: "guide", back: back.toString() });
-  if (shortlist) params.set("recommendation", String(messageId));
-  if (destinationId) params.set("guideOrigin", destinationId);
   return <>
     {(edges.previous || edges.next) && <div className="guide-place-nav">
       <button type="button" disabled={!edges.previous} aria-label="Previous recommendation" onClick={() => move(-1)}>←</button>
@@ -89,7 +93,7 @@ function Recommendations({ answer, question, shortlist, messageId, destinationId
     {matches.map(d => {
       const estimate = shortlist?.picks.find(item => item.id === d.id);
       const saved = favorites.includes(d.id);
-      const href = `/destinations/${d.id}?${params}`;
+      const href = `/destinations/${d.id}?${query}`;
       const same = d.id === destinationId;
       return <article key={d.id} className="guide-place">
         <div className="guide-place-photo">
@@ -103,7 +107,7 @@ function Recommendations({ answer, question, shortlist, messageId, destinationId
         </div>
         <div className="guide-place-body">
           <small>{getCountry(d.countryId)?.name} · {estimate && days ? days + (days === 1 ? " day" : " days") : d.duration}</small>
-          <h3>{d.name}</h3>
+          <h3><Link href={href} prefetch={false}>{d.name}</Link></h3>
           <p>Est. <strong>₦{(estimate?.total ?? d.dailyCost).toLocaleString("en-NG")}</strong> {estimate ? "group total" : "/ person / day"}</p>
           {same ? <button className="guide-details" type="button" onClick={onBack}>See details</button> :
             <Link className="guide-details" href={href} aria-label={`See details for ${d.name}`}>See details</Link>}
@@ -565,9 +569,9 @@ export function TravelAssistant({ open, onBack, destinationId, destinationName, 
                 <li key={message.id} className={`guide-message guide-${message.role}`}>
                   {message.role === "assistant" && <span className="guide-avatar" aria-label="YourTour" />}
                   <div className="guide-message-content">
-                    {message.role === "assistant" ? <Answer content={message.content} /> : <p>{message.content}</p>}
+                    {message.role === "assistant" ? <Answer content={message.content} query={detailsQuery(message, destinationId)} /> : <p>{message.content}</p>}
                     {message.role === "assistant" && message.mode && !message.plan &&
-                      <Recommendations answer={message.content} messageId={message.id} shortlist={message.shortlist} question={messages[index - 1]} destinationId={destinationId}
+                      <Recommendations answer={message.content} query={detailsQuery(message, destinationId)} shortlist={message.shortlist} question={messages[index - 1]} destinationId={destinationId}
                         favorites={favorites} toggleFavorite={toggleFavorite} onPlan={onPlan} onBack={onBack} busy={busy}
                         create={(id, name) => send(`Create a personalized itinerary for ${name} based on our conversation.`, id, message.shortlist?.trip)} />}
                     {message.plan && <GuidePlan plan={message.plan} savedId={message.savedId} onSaved={savedId =>

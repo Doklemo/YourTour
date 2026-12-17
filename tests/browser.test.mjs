@@ -150,6 +150,31 @@ test("Guide links open separately and remain usable after restoring a chat", asy
   assert.ok(await answer.isVisible());
 });
 
+test("Destination names open details and return to the original guide chat", async t => {
+  const page = await browser.newPage({ baseURL, viewport: { width: 390, height: 844 } });
+  t.after(() => page.close());
+  page.setDefaultTimeout(12000);
+  const text = "## **Kyoto**\n- Vancouver Island or Vancouver\n- Montréal and Montreal\n- Parisian food\n\n| Destination | Days |\n|---|---|\n| Paris | 3 |";
+  await page.route("**/api/location-assistant", route => route.fulfill({
+    contentType: "application/x-ndjson",
+    body: JSON.stringify({ type: "delta", text }) + '\n{"type":"done","mode":"ai"}\n',
+  }));
+  await page.goto("/?tab=plans&assistant=1");
+  await page.locator("#guide-question").fill("Compare destinations");
+  await page.getByRole("button", { name: "Send message" }).click();
+  await page.locator(".guide-message-tools").waitFor();
+  const answer = page.locator(".guide-answer");
+  const ids = await answer.locator("a").evaluateAll(links => links.map(link => new URL(link.href).pathname.split("/").pop()));
+  assert.deepEqual(ids, ["kyoto", "vancouver-island", "vancouver", "montreal", "montreal", "paris"]);
+  await answer.getByRole("link", { name: "Kyoto" }).click();
+  await page.waitForURL("**/destinations/kyoto?**");
+  await page.locator(".location-back").click();
+  await answer.getByRole("link", { name: "Kyoto" }).waitFor();
+  assert.equal(new URL(page.url()).searchParams.get("tab"), "plans");
+  await answer.getByRole("link", { name: "Paris", exact: true }).click();
+  await page.waitForURL("**/destinations/paris?**");
+});
+
 test("Guide welcome layout and accessible composer", async t => {
   const page = await browser.newPage({ baseURL, reducedMotion: "reduce" });
   t.after(() => page.close());
