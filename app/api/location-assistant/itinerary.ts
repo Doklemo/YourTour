@@ -17,13 +17,6 @@ function count(value: unknown, min: number, max: number, fallback: number) {
   return typeof value === "number" && Number.isInteger(value) && value >= min && value <= max ? value : fallback;
 }
 
-export function wantsItinerary(message: string, history: ChatTurn[]) {
-  if (/\b(recommend|compare|suggest|where should|where can|which destination)\b/i.test(message) && !/\bitinerar(y|ies)\b/i.test(message)) return false;
-  return /\b(itinerar(?:y|ies)|plan(?:ning)?\b|day.by.day|(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten)[ -]days?\b|schedule\b)/i.test(message)
-    || (history.some(turn => turn.role === "assistant" && turn.content.includes("**Day 1**"))
-      && /\b(make|change|adjust|replace|add|remove|instead|swap|less|more|shorter|longer|revise|update)\b/i.test(message));
-}
-
 export async function generateItinerary(
   place: Destination, country: Country, trip: TripContext, history: ChatTurn[], message: string,
   key: string | undefined, model: string, signal: AbortSignal,

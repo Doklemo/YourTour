@@ -364,16 +364,18 @@ export function TravelAssistant({ open, onBack, destinationId, destinationName, 
   function send(text: string, target = place, preferences?: TripContext) {
     const question = text.trim();
     if (!question || request.current) return;
-    const history = messages.slice(-8).map(({ role, content }) => ({ role, content }));
+    const recent = messages.slice(-20);
+    const history = recent.map(({ role, content }) => ({ role, content }));
     const message: Message = { id: ++nextId.current, role: "user", content: question, contextId: target };
     setMessages((current) => [...current, message]);
     setInput("");
     setPicker(false);
-    const plan = messages.findLast(item => item.plan)?.plan;
+    const latest = recent.findLast(item => item.plan || item.shortlist);
+    const plan = latest?.plan;
     const previous = plan && (!target || plan.destinationId === target) ? {
       days: plan.days, adults: plan.adults, children: plan.children, city: plan.city,
       originIso: plan.originIso, startDate: plan.startDate, style: plan.style, currency: plan.currency,
-    } : undefined;
+    } : latest?.shortlist?.trip;
     void answer({ question, history, destinationId: target, previous: preferences ?? previous });
   }
 

@@ -1,3 +1,4 @@
+import { amountPattern } from "./conversation";
 import type { ChatTurn, Shortlist, TripContext } from "../../assistant-protocol";
 import { countries } from "../../data";
 import { destinationBadges } from "../../destination-badges";
@@ -21,16 +22,6 @@ const interests: Record<string, RegExp> = {
 };
 const months = "January February March April May June July August September October November December".split(" ");
 const money = (amount: number) => "₦" + amount.toLocaleString("en-NG");
-const amountPattern = /(?:₦|ngn\s*|budget(?: of| is)?\s*|under\s*|up to\s*)([\d,.]+)\s*(million|k|m\b)?|([\d,.]+)\s*(million|k|m)?\s*(?:naira|ngn)\b/i;
-
-export function wantsRecommendations(message: string, history: ChatTurn[]) {
-  if (/\bitinerar(y|ies)\b/i.test(message)) return false;
-  const previous = history.at(-1)?.content.startsWith("Trip search");
-  return /\b(recommend\w*|suggest\w*|where (can|should|could|to)|destinations?|places to (go|visit)|getaways?|trip ideas)\b/i.test(message)
-    || (previous && !/^(tell me|what is|how |plan |describe |explain )/i.test(message))
-    || (amountPattern.test(message) && /\b(travel|trip|vacation|holiday|from)\b/i.test(message));
-}
-
 function readBudget(text: string) {
   const match = text.match(amountPattern);
   if (!match) return;
