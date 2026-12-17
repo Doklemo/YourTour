@@ -110,6 +110,46 @@ test("Guide formats streamed and restored headings, lists and prices", async t =
   }
 });
 
+test("Guide links open separately and remain usable after restoring a chat", async t => {
+  const page = await browser.newPage({ baseURL, viewport: { width: 320, height: 700 } });
+  t.after(() => page.close());
+  const text = [
+    "Visit [**Kyoto guide**](https://example.com/kyoto?day=1&lang=en).",
+    "- www.example.org",
+    "- https://example.org/" + "long".repeat(30) + ".",
+    "- [Invalid](javascript:alert(1)) and [Data](data:text/plain,hello)",
+    "",
+    "| Item | Source |\n|---|---|\n| Trains | [Timetable](https://example.com/train) |",
+  ].join("\n");
+  await page.route("**/api/location-assistant", route => route.fulfill({
+    contentType: "application/x-ndjson",
+    body: JSON.stringify({ type: "delta", text }) + '\n{"type":"done","mode":"ai"}\n',
+  }));
+  await page.context().route("https://example.com/**", route => route.fulfill({ body: "Test guide" }));
+  await page.goto("/?assistant=1");
+  await page.locator("#guide-question").fill("Travel links");
+  await page.getByRole("button", { name: "Send message" }).click();
+  const answer = page.locator(".guide-answer");
+  for (const restored of [false, true]) {
+    if (restored) {
+      await page.locator(".guide-topbar .theme-switch").click();
+      await page.reload();
+    }
+    await page.locator(".guide-message-tools").waitFor();
+    const links = answer.locator("a");
+    assert.equal(await links.count(), 4);
+    assert.equal(await links.first().locator("strong").innerText(), "Kyoto guide");
+    assert.equal(await links.nth(1).getAttribute("href"), "https://www.example.org/");
+    assert.ok(!(await links.nth(2).getAttribute("href")).endsWith("."));
+    assert.equal(await answer.locator("td a").count(), 1);
+    assert.ok(await answer.evaluate(el => el.scrollWidth <= el.clientWidth + 1));
+  }
+  const [tab] = await Promise.all([page.waitForEvent("popup"), answer.locator("a").first().click()]);
+  assert.equal(tab.url(), "https://example.com/kyoto?day=1&lang=en");
+  await tab.close();
+  assert.ok(await answer.isVisible());
+});
+
 test("Guide welcome layout and accessible composer", async t => {
   const page = await browser.newPage({ baseURL, reducedMotion: "reduce" });
   t.after(() => page.close());

@@ -183,6 +183,18 @@
 .guide-user .guide-message-content { max-width: 88%; padding: 9px 15px; border-radius: 18px 18px 5px 18px; background: var(--app-surface); }
 .guide-user p, .guide-answer { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
 .guide-answer { padding-top: 4px; container-type: inline-size; }
+.guide-answer a {
+  color: var(--app-accent);
+  font-weight: 550;
+  text-decoration: underline;
+  text-underline-offset: .18em;
+  text-decoration-thickness: 1px;
+  overflow-wrap: anywhere;
+}
+.guide-answer a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: 3px; }
+@media (hover: hover) and (pointer: fine) {
+  .guide-answer a:hover { text-decoration-thickness: 2px; }
+}
 .guide-answer :is(p, ol, ul, blockquote, pre) { margin: 0; }
 .guide-answer > * + * { margin-top: 12px; }
 .guide-answer :is(p, ol, ul, blockquote, pre) + :is(p, ol, ul, blockquote, pre) { margin-top: 10px; }

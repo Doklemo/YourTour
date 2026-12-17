@@ -1,6 +1,17 @@
 import { memo, type ReactNode } from "react";
 import { marked, type MarkedToken, type Token, type Tokens } from "marked";
 
+function webLink(token: Tokens.Link) {
+  const href = /^www\./i.test(token.raw) ? "https://" + token.raw : token.href;
+  if (!/^https?:\/\//i.test(href)) return null;
+  try {
+    const url = new URL(href);
+    return url.username || url.password ? null : url;
+  } catch {
+    return null;
+  }
+}
+
 function Table({ header, rows }: Tokens.Table) {
   return (
     <div className="guide-table">
@@ -11,7 +22,7 @@ function Table({ header, rows }: Tokens.Table) {
             <th scope="row">{render(cells[0].tokens)}</th>
             {cells.slice(1).map((cell, col) => (
               <td key={col}>
-                <span aria-hidden="true">{render(header[col + 1].tokens)}</span>
+                <span aria-hidden="true" inert>{render(header[col + 1].tokens)}</span>
                 <div>{render(cell.tokens)}</div>
               </td>
             ))}
@@ -38,6 +49,16 @@ function render(tokens: Token[]): ReactNode {
           : <ul key={key}>{items}</ul>;
       }
       case "table": return <Table key={key} {...token} />;
+      case "link": {
+        const url = webLink(token);
+        const label = render(token.tokens);
+        if (!url) return label;
+        return <a key={key} href={url.href} target="_blank" rel="noopener noreferrer"
+          title={url.hostname + " · Opens in a new tab"}>
+          {token.text.trim() ? label : url.hostname}
+          <span className="guide-sr-only"> (opens in a new tab)</span>
+        </a>;
+      }
       case "paragraph": return <p key={key}>{render(token.tokens)}</p>;
       case "strong": return <strong key={key}>{render(token.tokens)}</strong>;
       case "em": return <em key={key}>{render(token.tokens)}</em>;
