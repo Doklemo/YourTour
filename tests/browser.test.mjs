@@ -439,4 +439,76 @@ test("Save a guide route as one plan and edit a stop without losing the other", 
   // One room for three nights in Kyoto and one in Paris, with a single group fare and buffer.
   const subtotal = 500000 + (190000 * 3 + 275000) * 0.45 + (190000 * 3 + 275000 * 2) * 2 * 0.55;
   assert.equal(saved.estimatedTotal, Math.round(subtotal * 1.1));
+  await page.evaluate(() => Object.defineProperty(navigator, "clipboard", { value: { writeText: async url => { window.copiedTrip = url; } } }));
+  await page.evaluate(() => Object.defineProperty(navigator, "share", { value: undefined }));
+  await button("Share").click();
+  await page.getByText("Trip link copied.").waitFor();
+  const link = await page.evaluate(() => window.copiedTrip);
+  const copy = await browser.newPage({ baseURL });
+  t.after(() => copy.close());
+  await copy.goto(link, { waitUntil: "domcontentloaded" });
+  assert.equal(await copy.getByLabel("Days in Kyoto").inputValue(), "3");
+  assert.equal(await copy.getByLabel("Days in Paris").inputValue(), "2");
+  assert.equal(await copy.locator(".trip-day textarea").nth(2).inputValue(), "Garden walk");
+  await copy.getByText("Use your own prices").click();
+  assert.equal(await copy.getByLabel(/Group fare for all legs/).inputValue(), "500000");
+});
+
+test("Mobile photo swipes update the hero and the open gallery", async t => {
+  const page = await browser.newPage({ baseURL, hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
+  t.after(() => page.close());
+  page.setDefaultTimeout(9000);
+  await page.route("**/api/destination-gallery/kyoto*", route => route.fulfill({
+    json: { images: [{ url: "/home/paris.png", alt: "Second photo", credit: "" }] },
+  }));
+  await page.goto("/destinations/kyoto", { waitUntil: "domcontentloaded" });
+  const dev = await page.context().newCDPSession(page);
+  const swipe = async (selector, dir) => {
+    const box = await page.locator(selector).boundingBox();
+    for (let step = 0; step <= 10; step++) {
+      const x = box.x + box.width * (0.5 + dir * (step - 5) * 0.078);
+      await dev.send("Input.dispatchTouchEvent", { type: step ? "touchMove" : "touchStart", touchPoints: [{ x, y: box.y + box.height / 2 }] });
+    }
+    await dev.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+  };
+  await page.getByRole("button", { name: "Show photo 2" }).waitFor();
+  await swipe(".location-photo", -1);
+  await page.locator('[aria-label="Show photo 2"][aria-pressed=true]').waitFor();
+  assert.equal(await page.locator("dialog[open]").count(), 0);
+  await page.locator(".location-photo").tap();
+  await page.locator(".gallery-lightbox[open] .location-strip").waitFor();
+  await page.waitForFunction(() => document.querySelector(".gallery-lightbox .location-strip").scrollLeft > 0);
+  await swipe(".gallery-lightbox .location-strip", 1);
+  await page.getByText(/01 \/ 02/).waitFor();
+});
+
+test("IP defaults and shared trip links work across separate devices", async t => {
+  const page = await browser.newPage({ baseURL, extraHTTPHeaders: { "x-vercel-ip-country": "GB", "x-vercel-ip-city": "Newcastle%20upon%20Tyne" } });
+  const recipient = await browser.newPage({ baseURL, extraHTTPHeaders: { "x-vercel-ip-country": "CA", "x-vercel-ip-city": "Toronto" } });
+  t.after(() => Promise.all([page.close(), recipient.close()]));
+  for (const tab of [page, recipient]) {
+    tab.setDefaultTimeout(12000);
+    await tab.route("https://api.frankfurter.dev/**", route => route.fulfill({ json: [{ base: "NGN",
+      quote: new URL(route.request().url()).searchParams.get("quotes"), rate: 0.001, date: new Date().toISOString() }] }));
+  }
+  await page.addInitScript(() => Object.defineProperty(navigator, "share", { value: async data => { window.sharedTrip = data.url; } }));
+  await page.goto("/destinations/kyoto?build=1", { waitUntil: "domcontentloaded" });
+  const button = (tab, name) => tab.getByRole("button", { name, exact: true });
+  assert.match(await button(page, "Starting country").innerText(), /United Kingdom/);
+  assert.match(await button(page, "Starting city").innerText(), /Newcastle upon Tyne/);
+  assert.match(await button(page, "Display currency").innerText(), /GBP/);
+  await page.locator(".trip-day textarea").first().fill("Tea and gardens 🍵");
+  await button(page, "Save this visit plan").click();
+  await page.locator(".location-plan-return").click();
+  await page.locator(".trip-preview summary").click();
+  await button(page, "Share").click();
+  const url = await page.evaluate(() => window.sharedTrip);
+  assert.match(url, /\/destinations\/kyoto#trip=1\./);
+  await recipient.goto(url, { waitUntil: "domcontentloaded" });
+  assert.equal(await recipient.locator(".trip-day textarea").first().inputValue(), "Tea and gardens 🍵");
+  assert.match(await button(recipient, "Display currency").innerText(), /GBP/);
+  assert.match(await button(recipient, "Starting city").innerText(), /Newcastle upon Tyne/);
+  assert.equal(await recipient.evaluate(() => localStorage.getItem("yourtour-saved-plans")), null);
+  await button(recipient, "Save this visit plan").click();
+  await recipient.locator(".location-plan-return").waitFor();
 });

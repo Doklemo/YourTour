@@ -1,5 +1,8 @@
 {
   "Asia": [
+    "BH",
+    "HK",
+    "SG",
     "AF",
     "AE",
     "AM",
@@ -48,6 +51,7 @@
     "YE"
   ],
   "Africa": [
+    "MU",
     "AO",
     "BI",
     "BJ",

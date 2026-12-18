@@ -1,4 +1,4 @@
-import { useSyncExternalStore } from "react";
+import { useMemo, useSyncExternalStore } from "react";
 
 const storageKey = "yourtour-saved-plans";
 const legacyKey = "yourtour-saved-plan";
@@ -131,7 +131,7 @@ function subscribe(callback: () => void) {
 
 export function useSavedPlans() {
   const snapshot = useSyncExternalStore(subscribe, storageSnapshot, emptySnapshot);
-  return plansFromSnapshot(snapshot);
+  return useMemo(() => plansFromSnapshot(snapshot), [snapshot]);
 }
 
 export function findSavedPlan(id: string) {

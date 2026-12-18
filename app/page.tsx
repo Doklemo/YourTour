@@ -8,6 +8,7 @@ import { DestinationStack } from "./components/DestinationStack";
 import ExploreGlobe from "./components/ExploreGlobe";
 import { useFavorites } from "./components/useFavorites";
 import { ThemeSwitch } from "./components/ThemeSwitch";
+import { useTravelDefaults } from "./components/TravelDefaults";
 import { TravelAssistant } from "./components/TravelAssistant";
 import { useAssistantPage } from "./components/useAssistantPage";
 import { BrandLogo } from "./components/BrandLogo";
@@ -100,13 +101,15 @@ function DestinationEmptyState({ saved = false, onBrowse }: { saved?: boolean; o
   );
 }
 
-function DestinationCard({ place, saved, onSave, href }: {
+function DestinationCard({ prefetch, place, saved, onSave, href }: {
+  prefetch: boolean;
   href: string;
   place: Destination;
   saved: boolean;
   onSave: () => void;
 }) {
   const isParis = place.id === "paris";
+  const { money } = useTravelDefaults();
   const badges = destinationBadges(place);
   return (
     <article className="home-card">
@@ -117,7 +120,7 @@ function DestinationCard({ place, saved, onSave, href }: {
       <div className="home-card-top">
         <div className="home-card-badges">
           {badges.map(badge => <span key={badge.label}>
-            {badge.image ? <i aria-hidden="true" className={badge.label === "Architecture" ? "badge-tower" : undefined} style={{ backgroundImage: `url(${badge.image})` }} /> : <i aria-hidden="true">{badge.symbol}</i>}
+            {badge.image ? <Image src={badge.image} alt="" width={16} height={16} /> : <i aria-hidden="true">{badge.symbol}</i>}
             {badge.label}
           </span>)}
         </div>
@@ -130,9 +133,9 @@ function DestinationCard({ place, saved, onSave, href }: {
         <h2>{isParis ? "Eiffel Tower" : place.name}</h2>
         <div className="home-card-facts">
           <span>{place.duration}</span>
-          <span>~₦{place.dailyCost.toLocaleString("en-NG")}/day</span>
+          <span>~{money(place.dailyCost)}/day</span>
         </div>
-        <Link className="home-card-link" href={href} data-place={place.id} aria-label={`See details for ${place.name}`}>
+        <Link prefetch={prefetch ? true : null} className="home-card-link" href={href} data-place={place.id} aria-label={`See details for ${place.name}`}>
           See details <Icon name="arrow" />
         </Link>
       </div>
@@ -266,7 +269,7 @@ export default function Home() {
     const back = new URLSearchParams(location);
     back.set("returnTo", place.id);
     const href = `/destinations/${place.id}?from=home&back=${encodeURIComponent(back.toString())}`;
-    return <DestinationCard href={href} key={place.id} place={place} saved={saved} onSave={() => toggleFavorite(place.id)} />;
+    return <DestinationCard prefetch={!hasSearch && featured[featuredIndex]?.id === place.id} href={href} key={place.id} place={place} saved={saved} onSave={() => toggleFavorite(place.id)} />;
   }
 
   return (
@@ -387,7 +390,7 @@ export default function Home() {
                           <h3>{plan.title || plan.destination}</h3>
                           <Link
                             href={`/destinations/${encodeURIComponent(plan.destinationId)}?plan=${encodeURIComponent(plan.id)}`}
-                            className="home-plan-edit"
+                            className="home-plan-edit" prefetch={true}
                             aria-label={`Edit trip to ${plan.destination}, ${formatPlanDate(plan.startDate)}`}
                           >
                             <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
+import { TravelDefaults } from "./components/TravelDefaults";
+import { travelDefaults } from "./travel-defaults";
 import { Monitoring } from "./components/Monitoring";
 import "./design-tokens.css";
 import "./globals.css";
@@ -46,7 +48,7 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
@@ -62,7 +64,7 @@ export default function RootLayout({
           } catch {}
         ` }} />
         <Monitoring />
-        {children}
+        <TravelDefaults defaults={travelDefaults(await headers())}>{children}</TravelDefaults>
       </body>
     </html>
   );

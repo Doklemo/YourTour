@@ -300,7 +300,7 @@ dialog.gallery-lightbox {
   font-size: 1.15rem;
 }
 
-.gallery-lightbox-content > img {
+.gallery-lightbox-content .location-strip img {
   display: block;
   width: 100%;
   height: min(70svh, 760px);
@@ -979,7 +979,7 @@ dialog.gallery-lightbox {
       max(0.85rem, env(safe-area-inset-left));
   }
 
-  .gallery-lightbox-content > img {
+  .gallery-lightbox-content .location-strip img {
     height: min(62svh, 560px);
   }
 

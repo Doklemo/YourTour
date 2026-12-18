@@ -3,12 +3,13 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { getCountry, getDestination } from "../../data";
+import { readSharedPlan } from "../../shared-plan";
 import { routeBudget } from "../../route-budget";
 import {
   Dropdown,
   type DropdownOption,
 } from "../../components/Dropdown";
-import { majorCities, tripBudget, type OriginCountry } from "../../trip-budget";
+import { majorCities, tripBudget } from "../../trip-budget";
 import { useFavorites } from "../../components/useFavorites";
 import { ThemeSwitch } from "../../components/ThemeSwitch";
 import { TravelAssistant } from "../../components/TravelAssistant";
@@ -20,6 +21,8 @@ import { findSavedPlan, localDate, planError, saveVisitPlan, TripConflict, type 
 import { destinationBadges } from "../../destination-badges";
 import { dayLabel, itineraryFor } from "../../itinerary";
 import { restoreChat } from "../../components/guide-history";
+import { useTravelDefaults } from "../../components/TravelDefaults";
+import { origins, currencies } from "../../travel-defaults";
 import { useExchange } from "../../components/useExchange";
 import "./location.css";
 
@@ -68,31 +71,33 @@ type GalleryImage = {
   licenseUrl?: string;
 };
 
-const currencies = {
-  NGN: { label: "Nigerian naira" },
-  USD: { label: "US dollar" },
-  EUR: { label: "Euro" },
-  GBP: { label: "British pound" },
-  CAD: { label: "Canadian dollar" },
-  AUD: { label: "Australian dollar" },
-  GHS: { label: "Ghanaian cedi" },
-  KES: { label: "Kenyan shilling" },
-  ZAR: { label: "South African rand" },
-  AED: { label: "UAE dirham" },
-  JPY: { label: "Japanese yen" },
-  MAD: { label: "Moroccan dirham" },
-  THB: { label: "Thai baht" },
-  BRL: { label: "Brazilian real" },
-  EGP: { label: "Egyptian pound" },
-  IDR: { label: "Indonesian rupiah" },
-  MXN: { label: "Mexican peso" },
-  TRY: { label: "Turkish lira" },
-  TZS: { label: "Tanzanian shilling" },
-  KRW: { label: "South Korean won" },
-  NZD: { label: "New Zealand dollar" },
-} as const;
+function PhotoStrip({ images, index, select, sizes }: {
+  images: GalleryImage[]; index: number; select: (index: number) => void; sizes: string;
+}) {
+  const track = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    const row = track.current;
+    if (!row) return;
+    const align = () => { row.scrollLeft = row.clientWidth * index; };
+    align();
+    const observer = new ResizeObserver(align);
+    observer.observe(row);
+    return () => observer.disconnect();
+  }, [index]);
+  return <span className="location-strip" ref={track} onScroll={event => {
+    const row = event.currentTarget;
+    if (!row.clientWidth) return;
+    const next = Math.round(row.scrollLeft / row.clientWidth);
+    if (next !== index && images[next] && Math.abs(row.scrollLeft - next * row.clientWidth) < 1) select(next);
+  }}>
+    {images.map((photo, i) => <span key={photo.url} aria-hidden={index !== i}>
+      {index === i ? <GalleryPhoto src={photo.url} preview={photo.preview} alt={photo.alt} sizes={sizes} />
+        : Math.abs(i - index) === 1 && <GalleryPhoto thumbnail src={photo.url} preview={photo.preview} alt="" sizes={sizes} />}
+    </span>)}
+  </span>;
+}
 
-type CurrencyCode = keyof typeof currencies;
+type CurrencyCode = string;
 
 function formatPopulation(population: number) {
   if (population >= 1_000_000) {
@@ -119,16 +124,14 @@ export default function DestinationPage() {
   const [plannerOpen, setPlannerOpen] = useState(false);
   const plannerRef = useRef<HTMLDialogElement>(null);
   const { favorites, toggleFavorite, favoriteError } = useFavorites();
-  const [originAttempt, setOriginAttempt] = useState(0);
-  const [originFailed, setOriginFailed] = useState(false);
-  const [origins, setOrigins] = useState<OriginCountry[]>([]);
-  const [originIso, setOriginIso] = useState("NG");
-  const [city, setCity] = useState("Lagos");
+  const { defaults } = useTravelDefaults();
+  const [originIso, setOriginIso] = useState(defaults.originIso);
+  const [city, setCity] = useState(defaults.city || majorCities[defaults.originIso]?.[0]?.name || "");
   const [days, setDays] = useState(5);
   const [adults, setAdults] = useState(2);
   const [children, setChildren] = useState(0);
   const [style, setStyle] = useState("Comfort");
-  const [currency, setCurrency] = useState<CurrencyCode>("NGN");
+  const [currency, setCurrency] = useState<CurrencyCode>(defaults.currency);
   const exchange = useExchange(currency);
   const [title, setTitle] = useState("");
   const [nightlyOverride, setNightly] = useState("");
@@ -165,10 +168,30 @@ export default function DestinationPage() {
   );
   const assistantLaunch = useRef<HTMLButtonElement>(null);
   const assistant = useAssistantPage(assistantLaunch);
+  const returnUrl = useCallback(() => {
+    const search = new URLSearchParams(window.location.search);
+    if (editingPlanId || search.has("plan")) return "/?tab=plans";
+    const back = new URLSearchParams(search.get("back") ?? "");
+    if (search.get("from") === "guide") {
+      const origin = getDestination(search.get("guideOrigin") ?? "");
+      back.set("assistant", "1");
+      return (origin ? "/destinations/" + origin.id : "/") + "?" + back;
+    }
+    if (search.get("from") !== "home" && country && destination && !window.location.hash.startsWith("#trip=")) {
+      back.set("country", country.id);
+      back.set("destination", destination.id);
+    }
+    return back.size ? "/?" + back : "/";
+  }, [country, destination, editingPlanId]);
+  useEffect(() => {
+    router.prefetch(returnUrl());
+  }, [returnUrl, router]);
   useEffect(() => {
     const search = new URLSearchParams(window.location.search);
     const id = search.get("plan");
-    if (!id) {
+    const hash = window.location.hash;
+    const shared = !id && hash.startsWith("#trip=");
+    if (!id && !shared) {
       if (!search.has("build") && !search.has("recommendation")) return;
       const frame = requestAnimationFrame(() => {
         const length = Number(search.get("days"));
@@ -197,9 +220,16 @@ export default function DestinationPage() {
       });
       return () => cancelAnimationFrame(frame);
     }
-    const frame = window.requestAnimationFrame(() => {
-      const plan = findSavedPlan(id);
-      if (!plan || plan.destinationId !== params.slug) {
+    let cancelled = false;
+    const frame = window.requestAnimationFrame(async () => {
+      const saved = id ? findSavedPlan(id) : undefined;
+      const plan = shared ? await readSharedPlan(hash, params.slug).catch(() => null) : saved;
+      if (cancelled) return;
+      if (!plan || (saved && saved.destinationId !== params.slug)) {
+        if (shared) {
+          setPlanLoadError("This trip link is incomplete or invalid. Ask for a new link.");
+          return;
+        }
         setPlanLoadError("This saved trip is unavailable on this device.");
         return;
       }
@@ -230,11 +260,11 @@ export default function DestinationPage() {
       setTitle(title);
       setNightly(nightlyOverride);
       setTransport(transportOverride);
-      setOriginalPlan(plan);
-      setSavedPlanKey(JSON.stringify({ originIso, city, startDate, days, adults, children, style, currency, checkedItems, title, transportOverride, nightlyOverride, itinerary, dayDestinations: plan.dayDestinations }));
+      setOriginalPlan(saved);
+      if (saved) setSavedPlanKey(JSON.stringify({ originIso, city, startDate, days, adults, children, style, currency, checkedItems, title, transportOverride, nightlyOverride, itinerary, dayDestinations: plan.dayDestinations }));
       if (new URLSearchParams(window.location.search).get("assistant") !== "1") setPlannerOpen(true);
     });
-    return () => window.cancelAnimationFrame(frame);
+    return () => { cancelled = true; window.cancelAnimationFrame(frame); };
   }, [params.slug, destination]);
 
   useEffect(() => {
@@ -283,48 +313,7 @@ export default function DestinationPage() {
     );
   }, [galleryImages.length]);
 
-  useEffect(() => {
-    const controller = new AbortController();
-    fetch("/globe/countries.geojson", { signal: controller.signal })
-      .then((response) => response.json())
-      .then((data) => {
-        const mapped = data.features
-          .map(
-            (feature: {
-              properties: {
-                ADMIN: string;
-                ISO_A2: string;
-                CONTINENT: string;
-              };
-            }) => ({
-              name: feature.properties.ADMIN,
-              isoA2: feature.properties.ISO_A2,
-              continent: feature.properties.CONTINENT,
-            }),
-          )
-          .filter(
-            (item: OriginCountry) =>
-              item.isoA2 && item.isoA2 !== "-99" && item.name,
-          )
-          .sort((a: OriginCountry, b: OriginCountry) =>
-            a.name.localeCompare(b.name),
-          );
-        if (!mapped.length) throw new Error("Missing departure countries");
-        setOrigins(mapped);
-        setOriginFailed(false);
-      })
-      .catch(() => {
-        if (controller.signal.aborted) return;
-        setOriginFailed(true);
-        setOrigins([
-          { name: "Nigeria", isoA2: "NG", continent: "Africa" },
-          { name: "Ghana", isoA2: "GH", continent: "Africa" },
-          { name: "United Kingdom", isoA2: "GB", continent: "Europe" },
-          { name: "United States", isoA2: "US", continent: "North America" },
-        ]);
-      });
-    return () => controller.abort();
-  }, [originAttempt]);
+
 
   const selectedOrigin = origins.find((item) => item.isoA2 === originIso);
   const citySuggestions = majorCities[originIso] ?? [];
@@ -420,29 +409,11 @@ export default function DestinationPage() {
     setCity(majorCities[isoA2]?.[0]?.name ?? "");
   };
 
-  const returnToCountry = () => {
-    const search = new URLSearchParams(window.location.search);
-    const back = new URLSearchParams(search.get("back") ?? "");
-    if (editingPlanId || search.has("plan")) {
-      router.push("/?tab=plans");
-    } else if (search.get("from") === "guide") {
-      const origin = getDestination(search.get("guideOrigin") ?? "");
-      back.set("assistant", "1");
-      router.push((origin ? "/destinations/" + origin.id : "/") + "?" + back);
-    } else if (search.get("from") === "home") {
-      router.push(back.size ? "/?" + back : "/");
-    } else {
-      back.set("country", country.id);
-      back.set("destination", destination.id);
-      router.push("/?" + back);
-    }
-  };
-
   const itinerary = itineraryFor(destination, days, edits);
   const planInputs = { originIso, city, startDate, days, adults, children, style, currency, checkedItems, title, transportOverride, nightlyOverride, itinerary, dayDestinations };
-  const routeName = originalPlan?.destination ?? destination.name;
   const stops = [...new Set(dayDestinations)].flatMap(id => getDestination(id) ?? []);
   const routeCountries = [...new Set(stops.map(stop => stop.countryId))].flatMap(id => getCountry(id) ?? []);
+  const routeName = stops.length ? stops.map(stop => stop.name).join(" → ") : destination.name;
   const mapQuery = encodeURIComponent([destination.name, destination.region, country.name].join(", "));
   const validationError = planError(planInputs);
   const planKey = JSON.stringify(planInputs);
@@ -465,7 +436,7 @@ export default function DestinationPage() {
       const plan = await saveVisitPlan({
         destinationId: destination.id,
         destination: routeName,
-        country: originalPlan?.country ?? country.name,
+        country: routeCountries.length ? routeCountries.map(c => c.name).join(", ") : country.name,
         ...planInputs,
         estimatedTotal: Math.round(breakdown.total),
       }, originalPlan);
@@ -491,7 +462,7 @@ export default function DestinationPage() {
           <ThemeSwitch />
         </div>
         <div className="location-topline-title">
-          <button className="location-round location-back" type="button" onClick={returnToCountry} aria-label={editingPlanId || planLoadError ? "Back to My Plan" : "Back to explore"} />
+          <button className="location-round location-back" type="button" onClick={() => router.push(returnUrl())} aria-label={editingPlanId || (planLoadError && returnUrl() === "/?tab=plans") ? "Back to My Plan" : "Back to explore"} />
           <span>Location Details</span>
         </div>
       </header>
@@ -502,7 +473,7 @@ export default function DestinationPage() {
         <div className="location-media">
           <div className="location-photo-frame">
             <button className="location-photo" type="button" onClick={() => setActiveGalleryIndex(galleryImages.indexOf(selectedPhoto))} aria-label={`Open photo gallery for ${destination.name}`}>
-              <GalleryPhoto src={selectedPhoto.url} preview={selectedPhoto.preview} alt={selectedPhoto.alt}
+              <PhotoStrip images={galleryImages} index={galleryImages.indexOf(selectedPhoto)} select={setPreviewIndex}
                 sizes="(max-width: 700px) 100vw, (max-width: 1023px) 60vw, 37vw" />
             </button>
             <button type="button" className={`location-round location-save ${isSaved ? "is-saved" : ""}`} aria-pressed={isSaved} aria-label={`Save ${destination.name}`} onClick={() => toggleFavorite(destination.id)} />
@@ -612,11 +583,8 @@ export default function DestinationPage() {
                 ×
               </button>
             </div>
-            <GalleryPhoto
+            <PhotoStrip images={galleryImages} index={activeGalleryIndex} select={setActiveGalleryIndex}
               sizes="(max-width: 1200px) 94vw, 1120px"
-              src={galleryImages[activeGalleryIndex].url}
-              preview={galleryImages[activeGalleryIndex].preview}
-              alt={galleryImages[activeGalleryIndex].alt}
             />
             <div className="gallery-lightbox-footer">
               {galleryImages[activeGalleryIndex].source && (
@@ -648,7 +616,7 @@ export default function DestinationPage() {
         </dialog>
       ) : null}
 
-      <dialog
+      {plannerOpen && <dialog
         ref={plannerRef}
         className="planner-drawer location-planner"
         aria-labelledby="visit-plan-title"
@@ -690,17 +658,6 @@ export default function DestinationPage() {
               <span aria-hidden="true">01</span>
               <h3>Your trip</h3>
             </div>
-            {!origins.length && <p className="app-loading" role="status">Loading departure countries…</p>}
-            {originFailed && (
-              <div className="app-error" role="alert">
-                Only a few departure countries are available.
-                <button type="button" onClick={() => {
-                  setOriginFailed(false);
-                  setOrigins([]);
-                  setOriginAttempt(attempt => attempt + 1);
-                }}>Retry</button>
-              </div>
-            )}
             <div className="planner-fields">
               <label className="field-wide"><span>Trip name (optional)</span>
                 <input type="text" maxLength={70} placeholder={routeName} value={title} onChange={event => setTitle(event.target.value)} />
@@ -1004,13 +961,13 @@ export default function DestinationPage() {
 
         <footer className="location-planner-footer">
           {(validationError || saveError) && <p className="app-error" role="alert">{validationError || saveError}</p>}
-          <button className="location-primary" type="button" onClick={savePlan} disabled={saving || planSaved || !!validationError || !origins.length} aria-live="polite">
+          <button className="location-primary" type="button" onClick={savePlan} disabled={saving || planSaved || !!validationError} aria-live="polite">
             {saving ? "Saving…" : planSaved ? "Visit plan saved" : editingPlanId ? "Save changes" : "Save this visit plan"}
             {planSaved ? <span aria-hidden="true">✓</span> : <span className="location-arrow" aria-hidden="true" />}
           </button>
           {planSaved && <button className="location-plan-return" type="button" onClick={() => router.push("/?tab=plans")}>Back to My Plan</button>}
         </footer>
-      </dialog>
+      </dialog>}
     </div>
       <TravelAssistant
         key={destination.id}

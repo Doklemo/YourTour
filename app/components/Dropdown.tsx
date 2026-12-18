@@ -73,6 +73,7 @@ export function Dropdown<T extends string>({
   }, []);
 
   useEffect(() => {
+    if (!open) return;
     const closeOnOutsideClick = (event: MouseEvent) => {
       if (
         rootRef.current &&
@@ -84,7 +85,7 @@ export function Dropdown<T extends string>({
 
     document.addEventListener("mousedown", closeOnOutsideClick);
     return () => document.removeEventListener("mousedown", closeOnOutsideClick);
-  }, [close]);
+  }, [close, open]);
 
   useEffect(() => {
     if (!open) return;
@@ -203,7 +204,7 @@ export function Dropdown<T extends string>({
           tabIndex={-1}
           aria-label={ariaLabel}
         >
-          {visibleOptions.map((option) => (
+          {open && visibleOptions.map((option) => (
             <button
               className={option.value === value ? "selected" : ""}
               key={option.value}

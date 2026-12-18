@@ -3,7 +3,8 @@ import { getDestination } from "../data";
 import { itineraryFor, dayLabel } from "../itinerary";
 import type { SavedPlan } from "../saved-plans";
 
-const amount = (value: number) => "₦" + Math.round(value).toLocaleString("en-NG");
+import { shareUrl } from "../shared-plan";
+import { useTravelDefaults } from "./TravelDefaults";
 
 function AverageLabel({ label, explanation }: { label: string; explanation: string }) {
   const id = useId();
@@ -51,6 +52,18 @@ function AverageLabel({ label, explanation }: { label: string; explanation: stri
 export function TripActions({ plan }: { plan: SavedPlan }) {
   const [notice, setNotice] = useState("");
   const [expanded, setExpanded] = useState(false);
+  const { money: amount } = useTravelDefaults();
+  const [link, setLink] = useState("");
+  useEffect(() => {
+    if (!expanded) return;
+    let active = true;
+    shareUrl(plan.destinationId, plan).then(url => {
+      if (active) setLink(url);
+    }).catch(() => {
+      if (active) setNotice("Unable to create a link. Download the itinerary instead.");
+    });
+    return () => { active = false; };
+  }, [expanded, plan]);
   const destination = getDestination(plan.destinationId);
   if (!destination) return null;
   const title = plan.title || plan.destination;
@@ -73,13 +86,12 @@ export function TripActions({ plan }: { plan: SavedPlan }) {
     setTimeout(() => URL.revokeObjectURL(link.href), 1000);
   }
   async function share() {
-    const text = itineraryText();
     setNotice("");
     try {
-      if (navigator.share) await navigator.share({ title, text });
+      if (navigator.share) await navigator.share({ title, url: link });
       else {
-        await navigator.clipboard.writeText(text);
-        setNotice("Itinerary copied.");
+        await navigator.clipboard.writeText(link);
+        setNotice("Trip link copied.");
       }
     } catch (error) {
       if (!(error instanceof DOMException && error.name === "AbortError")) {
@@ -119,7 +131,7 @@ export function TripActions({ plan }: { plan: SavedPlan }) {
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4" /></svg>
             Download itinerary
           </button>
-          <button type="button" onClick={share}>
+          <button type="button" disabled={!link} onClick={share} title="Anyone with this link can view your itinerary and costs">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="3" /><circle cx="18" cy="5" r="3" /><circle cx="18" cy="19" r="3" /><path d="m9 10 6-4M9 14l6 4" /></svg>
             Share
           </button>

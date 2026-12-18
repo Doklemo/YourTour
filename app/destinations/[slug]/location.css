@@ -82,6 +82,25 @@
 
 .location-media { position: relative; min-width: 0; }
 .location-photo-frame { position: relative; }
+.location-strip {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  border-radius: inherit;
+}
+.location-strip::-webkit-scrollbar { display: none; }
+.location-strip > span {
+  flex: 0 0 100%;
+  min-width: 0;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+.location-strip img { display: block; pointer-events: none; }
+.gallery-lightbox-content .location-strip { height: auto; }
 .location-gallery-heading { display: none; }
 
 .location-photo {

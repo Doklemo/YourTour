@@ -69,7 +69,7 @@ export async function generateItinerary(
     const prompt = `Create a personalized itinerary for ${multi ? names : place.name + ", " + country.name}. Today is ${new Date().toISOString().slice(0,10)}.
 Return only JSON matching ${JSON.stringify({...defaults, itinerary:["one short paragraph per day"]})}.
 Use these defaults unless the traveller or conversation specifies otherwise. Keep previous choices on revisions. Use ISO country code for departure, YYYY-MM-DD or empty for an unspecified date. Count solo as one adult. Style: Essential, Comfort or Premium.
-city and originIso describe ONLY the starting point, never the destination. For example "from London" means city London and originIso GB. Keep Lagos, NG if no departure specified and no other starting point in context.
+city and originIso describe ONLY the starting point, never the destination. For example "from London" means city London and originIso GB. Keep the supplied city and originIso unless the traveller specifies another departure.
 Provide 1–30 days, exactly one string per day, no headings or markdown. Include concrete morning and afternoon suggestions in under 40 words each day. Adapt to interests, pace, group, accessibility and budget. Use these activities: ${multi ? route.map(p => p.name + ": " + p.activities.join(", ")).join("; ") : place.activities.join(", ")}. Vary days, include breaks and leave time for arrival and departure. Do not claim free admission or give prices, opening times, bookings or safety advice. Use only supplied landmark names.
 ${multi ? "Follow this exact day order, one entry per day. Allow time for transfers when changing destinations and return home only on the last day. " + schedule.map((p,i) => (i+1) + ". " + p.name).join(", ") : ""}`;
     try {

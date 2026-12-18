@@ -1,3 +1,4 @@
+import { travelDefaults } from "../../travel-defaults";
 import { conversationIntent } from "./conversation";
 import { NextResponse } from "next/server";
 import { generateItinerary } from "./itinerary";
@@ -272,7 +273,7 @@ export async function POST(request: Request) {
 
   const { destination, discovery, itinerary, comparisonPlaces } = conversationIntent(message, history, destinations, selected);
   const country = destination ? getCountry(destination.countryId) : undefined;
-  const trip = tripContext(body.tripContext);
+  const trip: TripContext = { ...travelDefaults(request.headers), ...tripContext(body.tripContext) };
   const comparison = comparisonPlaces.map(place => ({
     name: place.name, country: getCountry(place.countryId)?.name, overview: place.description,
     bestTime: place.bestTime, duration: place.duration, activities: place.activities,
