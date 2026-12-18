@@ -109,7 +109,7 @@ export const Answer = memo(function Answer({ content, query }: { content: string
   // Saved itineraries use bold lines for the trip title and day headings.
   const markdown = content
     .replace(/^\*\*([^*\n]+ · \d+ days?)\*\*$/gm, "# $1")
-    .replace(/^\*\*(Day \d+)\*\*$/gm, "## $1")
+    .replace(/^\*\*(Day \d+)\*\*( · [^\n]+)?$/gm, "## $1$2")
     .replace(/^([ \t]*)[•▪◦][ \t]+/gm, "$1- ");
   const tokens = marked.lexer(markdown, { gfm: true });
   return <div className="guide-answer">{render(tokens, query)}</div>;

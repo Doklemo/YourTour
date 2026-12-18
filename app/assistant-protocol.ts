@@ -8,6 +8,7 @@ export type Shortlist = {
   picks: { id: string; total: number; reason: string }[];
 };
 export type TripContext = {
+  dayDestinations?: string[];
   originIso?: string;
   city?: string;
   startDate?: string;

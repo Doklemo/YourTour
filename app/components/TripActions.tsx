@@ -55,12 +55,14 @@ export function TripActions({ plan }: { plan: SavedPlan }) {
   if (!destination) return null;
   const title = plan.title || plan.destination;
   const days = expanded ? itineraryFor(destination, plan.days, plan.itinerary) : [];
+  const label = (i: number) => dayLabel(i, plan.startDate) +
+    (plan.dayDestinations ? " · " + getDestination(plan.dayDestinations[i])?.name : "");
   const itineraryText = () => [
     ...(plan.title ? [plan.title] : []), plan.destination + ", " + plan.country,
     plan.startDate || "Dates flexible",
     `${plan.days} days · ${plan.adults + plan.children} travellers · ${plan.style}`,
     "Estimated total in NGN · " + plan.estimatedTotal.toLocaleString("en-NG"),
-    ...days.map((day, i) => "\n" + dayLabel(i, plan.startDate) + "\n" + day),
+    ...days.map((day, i) => "\n" + label(i) + "\n" + day),
   ].join("\n");
   function download() {
     const text = itineraryText();
@@ -107,7 +109,7 @@ export function TripActions({ plan }: { plan: SavedPlan }) {
         <ol className="trip-timeline">
           {days.map((day, i) => (
             <li key={i}>
-              <strong>{dayLabel(i, plan.startDate)}</strong>
+              <strong>{label(i)}</strong>
               <p>{day.trim() || "No activities planned yet."}</p>
             </li>
           ))}

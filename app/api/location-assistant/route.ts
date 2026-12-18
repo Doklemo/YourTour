@@ -147,6 +147,10 @@ function tripContext(input: unknown): TripContext {
   if (!input || typeof input !== "object") return {};
   const value = input as Record<string, unknown>;
   const trip: TripContext = {};
+  if (Array.isArray(value.dayDestinations) && value.dayDestinations.length <= 30 &&
+    value.dayDestinations.every(id => typeof id === "string" && getDestination(id))) {
+    trip.dayDestinations = value.dayDestinations;
+  }
   for (const key of ["originIso", "city", "startDate", "style", "currency", "estimatedTotal", "transportMode"] as const) {
     const field = cleanText(value[key], 90);
     if (field) trip[key] = field;
@@ -286,6 +290,8 @@ export async function POST(request: Request) {
   const streaming = request.headers.get("accept")?.includes(assistantStreamType) ?? false;
   const model = process.env.GROQ_MODEL?.trim() || "openai/gpt-oss-120b";
   const result = discovery ? await recommend(message, history, trip, groqKey, model, request.signal)
+    : itinerary && comparisonPlaces.length
+      ? await generateItinerary(comparisonPlaces[0], getCountry(comparisonPlaces[0].countryId)!, trip, history, message, groqKey, model, request.signal, comparisonPlaces)
     : destination && country && itinerary && (groq || !apiKey)
       ? await generateItinerary(destination, country, trip, history, message, groqKey, model, request.signal)
       : undefined;
@@ -293,7 +299,7 @@ export async function POST(request: Request) {
     if (!streaming) return NextResponse.json(result);
     const events: AssistantEvent[] = [
       { type: "delta", text: result.answer },
-      { type: "done", mode: result.mode, ...("plan" in result ? { plan: result.plan } : { shortlist: result.shortlist }) },
+      { type: "done", mode: result.mode, ...("plan" in result ? { plan: result.plan } : "shortlist" in result ? { shortlist: result.shortlist } : {}) },
     ];
     return new Response(events.map(event => JSON.stringify(event) + "\n").join(""), {
       headers: { "Content-Type": assistantStreamType, "Cache-Control": "no-store" },

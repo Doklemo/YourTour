@@ -56,12 +56,13 @@ export function conversationIntent(message: string, history: ChatTurn[], places:
       if (comparing && /\b(?:add|include|also|as well|too)\b/i.test(text)) {
         return [...new Set([...options, other])];
       }
-      if (topic && topic !== other && /\b(?:compare|versus|vs|compared|better than|cheaper than|how about .+ too)\b/i.test(text)) {
+      if (topic && topic !== other && (hasPlan && /\b(?:add|include)\b/i.test(text) ||
+        /\b(?:compare|versus|vs|compared|better than|cheaper than|how about .+ too)\b/i.test(text))) {
         return [topic, other];
       }
       return names;
     }
-    if (options.length > 1 && (comparing || /\b(?:compare|both|those|these|them|of the (?:two|three))\b/i.test(text)
+    if (options.length > 1 && (comparing || /\b(?:compare|both|those|these|them|all three|all of|of the (?:two|three))\b/i.test(text)
       || (!topic && /\b(?:which|cheapest|best of)\b/i.test(text)))) return options;
     return topic ? [topic] : [];
   }
@@ -75,8 +76,10 @@ export function conversationIntent(message: string, history: ChatTurn[], places:
         comparing = false;
         hasPlan = false;
       } else if (turn.content.includes("**Day 1**") && turn.content.startsWith("**") && turn.content.split("\n")[0].includes(" · ")) {
-        topic = mentioned(turn.content.split(" · ")[0])[0] ?? topic;
-        comparing = false;
+        const route = mentioned(turn.content.split(" · ")[0]);
+        comparing = route.length > 1;
+        if (comparing) options = route;
+        topic = comparing ? undefined : route[0] ?? topic;
         hasPlan = true;
       } else if (!topic && !options.length) {
         const suggestions = mentioned(turn.content);
@@ -86,10 +89,10 @@ export function conversationIntent(message: string, history: ChatTurn[], places:
     }
     const targets = resolve(turn.content);
     if (targets.length > 1) {
+      if (!comparing) hasPlan = false;
       options = targets;
       comparing = true;
       topic = undefined;
-      hasPlan = false;
     } else if (targets.length) {
       if (topic !== targets[0]) hasPlan = false;
       topic = targets[0];
@@ -114,11 +117,16 @@ export function conversationIntent(message: string, history: ChatTurn[], places:
       || (amountPattern.test(message) && /\b(travel|trip|vacation|holiday|from)\b/i.test(message))
     ))
   );
-  const revision = hasPlan && destination === topic &&
+  const revision = hasPlan && (destination === topic || targets.length > 1) &&
     /^(?:please |can you |could you )?(?:make|change|adjust|replace|add|remove|swap|revise|update|shorten|extend)\b/i.test(message);
-  const itinerary = !!destination && !discovery && (revision ||
+  const multiPlan = targets.length > 1 && !discovery &&
+    !/\b(?:compare|comparison|versus|vs|which|cheaper|better)\b/i.test(message) &&
+    !/^(?:why|how much|what does|tell me|explain|is|are|do|does|what is)\b/i.test(message) &&
+    (revision || explicitPlan || /\b(?:plan|schedule|combine|visit both|multi[- ]city|multi[- ]destination|road trip|split|build .*trip|create .*trip)\b/i.test(message)
+      || /\b(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten)[ -]days?\b/i.test(message));
+  const itinerary = multiPlan || (!!destination && !discovery && (revision ||
     (!/^(?:which|why|how much|what does|tell me|explain|compare)\b/i.test(message) &&
-      (explicitPlan || /\b(?:plan(?:ning)? (?:a |my |the |our |for |me )|schedule\b|(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten)[ -]days?\b)/i.test(message))));
+      (explicitPlan || /\b(?:plan(?:ning)? (?:a |my |the |our |for |me )|schedule\b|(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten)[ -]days?\b)/i.test(message)))));
   return { destination: discovery ? undefined : destination, discovery, itinerary,
     comparisonPlaces: !discovery && targets.length > 1 ? targets : [] };
 }

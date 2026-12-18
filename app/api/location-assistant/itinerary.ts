@@ -1,6 +1,8 @@
 import type { ChatTurn, TripContext } from "../../assistant-protocol";
 import type { Country, Destination } from "../../data";
 import { itineraryFor } from "../../itinerary";
+import { getCountry } from "../../data";
+import { routeBudget } from "../../route-budget";
 import continents from "../../origin-continents.json";
 import type { PlanDetails } from "../../saved-plans";
 import { majorCities, tripBudget } from "../../trip-budget";
@@ -20,6 +22,7 @@ function count(value: unknown, min: number, max: number, fallback: number) {
 export async function generateItinerary(
   place: Destination, country: Country, trip: TripContext, history: ChatTurn[], message: string,
   key: string | undefined, model: string, signal: AbortSignal,
+  route: Destination[] = [],
 ) {
   const words = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
   const numberBefore = (noun: string) => {
@@ -35,7 +38,24 @@ export async function generateItinerary(
   const explicitStyle = /\b(low[ -]budget|budget[ -]friendly|cheap|essential|on a budget|affordable)\b/i.test(message) ? "Essential"
     : /\b(luxury|premium)\b/i.test(message) ? "Premium"
     : /\b(comfort|mid[ -]range)\b/i.test(message) ? "Comfort" : undefined;
-  const days = count(explicitDays, 1, 30, count(trip.days, 1, 30, 3));
+  const multi = route.length > 1;
+  const names = multi ? route.map(p => p.name).join(" → ") : place.name;
+  const durations = Array.from(message.toLowerCase().matchAll(new RegExp("\\b(\\d+|" + words.join("|") + ")[ -]days?\\b", "g")),
+    ([, token]) => words.includes(token) ? words.indexOf(token) : Number(token));
+  if (multi && durations.length === route.length + 1 && durations.slice(1).reduce((sum, n) => sum + n, 0) === durations[0]) durations.shift();
+  const previous = trip.dayDestinations;
+  const sameRoute = previous && [...new Set(previous)].join("/") === route.map(p => p.id).join("/");
+  const split = multi && durations.length === route.length ? durations :
+    multi && !durations.length && sameRoute ? route.map(p => previous.filter(id => id === p.id).length) : undefined;
+  const requested = split ? split.reduce((sum, n) => sum + n, 0)
+    : explicitDays * (multi && /\bdays? (?:each|per (?:city|stop|destination)|in each)\b/i.test(message) ? route.length : 1);
+  const days = multi ? (Number.isFinite(requested) ? requested :
+    count(trip.days, route.length, 30, Math.min(30, route.length * 2))) : count(explicitDays, 1, 30, count(trip.days, 1, 30, 3));
+  if (multi && (days < route.length || days > 30 || split?.includes(0))) {
+    return { mode: "curated" as const, answer: `For ${names}, allow at least one day per stop and up to 30 days in total. How many days would you like, or which stops should we drop?` };
+  }
+  const schedule = route.flatMap((stop, i) => Array<Destination>(split?.[i] ??
+    Math.floor(days / route.length) + Number(i < days % route.length)).fill(stop));
   const defaults = {
     days, city: trip.city || "Lagos", originIso: trip.originIso && countryCodes.has(trip.originIso) ? trip.originIso : "NG",
     startDate: trip.startDate || "",
@@ -46,11 +66,12 @@ export async function generateItinerary(
   };
   let draft: Record<string, unknown> = {};
   if (key) {
-    const prompt = `Create a personalized itinerary for ${place.name}, ${country.name}. Today is ${new Date().toISOString().slice(0,10)}.
+    const prompt = `Create a personalized itinerary for ${multi ? names : place.name + ", " + country.name}. Today is ${new Date().toISOString().slice(0,10)}.
 Return only JSON matching ${JSON.stringify({...defaults, itinerary:["one short paragraph per day"]})}.
 Use these defaults unless the traveller or conversation specifies otherwise. Keep previous choices on revisions. Use ISO country code for departure, YYYY-MM-DD or empty for an unspecified date. Count solo as one adult. Style: Essential, Comfort or Premium.
 city and originIso describe ONLY the starting point, never the destination. For example "from London" means city London and originIso GB. Keep Lagos, NG if no departure specified and no other starting point in context.
-Provide 1–30 days, exactly one string per day, no headings or markdown. Include concrete morning and afternoon suggestions in under 40 words each day. Adapt to interests, pace, group, accessibility and budget. Use these activities: ${place.activities.join(", ")}. Vary days, include breaks and leave time for arrival and departure. Do not claim free admission or give prices, opening times, bookings or safety advice. Use only supplied landmark names.`;
+Provide 1–30 days, exactly one string per day, no headings or markdown. Include concrete morning and afternoon suggestions in under 40 words each day. Adapt to interests, pace, group, accessibility and budget. Use these activities: ${multi ? route.map(p => p.name + ": " + p.activities.join(", ")).join("; ") : place.activities.join(", ")}. Vary days, include breaks and leave time for arrival and departure. Do not claim free admission or give prices, opening times, bookings or safety advice. Use only supplied landmark names.
+${multi ? "Follow this exact day order, one entry per day. Allow time for transfers when changing destinations and return home only on the last day. " + schedule.map((p,i) => (i+1) + ". " + p.name).join(", ") : ""}`;
     try {
       const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
         method: "POST", signal: AbortSignal.any([signal, AbortSignal.timeout(30000)]),
@@ -70,10 +91,14 @@ Provide 1–30 days, exactly one string per day, no headings or markdown. Includ
   }
   const entries = draft.itinerary;
   const fromCard = message.startsWith("Create a personalized itinerary for ") && !!trip.days;
-  const length = fromCard ? days : count(explicitDays, 1, 30, count(draft.days, 1, 30, days));
+  const length = fromCard || multi ? days : count(explicitDays, 1, 30, count(draft.days, 1, 30, days));
   const generated = Array.isArray(entries) && entries.length === length &&
     entries.every(line => typeof line === "string" && line.trim() && line.length <= 1500);
-  const itinerary: string[] = generated ? entries.map(line => line.trim()) : itineraryFor(place, days);
+  const itinerary: string[] = generated ? entries.map(line => line.trim()) : multi ? schedule.map((p,i) => [
+    schedule[i-1] !== p ? (i ? "Transfer to " : "Arrive in ") + p.name : "",
+    p.activities[(i - schedule.indexOf(p)) % p.activities.length] || "Explore " + p.name,
+    i === days - 1 ? "Return journey" : "",
+  ].filter(Boolean).join(". ")) : itineraryFor(place, days);
   if (!generated || fromCard) draft = {};
   const originIso = departure?.originIso ?? (typeof draft.originIso === "string" && countryCodes.has(draft.originIso) ? draft.originIso : defaults.originIso);
   const cityName = typeof draft.city === "string" && draft.city.trim() ? draft.city.trim().slice(0, 90) : defaults.city;
@@ -87,12 +112,15 @@ Provide 1–30 days, exactly one string per day, no headings or markdown. Includ
     children: count(explicitChildren, 0, 8, count(draft.children, 0, 8, defaults.children)),
     style: explicitStyle ?? (typeof draft.style === "string" && styles.includes(draft.style) ? draft.style : defaults.style),
   };
-  const estimate = tripBudget(place, country, { isoA2: inputs.originIso, continent }, inputs);
+  const origin = { isoA2: inputs.originIso, continent };
+  const dayDestinations = multi ? schedule.map(p => p.id) : undefined;
+  const estimate = (dayDestinations && routeBudget(dayDestinations, origin, inputs)) ?? tripBudget(place, country, origin, inputs);
   const plan: PlanDetails = {
-    ...inputs, destinationId: place.id, destination: place.name, country: country.name,
+    ...inputs, dayDestinations, destinationId: place.id, destination: names,
+    country: multi ? [...new Set(route.map(p => getCountry(p.countryId)?.name))].join(", ") : country.name,
     currency: trip.currency || "NGN", checkedItems: [], estimatedTotal: Math.round(estimate.total),
   };
-  const answer = [`**${place.name} · ${inputs.days} ${inputs.days === 1 ? "day" : "days"}**`,
-    ...itinerary.map((entry, i) => `**Day ${i + 1}**\n${entry}`)].join("\n\n");
+  const answer = [`**${names} · ${inputs.days} ${inputs.days === 1 ? "day" : "days"}**`,
+    ...itinerary.map((entry, i) => `**Day ${i + 1}**${multi ? " · " + schedule[i].name : ""}\n${entry}`)].join("\n\n");
   return { plan, answer, mode: generated ? "ai" as const : "curated" as const };
 }

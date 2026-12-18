@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { getCountry, getDestination } from "../../data";
+import { routeBudget } from "../../route-budget";
 import {
   Dropdown,
   type DropdownOption,
@@ -133,6 +134,7 @@ export default function DestinationPage() {
   const [nightlyOverride, setNightly] = useState("");
   const [transportOverride, setTransport] = useState("");
   const [edits, setEdits] = useState<string[]>([]);
+  const [dayDestinations, setDayDestinations] = useState<string[]>();
   const [startDate, setStartDate] = useState("");
   const [checkedItems, setCheckedItems] = useState<string[]>([]);
   const [originalPlan, setOriginalPlan] = useState<SavedPlan>();
@@ -224,11 +226,12 @@ export default function DestinationPage() {
         if (entry !== defaults[i]) customDays[i] = entry;
       });
       setEdits(customDays);
+      setDayDestinations(plan.dayDestinations);
       setTitle(title);
       setNightly(nightlyOverride);
       setTransport(transportOverride);
       setOriginalPlan(plan);
-      setSavedPlanKey(JSON.stringify({ originIso, city, startDate, days, adults, children, style, currency, checkedItems, title, transportOverride, nightlyOverride, itinerary }));
+      setSavedPlanKey(JSON.stringify({ originIso, city, startDate, days, adults, children, style, currency, checkedItems, title, transportOverride, nightlyOverride, itinerary, dayDestinations: plan.dayDestinations }));
       if (new URLSearchParams(window.location.search).get("assistant") !== "1") setPlannerOpen(true);
     });
     return () => window.cancelAnimationFrame(frame);
@@ -369,8 +372,10 @@ export default function DestinationPage() {
       };
     }
 
-    return tripBudget(destination, country, selectedOrigin, { city, days, adults, children, style, startDate, transportOverride, nightlyOverride });
+    const inputs = { city, days, adults, children, style, startDate, transportOverride, nightlyOverride };
+    return (dayDestinations && routeBudget(dayDestinations, selectedOrigin, inputs)) ?? tripBudget(destination, country, selectedOrigin, inputs);
   }, [
+    dayDestinations,
     adults,
     children,
     country,
@@ -434,7 +439,10 @@ export default function DestinationPage() {
   };
 
   const itinerary = itineraryFor(destination, days, edits);
-  const planInputs = { originIso, city, startDate, days, adults, children, style, currency, checkedItems, title, transportOverride, nightlyOverride, itinerary };
+  const planInputs = { originIso, city, startDate, days, adults, children, style, currency, checkedItems, title, transportOverride, nightlyOverride, itinerary, dayDestinations };
+  const routeName = originalPlan?.destination ?? destination.name;
+  const stops = [...new Set(dayDestinations)].flatMap(id => getDestination(id) ?? []);
+  const routeCountries = [...new Set(stops.map(stop => stop.countryId))].flatMap(id => getCountry(id) ?? []);
   const mapQuery = encodeURIComponent([destination.name, destination.region, country.name].join(", "));
   const validationError = planError(planInputs);
   const planKey = JSON.stringify(planInputs);
@@ -456,8 +464,8 @@ export default function DestinationPage() {
     try {
       const plan = await saveVisitPlan({
         destinationId: destination.id,
-        destination: destination.name,
-        country: country.name,
+        destination: routeName,
+        country: originalPlan?.country ?? country.name,
         ...planInputs,
         estimatedTotal: Math.round(breakdown.total),
       }, originalPlan);
@@ -657,7 +665,7 @@ export default function DestinationPage() {
         }}
       >
         <div className="planner-drawer-topline">
-          <h2 id="visit-plan-title">{editingPlanId ? "Edit Visit Plan" : "Your Visit Plan"} · {destination.name}</h2>
+          <h2 id="visit-plan-title">{editingPlanId ? "Edit Visit Plan" : "Your Visit Plan"} · {routeName}</h2>
           <button
             type="button"
             onClick={() => setPlannerOpen(false)}
@@ -695,7 +703,7 @@ export default function DestinationPage() {
             )}
             <div className="planner-fields">
               <label className="field-wide"><span>Trip name (optional)</span>
-                <input type="text" maxLength={70} placeholder={destination.name} value={title} onChange={event => setTitle(event.target.value)} />
+                <input type="text" maxLength={70} placeholder={routeName} value={title} onChange={event => setTitle(event.target.value)} />
               </label>
               <div className="planner-field field-wide">
                 <span>Starting country</span>
@@ -732,7 +740,26 @@ export default function DestinationPage() {
                   />
                 </span>
               </label>
-              <label>
+              {dayDestinations ? stops.map(stop => {
+                const start = dayDestinations.indexOf(stop.id);
+                const length = dayDestinations.lastIndexOf(stop.id) - start + 1;
+                return <label key={stop.id}>
+                  <span>Days in {stop.name}</span>
+                  <input type="number" min="1" max={30 - days + length} value={length} onChange={event => {
+                    const count = event.target.valueAsNumber;
+                    if (!Number.isInteger(count) || count < 1 || days - length + count > 30) return;
+                    const ids = [...dayDestinations];
+                    const notes = [...itinerary];
+                    const offset = start + Math.min(count, length);
+                    const added = Math.max(0, count - length);
+                    ids.splice(offset, length - count, ...Array(added).fill(stop.id));
+                    notes.splice(offset, length - count, ...Array(added).fill("Free time in " + stop.name));
+                    setDayDestinations(ids);
+                    setEdits(notes);
+                    setDays(ids.length);
+                  }} />
+                </label>;
+              }) : <label>
                 <span>Trip length</span>
                 <span className="number-field">
                   <input
@@ -746,7 +773,7 @@ export default function DestinationPage() {
                   />
                   <small>days</small>
                 </span>
-              </label>
+              </label>}
               <label>
                 <span>Adults</span>
                 <input
@@ -800,7 +827,7 @@ export default function DestinationPage() {
             <details className="trip-quotes">
               <summary>Use your own prices</summary>
               <div className="planner-fields">
-                <label><span>Group return fare (₦)</span>
+                <label><span>{dayDestinations ? "Group fare for all legs" : "Group return fare"} (₦)</span>
                   <input type="number" min="0" step="any" placeholder="Estimate" value={transportOverride} onChange={e => setTransport(e.target.value)} />
                 </label>
                 <label><span>Room per night (₦)</span>
@@ -812,7 +839,7 @@ export default function DestinationPage() {
             <div className="planner-total">
               <span>
                 {city || selectedOrigin?.name || "Your city"} to{" "}
-                {destination.name} · {days} days
+                {routeName} · {days} days
               </span>
               <strong>{formattedTotal}</strong>
               <small>
@@ -823,7 +850,7 @@ export default function DestinationPage() {
             <div className="cost-breakdown">
               <span className="route-cost">
                 <i>
-                  Return travel
+                  {dayDestinations ? "All travel legs" : "Return travel"}
                   <small>
                     {breakdown.transportMode}
                     {breakdown.travelDistanceKm
@@ -874,7 +901,7 @@ export default function DestinationPage() {
                   <>Rate unavailable · showing NGN. <button type="button" onClick={exchange.retry}>Retry</button></>)}
             </p>
             <p className="estimate-note">
-              Return travel uses estimated distances and may use the country centre when local coordinates are unavailable. Check live fares before booking. City coordinates use{" "}
+              {dayDestinations ? "Each travel leg uses half an estimated return fare." : "Return travel uses estimated distances and may use the country centre when local coordinates are unavailable."} Check live fares before booking. City coordinates use{" "}
               <a
                 href="https://www.geonames.org/"
                 target="_blank"
@@ -892,6 +919,8 @@ export default function DestinationPage() {
               <span aria-hidden="true">03</span>
               <h3>Before you book</h3>
             </div>
+            {(routeCountries.length ? routeCountries : [country]).map(country => <div key={country.id}>
+            {dayDestinations && <h4>{country.name}</h4>}
             <div className="readiness-grid">
               <article>
                 <span>Entry & documents</span>
@@ -927,6 +956,7 @@ export default function DestinationPage() {
                 <p>{country.connectivity}</p>
               </article>
             </div>
+            </div>)}
           </section>
 
           <section className="planner-section">
@@ -936,8 +966,8 @@ export default function DestinationPage() {
             </div>
             {itinerary.map((entry, i) => (
               <div className="trip-day" key={i}>
-                <label htmlFor={"day-" + i}>{dayLabel(i, startDate)}</label>
-                <button type="button" disabled={!i} aria-label={`Move day ${i + 1} earlier`} onClick={() => {
+                <label htmlFor={"day-" + i}>{dayLabel(i, startDate)}{dayDestinations && " · " + getDestination(dayDestinations[i])?.name}</label>
+                <button type="button" disabled={!i || dayDestinations?.[i] !== dayDestinations?.[i-1]} aria-label={`Move day ${i + 1} earlier`} onClick={() => {
                   const next = [...edits];
                   next[i - 1] = itinerary[i];
                   next[i] = itinerary[i - 1];

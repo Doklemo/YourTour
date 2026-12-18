@@ -21,6 +21,7 @@ export type PlanInputs = {
 };
 
 export type PlanDetails = PlanInputs & {
+  dayDestinations?: string[];
   destinationId: string;
   destination: string;
   country: string;
@@ -70,7 +71,10 @@ function decodePlan(value: unknown, fallbackId?: string): SavedPlan | null {
   const title = typeof plan.title === "string" ? plan.title : "";
   const transportOverride = typeof plan.transportOverride === "string" ? plan.transportOverride : "";
   const nightlyOverride = typeof plan.nightlyOverride === "string" ? plan.nightlyOverride : "";
-  return { itinerary, title, transportOverride, nightlyOverride, id, destinationId, destination, country, originIso, city, startDate, days, adults, children, style, currency, checkedItems, estimatedTotal, savedAt };
+  const dayDestinations = Array.isArray(plan.dayDestinations) && plan.dayDestinations.length === days &&
+    plan.dayDestinations[0] === destinationId && plan.dayDestinations.every(item => typeof item === "string")
+    ? plan.dayDestinations as string[] : undefined;
+  return { dayDestinations, itinerary, title, transportOverride, nightlyOverride, id, destinationId, destination, country, originIso, city, startDate, days, adults, children, style, currency, checkedItems, estimatedTotal, savedAt };
 }
 
 function decodePlans(current: string | null, legacy: string | null) {

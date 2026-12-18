@@ -80,3 +80,20 @@ test("compare against an active place and exclude departure cities", () => {
   assert.deepEqual(ids("Add Obudu too", [user("Paris vs Kyoto")]), ["paris", "kyoto", "obudu"]);
   check("Travel from Paris to Kyoto", [], "kyoto");
 });
+
+test("multi-stop itineraries keep comparisons and individual choices distinct", () => {
+  const history = [user("Compare Kyoto, Paris and Vancouver Island"), assistant("Three options.")];
+  for (const request of ["Plan all three in six days", "Create one itinerary for them", "Plan Kyoto, Paris and Vancouver Island"]) {
+    const result = conversationIntent(request, history, places);
+    assert.equal(result.itinerary, true);
+    assert.deepEqual(result.comparisonPlaces.map(p => p.name), ["Kyoto", "Paris", "Vancouver Island"]);
+  }
+  check("Compare the three for a 5-day trip", history, undefined);
+  check("Is six days enough for all three?", history, undefined);
+  check("Plan the second one", history, "paris", "plan");
+  const saved = [assistant("**Kyoto → Paris · 5 days** **Day 1** · Kyoto Visit temples.")];
+  const revised = conversationIntent("Make it more relaxed", saved, places);
+  assert.equal(revised.itinerary, true);
+  assert.deepEqual(revised.comparisonPlaces.map(p => p.id), ["kyoto", "paris"]);
+  check("How much does this itinerary cost?", saved, undefined);
+});

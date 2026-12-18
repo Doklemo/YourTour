@@ -306,6 +306,8 @@ for (const width of [390, 1366]) {
     await page.locator("#filter-country").selectOption("japan");
     await page.locator("#filter-sort").selectOption("Lowest daily cost");
     await page.locator(".filter-apply").click();
+    // Kyoto is in the second batch. Reach the end of the first six on mobile.
+    await page.locator(".home-card-grid").getByRole("link").nth(5).scrollIntoViewIfNeeded();
     await page.getByRole("link", { name: "See details for Kyoto" }).click();
     await button("Back to explore").click();
     await page.locator(".clear-active-filters").click();
@@ -397,3 +399,44 @@ for (const width of [390, 1366]) {
     assert(metrics.every(status => status === 204));
   });
 }
+
+test("Save a guide route as one plan and edit a stop without losing the other", async t => {
+  const page = await browser.newPage({ baseURL, viewport: { width: 390, height: 844 }, colorScheme: "dark" });
+  t.after(() => page.close());
+  page.setDefaultTimeout(15000);
+  const plan = {
+    destinationId: "kyoto", destination: "Kyoto → Paris", country: "Japan, France",
+    dayDestinations: ["kyoto", "kyoto", "paris", "paris"], days: 4,
+    itinerary: ["Arrive", "Tea ceremony", "Transfer", "Visit the Louvre"],
+    originIso: "NG", city: "Lagos", adults: 2, children: 0, startDate: "",
+    currency: "NGN", checkedItems: [], style: "Comfort", estimatedTotal: 6500000,
+  };
+  await page.route("**/api/location-assistant", route => route.fulfill({
+    contentType: "application/x-ndjson",
+    body: [ { type: "delta", text: "**Kyoto → Paris · 4 days**" }, { type: "done", mode: "ai", plan } ].map(event => JSON.stringify(event)).join("\n") + "\n",
+  }));
+  const button = name => page.getByRole("button", { name, exact: true });
+  await page.goto("/?assistant=1");
+  await page.fill("#guide-question", "Plan four days in Kyoto and Paris");
+  await button("Send message").click();
+  await button("Save to My Plan").click();
+  await button("View My Plan").click();
+  await page.locator(".home-plan-edit").click();
+  await page.getByLabel("Days in Kyoto").fill("3");
+  await page.locator(".trip-day textarea").nth(2).fill("Garden walk");
+  await page.getByText("Use your own prices").click();
+  await page.getByLabel(/Group fare for all legs/).fill("500000");
+  await button("Save changes").click();
+  await page.locator("dialog[open]").getByRole("button", { name: "Back to My Plan" }).click();
+  await page.locator(".home-plan-edit").waitFor();
+  await page.reload();
+  await page.locator(".trip-preview summary").click();
+  await page.getByText("Garden walk").waitFor();
+  assert.equal(await page.locator(".home-plan-edit").count(), 1);
+  assert.match(await page.locator(".trip-timeline li").last().innerText(), /Day 5 · Paris\s+Visit the Louvre/);
+  const [saved] = await page.evaluate(() => JSON.parse(localStorage.getItem("yourtour-saved-plans")));
+  assert.deepEqual(saved.dayDestinations, ["kyoto", "kyoto", "kyoto", "paris", "paris"]);
+  // One room for three nights in Kyoto and one in Paris, with a single group fare and buffer.
+  const subtotal = 500000 + (190000 * 3 + 275000) * 0.45 + (190000 * 3 + 275000 * 2) * 2 * 0.55;
+  assert.equal(saved.estimatedTotal, Math.round(subtotal * 1.1));
+});

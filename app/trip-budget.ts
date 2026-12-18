@@ -98,7 +98,7 @@ function lodgingConditions(bestTime: string, startDate: string, nights: number) 
 export function tripBudget(destination: Destination, country: Country, selectedOrigin: Pick<OriginCountry, "isoA2" | "continent"> | undefined,
   { city, days, adults, children, style, startDate = "", transportOverride = "", nightlyOverride = "" }: {
     city: string; days: number; adults: number; children: number; style: string; startDate?: string; transportOverride?: string; nightlyOverride?: string;
-  }) {
+  }, onward?: { nights: number; previous?: { latitude: number; longitude: number } }) {
   const selectedCity = selectedOrigin && majorCities[selectedOrigin.isoA2]?.find(item => normalizePlaceName(item.name) === normalizePlaceName(city));
   const travellers = adults + children * 0.65;
   const styleMultiplier: Record<string, number> = {
@@ -124,12 +124,12 @@ export function tripBudget(destination: Destination, country: Country, selectedO
       latitude: country.latitude,
       longitude: country.longitude,
     };
-  const originCoordinate = selectedCity
+  const originCoordinate = onward?.previous ?? (selectedCity
     ? {
         latitude: selectedCity.latitude,
         longitude: selectedCity.longitude,
       }
-    : undefined;
+    : undefined);
   const travelDistanceKm = originCoordinate
     ? Math.round(haversineDistanceKm(originCoordinate, destinationCoordinate))
     : 0;
@@ -191,7 +191,7 @@ export function tripBudget(destination: Destination, country: Country, selectedO
   }
   const rate = destination.dailyCost * (styleMultiplier[style] ?? 1);
   const dailyBase = rate * days * travellers;
-  const nights = Math.max(days - 1, 0);
+  const nights = onward?.nights ?? Math.max(days - 1, 0);
   const rooms = Math.ceil((adults + children) / 2);
   const { seasonalNights, weekendNights } = lodgingConditions(destination.bestTime, startDate, nights);
   const nightly = rate * 0.45;
@@ -210,7 +210,7 @@ export function tripBudget(destination: Destination, country: Country, selectedO
   const buffer = Math.round(subtotal * 0.1);
 
   return {
-    seasonalNights, weekendNights, dateAdjustment,
+    destinationCoordinate, seasonalNights, weekendNights, dateAdjustment,
     transport,
     stay,
     food,

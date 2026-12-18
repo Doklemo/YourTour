@@ -129,6 +129,7 @@ function GuidePlan({ plan, savedId, onSaved }: { plan: PlanDetails; savedId?: st
   }
   return <section className="guide-trip" aria-label={plan.destination + " trip summary"}>
     <strong>₦{plan.estimatedTotal.toLocaleString("en-NG")} estimated total</strong>
+    {plan.dayDestinations && <span>{new Set(plan.dayDestinations).size} stops · {plan.days} days · Includes estimated transfers</span>}
     <span>From {plan.city} · {plan.startDate || "Flexible dates"} · {plan.style}</span>
     <span>{plan.adults} {plan.adults === 1 ? "adult" : "adults"}{plan.children ? ` · ${plan.children} ${plan.children === 1 ? "child" : "children"}` : ""}</span>
     {saved ? <><span role="status">Saved to My Plan</span><button type="button" onClick={() => window.location.assign("/?tab=plans")}>View My Plan</button></> :
@@ -372,7 +373,7 @@ export function TravelAssistant({ open, onBack, destinationId, destinationName, 
     const latest = recent.findLast(item => item.plan || item.shortlist);
     const plan = latest?.plan;
     const previous = plan && (!target || plan.destinationId === target) ? {
-      days: plan.days, adults: plan.adults, children: plan.children, city: plan.city,
+      days: plan.days, dayDestinations: plan.dayDestinations, adults: plan.adults, children: plan.children, city: plan.city,
       originIso: plan.originIso, startDate: plan.startDate, style: plan.style, currency: plan.currency,
     } : latest?.shortlist?.trip;
     void answer({ question, history, destinationId: target, previous: preferences ?? previous });
