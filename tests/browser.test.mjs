@@ -550,3 +550,53 @@ test("Internal navigation and history work without route responses", async t => 
   assert.equal(await page.getByRole("searchbox").inputValue(), "Kyoto");
   assert.deepEqual(requests, []);
 });
+
+test("Mobile globe rotates, zooms and opens countries without desktop textures", async t => {
+  const page = await browser.newPage({
+    baseURL, viewport: { width: 390, height: 844 }, deviceScaleFactor: 3,
+    hasTouch: true, isMobile: true, reducedMotion: "reduce",
+  });
+  t.after(() => page.close());
+  page.setDefaultTimeout(12000);
+  const assets = [];
+  page.on("request", request => {
+    const path = new URL(request.url()).pathname;
+    if (path.startsWith("/globe/")) assets.push(path);
+  });
+  await page.goto("/?view=globe", { waitUntil: "domcontentloaded" });
+  await page.locator(".globe-loader.hidden").waitFor({ state: "attached" });
+  const canvas = page.locator(".mobile-earth");
+  const box = await canvas.boundingBox();
+  assert.ok(await canvas.evaluate(node => node.width <= node.clientWidth * 2));
+  const x = box.x + box.width / 2;
+  const y = box.y + box.height / 2;
+  const radius = box.width * .45;
+  // Project an inland point in Egypt from the initial camera at 12 N, 4 E.
+  await page.touchscreen.tap(x + .39 * radius, y - .278 * radius);
+  await page.getByRole("dialog", { name: "Destinations in Egypt" }).waitFor();
+  await page.getByRole("button", { name: "Close country destinations" }).click();
+  const marker = page.getByRole("button", { name: "Explore Nigeria" });
+  await marker.tap();
+  await page.getByRole("dialog", { name: "Destinations in Nigeria" }).waitFor();
+  await page.getByRole("button", { name: "Close country destinations" }).click();
+  const dev = await page.context().newCDPSession(page);
+  const touch = (type, offsets) => dev.send("Input.dispatchTouchEvent", {
+    type, touchPoints: offsets.map((dx, id) => ({ x: x + dx, y, id })),
+  });
+  const france = page.getByRole("button", { name: "Explore France" });
+  const before = await france.boundingBox();
+  await touch("touchStart", [-35, 35]);
+  await touch("touchMove", [-52, 52]);
+  await touch("touchEnd", []);
+  assert.ok((await france.boundingBox()).y < before.y - 12);
+  const start = await marker.boundingBox();
+  await touch("touchStart", [0]);
+  await touch("touchMove", [-65]);
+  await touch("touchEnd", []);
+  assert.ok((await marker.boundingBox()).x < start.x - 25);
+  assert.equal(await page.locator("dialog[open]").count(), 0);
+  await page.getByRole("button", { name: "Default view" }).click();
+  await page.getByRole("button", { name: "Globe view" }).click();
+  await page.locator(".globe-loader.hidden").waitFor({ state: "attached" });
+  assert.deepEqual(assets.sort(), ["/globe/boundaries.json", "/globe/earth-mobile.webp"]);
+});

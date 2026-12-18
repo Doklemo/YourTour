@@ -6,6 +6,7 @@ import { memo, useEffect, useRef, useState, useSyncExternalStore, type CSSProper
 import { activeFilterChips, defaultFilters, matchesFilters, sortPlaces, SearchFilters } from "./components/SearchFilters";
 import { DestinationStack } from "./components/DestinationStack";
 import ExploreGlobe from "./components/ExploreGlobe";
+import { prepareMobileGlobe } from "./components/globeAssets";
 import { useFavorites } from "./components/useFavorites";
 import { ThemeSwitch } from "./components/ThemeSwitch";
 import { useTravelDefaults } from "./components/TravelDefaults";
@@ -190,6 +191,9 @@ export default function Home() {
   const chips = activeFilterChips(filters);
   const filterCount = chips.length;
   const hasSearch = Boolean(term || filterCount || browseAll);
+  useEffect(() => {
+    if (screen === "explore" && !globe && !assistant.open && !hasSearch) return prepareMobileGlobe();
+  }, [screen, globe, assistant.open, hasSearch]);
   const searching = screen === "explore" && !globe && hasSearch;
   const candidates = searching && term ? places.filter(place => {
     const searchable = [place.name, place.region, countryNames.get(place.countryId), place.eyebrow, ...destinationBadges(place).map(b => b.label),

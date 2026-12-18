@@ -73,3 +73,33 @@
 .country-browser header button { width: 44px; height: 44px; font-size: 24px; }
 .country-browser > button { display: block; width: 100%; min-height: 48px; text-align: left; border-top: 1px solid var(--app-line); }
 .country-browser button:is(:hover, :focus-visible) { background: var(--app-canvas); }
+
+.earth-surface { touch-action: none; user-select: none; }
+.mobile-earth { display: block; width: 100%; aspect-ratio: 1; }
+.map-stage .globe-loader { pointer-events: none; }
+.earth-markers { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.earth-markers button {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  padding: 5px;
+  color: white;
+  background: transparent;
+  font-size: 11px;
+  line-height: 1.15;
+  font-weight: 600;
+  white-space: nowrap;
+  text-shadow: 0 1px 3px #031a29, 0 0 5px #031a29;
+  pointer-events: auto;
+}
+.earth-markers button::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translate(-50%, 50%);
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 0 0 2px #09344680;
+}

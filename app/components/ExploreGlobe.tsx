@@ -1,5 +1,7 @@
 "use client";
 
+import { MobileGlobe, type CountryFeature } from "./MobileGlobe";
+import { loadBorders } from "./globeAssets";
 import Image from "next/image";
 import { AppLink as Link, navigate } from "../navigation";
 import "./ExploreGlobe.css";
@@ -33,19 +35,6 @@ const Globe = dynamic<GlobeWithRefProps>(
   },
 );
 
-type CountryFeature = {
-  properties: {
-    ADMIN: string;
-    ADM0_A3: string;
-    ISO_A2: string;
-    CONTINENT: string;
-  };
-  geometry: {
-    type: string;
-    coordinates: unknown;
-  };
-};
-
 class GlobeErrorBoundary extends Component<{ children: ReactNode; fallback: ReactNode }, { failed: boolean }> {
   state = { failed: false };
 
@@ -78,16 +67,16 @@ export default function ExploreGlobe() {
   >(null);
   const [hoveredIso, setHoveredIso] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
-  const [size, setSize] = useState({ width: 900, height: 760 });
+  const [size, setSize] = useState({ width: 0, height: 0, mobile: false });
   const [ready, setReady] = useState(false);
+
+  const mobileReady = useCallback(() => setReady(true), []);
 
   useEffect(() => {
     let active = true;
-    fetch("/globe/countries.geojson")
-      .then((response) => response.json())
-      .then((data) => {
-        if (!data.features?.length) throw new Error("No country boundaries");
-        if (active) setFeatures(data.features);
+    loadBorders()
+      .then(features => {
+        if (active) setFeatures(features);
       })
       .catch(() => {
         if (active) setBoundaryFailed(true);
@@ -119,9 +108,11 @@ export default function ExploreGlobe() {
     const element = stageRef.current;
     if (!element) return;
 
+    const mobile = window.matchMedia("(max-width: 799px)");
     const updateSize = () => {
       const rect = element.getBoundingClientRect();
       setSize({
+        mobile: mobile.matches,
         width: Math.max(1, Math.round(rect.width)),
         height: Math.max(1, Math.round(rect.height)),
       });
@@ -129,8 +120,12 @@ export default function ExploreGlobe() {
 
     const observer = new ResizeObserver(updateSize);
     observer.observe(element);
+    mobile.addEventListener("change", updateSize);
     updateSize();
-    return () => observer.disconnect();
+    return () => {
+      mobile.removeEventListener("change", updateSize);
+      observer.disconnect();
+    };
   }, []);
 
   const attachGlobe = useCallback((instance: GlobeMethods | null | undefined) => {
@@ -155,7 +150,7 @@ export default function ExploreGlobe() {
     controls.minDistance = 130;
     controls.maxDistance = 420;
     instance.pointOfView({ lat: 12, lng: 4, altitude: 1.8 }, 0);
-  }, [ready]);
+  }, [ready, size.mobile]);
 
   useEffect(() => {
     const instance = globeRef.current;
@@ -170,7 +165,7 @@ export default function ExploreGlobe() {
       },
       950,
     );
-  }, [ready, selectedCountry]);
+  }, [ready, selectedCountry, size.mobile]);
 
   useEffect(() => {
     if (!selectedCountry || !returningDestinationId) return;
@@ -252,7 +247,10 @@ export default function ExploreGlobe() {
               <span />
               Bringing Earth into view
             </div>
-            <Globe
+            {size.mobile ? (
+              <MobileGlobe features={features} labels={featuredCountries} selected={selectedCountry} boundaryFailed={boundaryFailed}
+                select={selectCountry} open={openCountry} onReady={mobileReady} />
+            ) : size.width > 0 && <Globe
               ref={attachGlobe}
               width={size.width}
               height={size.height}
@@ -346,7 +344,7 @@ export default function ExploreGlobe() {
                   countriesByIso.has(pointerObject.data.properties.ADM0_A3)
                 );
               }}
-            />
+            />}
           </GlobeErrorBoundary>
         </div>
         {ready && (
