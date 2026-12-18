@@ -512,3 +512,41 @@ test("IP defaults and shared trip links work across separate devices", async t =
   await button(recipient, "Save this visit plan").click();
   await recipient.locator(".location-plan-return").waitFor();
 });
+
+test("Internal navigation and history work without route responses", async t => {
+  const page = await browser.newPage({ baseURL, viewport: { width: 390, height: 844 } });
+  t.after(() => page.close());
+  page.setDefaultTimeout(8000);
+  const requests = [];
+  await page.route("**/*", route => {
+    const request = route.request();
+    const url = new URL(request.url());
+    if (url.origin === baseURL && (request.headers().rsc || url.searchParams.has("_rsc") ||
+        (request.isNavigationRequest() && request.frame() === page.mainFrame() && url.pathname !== "/"))) {
+      requests.push(url.pathname);
+      return route.abort();
+    }
+    return route.continue();
+  });
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  const front = page.locator('[data-position="front"] a');
+  await front.waitFor();
+  await page.waitForFunction(() => document.querySelector('[data-position="front"] a')?.getAttribute("href")?.includes("returnTo"));
+  await front.click();
+  await page.locator("#location-name").waitFor();
+  await page.goBack();
+  await front.waitFor();
+  await page.goForward();
+  await page.locator("#location-name").waitFor();
+  await page.locator(".location-back").click();
+  await front.waitFor();
+  await page.getByRole("button", { name: "My Plan", exact: true }).click();
+  await page.getByRole("heading", { name: "My Plan", exact: true }).waitFor();
+  await page.getByRole("button", { name: "Explore", exact: true }).click();
+  await page.getByRole("searchbox").fill("Kyoto");
+  await page.getByRole("link", { name: "See details for Kyoto" }).click();
+  await page.locator("#location-name").waitFor();
+  await page.locator(".location-back").click();
+  assert.equal(await page.getByRole("searchbox").inputValue(), "Kyoto");
+  assert.deepEqual(requests, []);
+});

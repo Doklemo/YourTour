@@ -1,5 +1,5 @@
 import { memo, type ReactNode } from "react";
-import Link from "next/link";
+import { AppLink as Link } from "../navigation";
 import { destinations } from "../data";
 import { marked, type MarkedToken, type Token, type Tokens } from "marked";
 
@@ -26,7 +26,7 @@ function destinationText(text: string, query?: string) {
   return text.replace(/[\u00a0\u202f]/g, " ").split(destinationPattern).map((part, index) => {
     if (index % 2 === 0) return part;
     const id = aliases.get(part.toLowerCase());
-    return id ? <Link key={index} href={`/destinations/${id}?${query}`} prefetch={false}>{part}</Link> : part;
+    return id ? <Link key={index} href={`/destinations/${id}?${query}`}>{part}</Link> : part;
   });
 }
 

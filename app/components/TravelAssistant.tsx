@@ -2,8 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import Image from "next/image";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { AppLink as Link, navigate } from "../navigation";
 import { assistantStreamType, responseLines, type AssistantEvent, type ChatTurn, type TripContext, type Shortlist } from "../assistant-protocol";
 import { useTravelDefaults } from "./TravelDefaults";
 import { useFavorites } from "./useFavorites";
@@ -95,7 +94,7 @@ function Recommendations({ answer, question, shortlist, query, destinationId, fa
         </div>
         <div className="guide-place-body">
           <small>{getCountry(d.countryId)?.name} · {estimate && days ? days + (days === 1 ? " day" : " days") : d.duration}</small>
-          <h3><Link href={href} prefetch={false}>{d.name}</Link></h3>
+          <h3><Link href={href}>{d.name}</Link></h3>
           <p>Est. <strong>{money(estimate?.total ?? d.dailyCost)}</strong> {estimate ? "group total" : "/ person / day"}</p>
           {same ? <button className="guide-details" type="button" onClick={onBack}>See details</button> :
             <Link className="guide-details" href={href} aria-label={`See details for ${d.name}`}>See details</Link>}
@@ -112,14 +111,6 @@ function Recommendations({ answer, question, shortlist, query, destinationId, fa
 }
 
 function GuidePlan({ plan, savedId, onSaved }: { plan: PlanDetails; savedId?: string; onSaved: (id: string) => void }) {
-  const router = useRouter();
-  function viewPlans() {
-    if (window.location.pathname !== "/") return router.push("/?tab=plans");
-    window.history.pushState(null, "", "/?tab=plans");
-    window.dispatchEvent(new Event("yourtour-location"));
-    window.dispatchEvent(new Event("yourtour-assistant-view"));
-    window.scrollTo({ top: 0, behavior: "instant" });
-  }
   const { money } = useTravelDefaults();
   const { plans } = useSavedPlans();
   const saved = savedId && plans.some(item => item.id === savedId);
@@ -144,7 +135,7 @@ function GuidePlan({ plan, savedId, onSaved }: { plan: PlanDetails; savedId?: st
     {plan.dayDestinations && <span>{new Set(plan.dayDestinations).size} stops · {plan.days} days · Includes estimated transfers</span>}
     <span>From {plan.city} · {plan.startDate || "Flexible dates"} · {plan.style}</span>
     <span>{plan.adults} {plan.adults === 1 ? "adult" : "adults"}{plan.children ? ` · ${plan.children} ${plan.children === 1 ? "child" : "children"}` : ""}</span>
-    {saved ? <><span role="status">Saved to My Plan</span><button type="button" onClick={viewPlans}>View My Plan</button></> :
+    {saved ? <><span role="status">Saved to My Plan</span><button type="button" onClick={() => navigate("/?tab=plans")}>View My Plan</button></> :
       <button type="button" disabled={saving || !!issue} onClick={save}>{saving ? "Saving…" : "Save to My Plan"}</button>}
     {(error || issue) && <span role="alert">{error || issue}</span>}
   </section>;
@@ -195,7 +186,6 @@ export function TravelAssistant({ open, onBack, destinationId, destinationName, 
   tripContext?: TripContext;
   onPlan?: (days?: number) => void;
 }) {
-  const router = useRouter();
   const backButton = useRef<HTMLButtonElement>(null);
   const contextButton = useRef<HTMLButtonElement>(null);
   const contextSelect = useRef<HTMLSelectElement>(null);
@@ -203,6 +193,7 @@ export function TravelAssistant({ open, onBack, destinationId, destinationName, 
   const transcript = useRef<HTMLDivElement>(null);
   const request = useRef<AbortController | null>(null);
   const speech = useRef<SpeechInput | null>(null);
+  const loadedScope = useRef<string | null>(null);
   const nextId = useRef(0);
   const stickToBottom = useRef(true);
   const [messages, setMessages] = useState<Message[]>([]);
@@ -263,7 +254,9 @@ export function TravelAssistant({ open, onBack, destinationId, destinationName, 
   }
 
   useEffect(() => {
+    if (!open || loadedScope.current === scope) return;
     const frame = window.requestAnimationFrame(() => {
+      loadedScope.current = scope;
       try {
         if (!request.current) loadChat(restoreChat(scope));
       } catch {
@@ -271,7 +264,7 @@ export function TravelAssistant({ open, onBack, destinationId, destinationName, 
       }
     });
     return () => window.cancelAnimationFrame(frame);
-  }, [scope]);
+  }, [scope, open]);
 
   useEffect(() => {
     if (!activeChat || !messages.length || busy || messages === savedMessages.current) return;
@@ -407,7 +400,7 @@ export function TravelAssistant({ open, onBack, destinationId, destinationName, 
       setStorageIssue("Chat history is unavailable in this browser.");
     }
     if (chat && chat.scope !== scope) {
-      router.push(chat.scope === "home" ? "/?assistant=1" : `/destinations/${encodeURIComponent(chat.scope)}?assistant=1`);
+      navigate(chat.scope === "home" ? "/?assistant=1" : `/destinations/${encodeURIComponent(chat.scope)}?assistant=1`);
       return;
     }
     stop();
@@ -464,6 +457,7 @@ export function TravelAssistant({ open, onBack, destinationId, destinationName, 
     }
   }
 
+  if (!open) return null;
   const topic = destinationName || destinations.find(item => item.id === selectedDestination)?.name;
   const prompts = topic
     ? [
@@ -475,7 +469,7 @@ export function TravelAssistant({ open, onBack, destinationId, destinationName, 
     : photoPrompts;
 
   return (
-    <section className="travel-guide" hidden={!open} aria-labelledby="guide-heading">
+    <section className="travel-guide" aria-labelledby="guide-heading">
       <div className="guide-layout wrap">
         <header className="guide-topbar">
           <div className="guide-topbar-brand">

@@ -2,17 +2,8 @@
 
 import { useCallback, useEffect, useRef, useSyncExternalStore, type RefObject } from "react";
 
-const changeEvent = "yourtour-assistant-view";
+import { navigate, subscribeToLocation } from "../navigation";
 const historyKey = "yourtourAssistantPage";
-
-function subscribe(callback: () => void) {
-  window.addEventListener("popstate", callback);
-  window.addEventListener(changeEvent, callback);
-  return () => {
-    window.removeEventListener("popstate", callback);
-    window.removeEventListener(changeEvent, callback);
-  };
-}
 
 function isAssistantPage() {
   return new URLSearchParams(window.location.search).get("assistant") === "1";
@@ -21,7 +12,7 @@ function isAssistantPage() {
 const serverSnapshot = () => false;
 
 export function useAssistantPage(launchRef: RefObject<HTMLButtonElement | null>) {
-  const open = useSyncExternalStore(subscribe, isAssistantPage, serverSnapshot);
+  const open = useSyncExternalStore(subscribeToLocation, isAssistantPage, serverSnapshot);
   const previousScroll = useRef<number | null>(null);
 
   useEffect(() => {
@@ -40,8 +31,7 @@ export function useAssistantPage(launchRef: RefObject<HTMLButtonElement | null>)
     previousScroll.current = window.scrollY;
     const url = new URL(window.location.href);
     url.searchParams.set("assistant", "1");
-    window.history.pushState({ [historyKey]: true }, "", url);
-    window.dispatchEvent(new Event(changeEvent));
+    navigate(url.href, { state: { [historyKey]: true } });
   }
 
   const back = useCallback(() => {
@@ -52,8 +42,7 @@ export function useAssistantPage(launchRef: RefObject<HTMLButtonElement | null>)
     previousScroll.current = 0;
     const url = new URL(window.location.href);
     url.searchParams.delete("assistant");
-    window.history.replaceState(null, "", url);
-    window.dispatchEvent(new Event(changeEvent));
+    navigate(url.href, { replace: true });
   }, []);
 
   return { open, show, back };

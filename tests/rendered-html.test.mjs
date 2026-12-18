@@ -98,10 +98,10 @@ test("server-renders the destination discovery home", async () => {
 
 test("keeps the product responsive and the starter preview removed", async () => {
   const [page, globePage, destinationPage, css, locationCss] = await Promise.all([
-    readFile(new URL("../app/page.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../app/Home.tsx", import.meta.url), "utf8"),
     readFile(new URL("../app/components/ExploreGlobe.tsx", import.meta.url), "utf8"),
     readFile(
-      new URL("../app/destinations/[slug]/page.tsx", import.meta.url),
+      new URL("../app/destinations/[slug]/Destination.tsx", import.meta.url),
       "utf8",
     ),
     readFile(new URL("../app/globals.css", import.meta.url), "utf8"),

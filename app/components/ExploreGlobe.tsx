@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import { AppLink as Link, navigate } from "../navigation";
 import "./ExploreGlobe.css";
 import dynamic from "next/dynamic";
 import {
@@ -193,7 +193,7 @@ export default function ExploreGlobe() {
     setReturningDestinationId(null);
     const params = new URLSearchParams(returnSearch);
     params.set("country", country.id);
-    window.history.replaceState(null, "", "/?" + params);
+    navigate("/?" + params, { replace: true });
   }, [returnSearch]);
 
   const selectCountry = useCallback((feature: CountryFeature) => {
@@ -212,7 +212,7 @@ export default function ExploreGlobe() {
     setReturningDestinationId(null);
     const params = new URLSearchParams(returnSearch);
     params.set("view", "globe");
-    window.history.replaceState(null, "", "/?" + params);
+    navigate("/?" + params, { replace: true });
     const instance = globeRef.current;
     if (instance) {
       instance.pointOfView({ altitude: 1.8 }, 700);
@@ -389,7 +389,7 @@ export default function ExploreGlobe() {
         <h3>Destinations <span>{selectedCountry.destinations.length}</span></h3>
         <div key={selectedCountry.id} className="map-places">
           {selectedCountry.destinations.map(place => <Link key={place.id} className="map-place"
-            href={`/destinations/${place.id}?from=${selectedCountry.id}&back=${encodeURIComponent(returnSearch)}`} prefetch={false} data-destination={place.id}
+            href={`/destinations/${place.id}?from=${selectedCountry.id}&back=${encodeURIComponent(returnSearch)}`} data-destination={place.id}
             aria-current={place.id === returningDestinationId ? "true" : undefined}>
             <Image src={place.image} width={60} height={56} loading="lazy" unoptimized alt="" />
             <span><strong>{place.name}</strong><small>{place.duration}</small>
