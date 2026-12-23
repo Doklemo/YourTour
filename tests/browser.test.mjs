@@ -78,7 +78,7 @@ test("Guide formats streamed and restored headings, lists and prices", async t =
   t.after(() => page.close());
   const parts = [
     "## Krabi tips\n\n- **Pack** water\n- Bring sunscreen\n\n### Route\n\n3. Beach",
-    "\n   - Swim\n   - Rest\n4. Market\n\n| Item | THB | NGN |\n|---|---|---|\n| **Total** | 100 | 4,500 |",
+    "\n   - Swim\n   - Rest\n4. Market\n\n| Item | THB | NGN |\n|---|---|---|\n| Stops | **Roma**<br>Condesa<br/>Centro<BR />Polanco | CDMX |\n| **Total** | 100 | 4,500 |",
     "\n\n**Krabi · 1 day**\n\n**Day 1**\n• Take a walk",
   ];
   await page.route("**/api/location-assistant", route => route.fulfill({
@@ -104,6 +104,10 @@ test("Guide formats streamed and restored headings, lists and prices", async t =
     assert.equal(await answer.locator("ol").getAttribute("start"), "3");
     assert.equal(await answer.locator("ol > li").count(), 2);
     assert.equal(await answer.locator("ol ul li").count(), 2);
+    assert.equal(await answer.locator("td div br").count(), 3);
+    assert.doesNotMatch(await answer.locator("table").innerText(), /<br/i);
+    assert.equal(await page.locator('a[href*="/destinations/rome?"]').count(), 0);
+    assert.equal(await answer.getByRole("link", { name: "CDMX" }).count(), 1);
     assert.equal(await answer.locator(".guide-table-total td").count(), 2);
     assert.equal(await answer.locator("td > span").first().isVisible(), width === 390);
     assert.ok(await answer.evaluate(el => el.scrollWidth <= el.clientWidth + 1));
@@ -154,7 +158,7 @@ test("Destination names open details and return to the original guide chat", asy
   const page = await browser.newPage({ baseURL, viewport: { width: 390, height: 844 } });
   t.after(() => page.close());
   page.setDefaultTimeout(12000);
-  const text = "## **Kyoto**\n- Vancouver Island or Vancouver\n- Montréal and Montreal\n- Parisian food\n- Jozi, CDMX and the Eternal City\n\n| Destination | Days |\n|---|---|\n| Paris | 3 |";
+  const text = "## **Kyoto**\n- Vancouver Island or Vancouver\n- Montréal and Montreal\n- Parisian food\n- Roma, Italy\n- Jozi, CDMX and the Eternal City\n\n| Destination | Days |\n|---|---|\n| Paris | 3 |";
   await page.route("**/api/location-assistant", route => route.fulfill({
     contentType: "application/x-ndjson",
     body: JSON.stringify({ type: "delta", text }) + '\n{"type":"done","mode":"ai"}\n',
@@ -165,7 +169,7 @@ test("Destination names open details and return to the original guide chat", asy
   await page.locator(".guide-message-tools").waitFor();
   const answer = page.locator(".guide-answer");
   const ids = await answer.locator("a").evaluateAll(links => links.map(link => new URL(link.href).pathname.split("/").pop()));
-  assert.deepEqual(ids, ["kyoto", "vancouver-island", "vancouver", "montreal", "montreal", "johannesburg-soweto", "mexico-city", "rome", "paris"]);
+  assert.deepEqual(ids, ["kyoto", "vancouver-island", "vancouver", "montreal", "montreal", "rome", "johannesburg-soweto", "mexico-city", "rome", "paris"]);
   await answer.getByRole("link", { name: "CDMX" }).click();
   await page.waitForURL("**/destinations/mexico-city?**");
   await page.locator(".location-back").click();

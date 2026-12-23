@@ -1,3 +1,4 @@
+import { allowGuideAlias } from "../../guide-aliases.mjs";
 import type { ChatTurn } from "../../assistant-protocol";
 import type { Destination } from "../../data";
 
@@ -8,7 +9,7 @@ function normalize(text: string) {
 }
 
 // Match the longest name at each position, while retaining the traveller's order.
-const matchers = new WeakMap<Destination[], (text: string) => Destination[]>();
+const matchers = new WeakMap<Destination[], (text: string, context?: string) => Destination[]>();
 
 function matcher(places: Destination[]) {
   const cached = matchers.get(places);
@@ -20,12 +21,14 @@ function matcher(places: Destination[]) {
     }
   }
   const pattern = new RegExp(" (?:" + [...aliases.keys()].sort((a, b) => b.length - a.length).join("|") + ")(?= )", "g");
-  const find = (text: string) => {
+  const find = (text: string, context = "") => {
     const value = normalize(text);
     const result = new Set<Destination>();
     for (const match of value.matchAll(pattern)) {
       if (value.slice(0, match.index).endsWith(" from")) continue;
-      const place = aliases.get(match[0].trim());
+      const name = match[0].trim();
+      if (!allowGuideAlias(name, text, context)) continue;
+      const place = aliases.get(name);
       if (place) result.add(place);
     }
     return [...result];
@@ -48,8 +51,16 @@ export function conversationIntent(message: string, history: ChatTurn[], places:
   let comparing = false;
   let options: Destination[] = [];
   let hasPlan = false;
+  function currentMentions(text: string) {
+    const context = topic?.id ?? options.map(place => place.id).join(" ");
+    const names = mentioned(text, context);
+    if (!names.length && /\broma\b/i.test(text) && !allowGuideAlias("roma", text, context)) {
+      return options.filter(place => place.id === "mexico-city" && !topic);
+    }
+    return names;
+  }
   function resolve(text: string) {
-    const names = mentioned(text);
+    const names = currentMentions(text);
     const choice = options[ordinal(text)];
     if (names.length > 1) return names;
     if (choice) return [choice];
@@ -102,7 +113,7 @@ export function conversationIntent(message: string, history: ChatTurn[], places:
     }
   }
   const targets = resolve(message);
-  const named = mentioned(message)[0] ?? options[ordinal(message)];
+  const named = currentMentions(message)[0] ?? options[ordinal(message)];
   const destination = targets.length === 1 ? targets[0] : undefined;
   const previousSearch = history.at(-1)?.role === "assistant" && history.at(-1)?.content.startsWith("Trip search");
   const explicitPlan = /\bitinerar(?:y|ies)\b|\bday.by.day\b/i.test(message);

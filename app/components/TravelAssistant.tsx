@@ -26,6 +26,10 @@ function detailsQuery(message: Message, destinationId?: string) {
   return params.toString();
 }
 
+function guideContext(question?: Message, destinationId?: string) {
+  return [question?.content, question?.contextId, destinationId].join(" ");
+}
+
 function Recommendations({ answer, question, shortlist, query, destinationId, favorites, toggleFavorite, onPlan, onBack, create, busy }: {
   query: string;
   shortlist?: Shortlist;
@@ -44,10 +48,10 @@ function Recommendations({ answer, question, shortlist, query, destinationId, fa
   const [edges, setEdges] = useState({ previous: false, next: false });
   const matches = useMemo(() => {
     if (shortlist) return shortlist.picks.flatMap(pick => destinations.filter(place => place.id === pick.id));
-    const found = responseDestinations(answer);
+    const found = responseDestinations(answer, guideContext(question, destinationId));
     if (found.length) return found.slice(0, 5);
     return destinations.filter(place => place.id === (destinationId ?? question?.contextId));
-  }, [answer, destinationId, question?.contextId, shortlist]);
+  }, [answer, destinationId, question, shortlist]);
   useEffect(() => {
     const row = strip.current;
     if (!row || matches.length < 2) return;
@@ -562,7 +566,7 @@ export function TravelAssistant({ open, onBack, destinationId, destinationName, 
                 <li key={message.id} className={`guide-message guide-${message.role}`}>
                   {message.role === "assistant" && <span className="guide-avatar" aria-label="YourTour" />}
                   <div className="guide-message-content">
-                    {message.role === "assistant" ? <Answer content={message.content} query={detailsQuery(message, destinationId)} /> : <p>{message.content}</p>}
+                    {message.role === "assistant" ? <Answer context={guideContext(messages[index - 1], destinationId)} content={message.content} query={detailsQuery(message, destinationId)} /> : <p>{message.content}</p>}
                     {message.role === "assistant" && message.mode && !message.plan &&
                       <Recommendations answer={message.content} query={detailsQuery(message, destinationId)} shortlist={message.shortlist} question={messages[index - 1]} destinationId={destinationId}
                         favorites={favorites} toggleFavorite={toggleFavorite} onPlan={onPlan} onBack={onBack} busy={busy}

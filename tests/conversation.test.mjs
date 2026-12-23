@@ -140,3 +140,12 @@ test("aliases preserve comparison order, follow-ups and departure cities", () =>
   check("Tell me about the city of light", [], "paris");
   check("What about captions and hobbies?", kyoto, "kyoto");
 });
+
+test("Roma in Mexico City stays local while Roma in Italy resolves to Rome", () => {
+  const history = [user("Explore CDMX"), assistant("Try Roma and Condesa.")];
+  check("Where should I eat in Roma?", [user("Compare CDMX and Paris"), assistant("CDMX and Paris")], "mexico-city");
+  check("Where should I eat in Roma?", history, "mexico-city");
+  check("Tell me about Roma Norte in Mexico City", [], "mexico-city");
+  check("Plan a trip to Roma, Italy", history, "rome", "plan");
+  check("Tell me about Roma and the Colosseum", [], "rome");
+});
