@@ -1,6 +1,7 @@
 import catalogue from "./catalogue.json";
 
 export type Destination = {
+  aliases?: string[];
   id: string;
   countryId: string;
   name: string;

@@ -310,6 +310,7 @@ export async function POST(request: Request) {
 
   const curatedContext = comparison.length ? [
     "Destinations in reference order: " + JSON.stringify(comparison),
+    "When comparing an existing itinerary with another trip, use the existing plan as the baseline. Compare separate trips of the same length and group size unless asked otherwise. Use the supplied activities for each place, even if earlier answers lacked that information.",
     "Daily estimates are per person excluding travel to the destination.",
     "Traveller preferences: " + JSON.stringify({ city: trip?.city, startDate: trip?.startDate, days: trip?.days,
       adults: trip?.adults, children: trip?.children, style: trip?.style, currency: trip?.currency }),

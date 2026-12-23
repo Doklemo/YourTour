@@ -15,7 +15,7 @@ function matcher(places: Destination[]) {
   if (cached) return cached;
   const aliases = new Map<string, Destination>();
   for (const place of places) {
-    for (const alias of [place.name, place.id, ...place.name.split(" & "), ...(place.id === "amazon-manaus" ? ["Manaus"] : [])]) {
+    for (const alias of [place.name, place.id, ...place.name.split(" & "), ...place.aliases ?? [], ...(place.id === "amazon-manaus" ? ["Manaus"] : [])]) {
       aliases.set(normalize(alias).trim(), place);
     }
   }
@@ -40,6 +40,8 @@ function ordinal(text: string) {
   return word[2] ? Number(word[2]) - 1 : ["first", "second", "third", "fourth", "fifth"].indexOf(word[1].toLowerCase());
 }
 
+const compareTrips = /\b(?:compar(?:e[ds]?|ing|ison)|versus|vs|better than|cheaper than|more expensive than|stack(?:s)? up against|how about .+ too)\b/i;
+
 export function conversationIntent(message: string, history: ChatTurn[], places: Destination[], selected?: Destination) {
   const mentioned = matcher(places);
   let topic = selected;
@@ -57,7 +59,7 @@ export function conversationIntent(message: string, history: ChatTurn[], places:
         return [...new Set([...options, other])];
       }
       if (topic && topic !== other && (hasPlan && /\b(?:add|include)\b/i.test(text) ||
-        /\b(?:compare|versus|vs|compared|better than|cheaper than|how about .+ too)\b/i.test(text))) {
+        compareTrips.test(text))) {
         return [topic, other];
       }
       return names;
@@ -120,7 +122,7 @@ export function conversationIntent(message: string, history: ChatTurn[], places:
   const revision = hasPlan && (destination === topic || targets.length > 1) &&
     /^(?:please |can you |could you )?(?:make|change|adjust|replace|add|remove|swap|revise|update|shorten|extend)\b/i.test(message);
   const multiPlan = targets.length > 1 && !discovery &&
-    !/\b(?:compare|comparison|versus|vs|which|cheaper|better)\b/i.test(message) &&
+    !compareTrips.test(message) && !/\b(?:which|cheaper|better)\b/i.test(message) &&
     !/^(?:why|how much|what does|tell me|explain|is|are|do|does|what is)\b/i.test(message) &&
     (revision || explicitPlan || /\b(?:plan|schedule|combine|visit both|multi[- ]city|multi[- ]destination|road trip|split|build .*trip|create .*trip)\b/i.test(message)
       || /\b(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten)[ -]days?\b/i.test(message));

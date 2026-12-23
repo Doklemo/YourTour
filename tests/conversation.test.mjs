@@ -97,3 +97,25 @@ test("multi-stop itineraries keep comparisons and individual choices distinct", 
   assert.deepEqual(revised.comparisonPlaces.map(p => p.id), ["kyoto", "paris"]);
   check("How much does this itinerary cost?", saved, undefined);
 });
+
+test("compare a Paris plan with Rio and keep alternatives separate", () => {
+  const history = [user("Plan five days in Paris"), assistant("**Paris · 5 days**\n**Day 1** Louvre")];
+  const paris = places.find(p => p.id === "paris");
+  for (const request of [
+    "Compare it with another trip to Rio",
+    "Compare it with a trip to Rio in Brazil",
+    "How does my itinerary stack up against 5 days in Rio de Janeiro?",
+    "How about comparing this plan with Rio?",
+    "Rio vs Paris vs Rio de Janeiro",
+  ]) {
+    const intent = conversationIntent(request, history, places, paris);
+    assert.deepEqual(intent.comparisonPlaces.map(p => p.id).sort(), ["paris", "rio-de-janeiro"]);
+    assert.equal(intent.itinerary, false);
+    assert.equal(intent.discovery, false);
+  }
+  const compared = [...history, user("Compare it with Rio"), assistant("Paris and Rio de Janeiro")];
+  check("Plan the second one", compared, "rio-de-janeiro", "plan");
+  check("What attractions are in Rio?", compared, "rio-de-janeiro");
+  check("Fly from Rio to Paris", [], "paris");
+  check("Tell me about the historic period", history, "paris");
+});

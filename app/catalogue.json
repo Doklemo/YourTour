@@ -2218,6 +2218,7 @@
       {
         "id": "rio-de-janeiro",
         "name": "Rio de Janeiro",
+        "aliases": ["Rio"],
         "region": "Rio de Janeiro State",
         "eyebrow": "Ocean metropolis",
         "description": "Mountain viewpoints, long beaches and neighbourhoods shaped by music and movement.",
