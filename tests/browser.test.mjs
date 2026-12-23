@@ -154,7 +154,7 @@ test("Destination names open details and return to the original guide chat", asy
   const page = await browser.newPage({ baseURL, viewport: { width: 390, height: 844 } });
   t.after(() => page.close());
   page.setDefaultTimeout(12000);
-  const text = "## **Kyoto**\n- Vancouver Island or Vancouver\n- Montréal and Montreal\n- Parisian food\n\n| Destination | Days |\n|---|---|\n| Paris | 3 |";
+  const text = "## **Kyoto**\n- Vancouver Island or Vancouver\n- Montréal and Montreal\n- Parisian food\n- Jozi, CDMX and the Eternal City\n\n| Destination | Days |\n|---|---|\n| Paris | 3 |";
   await page.route("**/api/location-assistant", route => route.fulfill({
     contentType: "application/x-ndjson",
     body: JSON.stringify({ type: "delta", text }) + '\n{"type":"done","mode":"ai"}\n',
@@ -165,9 +165,9 @@ test("Destination names open details and return to the original guide chat", asy
   await page.locator(".guide-message-tools").waitFor();
   const answer = page.locator(".guide-answer");
   const ids = await answer.locator("a").evaluateAll(links => links.map(link => new URL(link.href).pathname.split("/").pop()));
-  assert.deepEqual(ids, ["kyoto", "vancouver-island", "vancouver", "montreal", "montreal", "paris"]);
-  await answer.getByRole("link", { name: "Kyoto" }).click();
-  await page.waitForURL("**/destinations/kyoto?**");
+  assert.deepEqual(ids, ["kyoto", "vancouver-island", "vancouver", "montreal", "montreal", "johannesburg-soweto", "mexico-city", "rome", "paris"]);
+  await answer.getByRole("link", { name: "CDMX" }).click();
+  await page.waitForURL("**/destinations/mexico-city?**");
   await page.locator(".location-back").click();
   await answer.getByRole("link", { name: "Kyoto" }).waitFor();
   assert.equal(new URL(page.url()).searchParams.get("tab"), "plans");

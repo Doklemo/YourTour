@@ -15,7 +15,7 @@ function matcher(places: Destination[]) {
   if (cached) return cached;
   const aliases = new Map<string, Destination>();
   for (const place of places) {
-    for (const alias of [place.name, place.id, ...place.name.split(" & "), ...place.aliases ?? [], ...(place.id === "amazon-manaus" ? ["Manaus"] : [])]) {
+    for (const alias of [place.name, place.id, ...place.name.split(" & "), ...place.aliases ?? []]) {
       aliases.set(normalize(alias).trim(), place);
     }
   }

@@ -275,7 +275,7 @@ export async function POST(request: Request) {
   const country = destination ? getCountry(destination.countryId) : undefined;
   const trip: TripContext = { ...travelDefaults(request.headers), ...tripContext(body.tripContext) };
   const comparison = comparisonPlaces.map(place => ({
-    name: place.name, country: getCountry(place.countryId)?.name, overview: place.description,
+    name: place.name, aliases: place.aliases, country: getCountry(place.countryId)?.name, overview: place.description,
     bestTime: place.bestTime, duration: place.duration, activities: place.activities,
     estimatedDailyNGN: place.dailyCost,
   }));
@@ -316,6 +316,7 @@ export async function POST(request: Request) {
       adults: trip?.adults, children: trip?.children, style: trip?.style, currency: trip?.currency }),
   ].join("\n") : destination && country ? [
     `Destination: ${destination.name}, ${destination.region}, ${country.name}`,
+    ...(destination.aliases ? ["Also known as: " + destination.aliases.join(", ")] : []),
     `Overview: ${destination.description}`,
     `Best time: ${destination.bestTime}`,
     `Suggested stay: ${destination.duration}`,

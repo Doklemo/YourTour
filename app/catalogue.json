@@ -18,6 +18,7 @@
       {
         "id": "obudu",
         "name": "Obudu",
+        "aliases": ["Obudu Mountain Resort", "Obudu Cattle Ranch"],
         "region": "Cross River",
         "eyebrow": "Mountain escape",
         "description": "Cool highland air, rolling green ridges and long mornings above the clouds.",
@@ -52,6 +53,7 @@
       {
         "id": "lekki",
         "name": "Lekki Conservation",
+        "aliases": ["LCC", "Lekki Conservation Centre", "Lekki Conservation Center"],
         "region": "Lagos",
         "eyebrow": "Urban nature",
         "description": "A canopy-level walk through wetlands, woodland and quiet pockets of wild Lagos.",
@@ -69,6 +71,7 @@
       {
         "id": "yankari",
         "name": "Yankari Reserve",
+        "aliases": ["Yankari Game Reserve", "Yankari National Park"],
         "region": "Bauchi",
         "eyebrow": "Wildlife & warm springs",
         "description": "Savanna game drives, elephant country and a clear natural spring made for slow afternoons.",
@@ -86,6 +89,7 @@
       {
         "id": "calabar",
         "name": "Calabar",
+        "aliases": ["Canaan City"],
         "region": "Cross River",
         "eyebrow": "City discovery",
         "description": "Carnival energy, museums and a gateway to rainforest communities.",
@@ -105,6 +109,7 @@
       {
         "id": "gurara-falls",
         "name": "Gurara Falls",
+        "aliases": ["Gurara Waterfalls"],
         "region": "Niger State",
         "eyebrow": "Nature immersion",
         "description": "A powerful seasonal waterfall framed by granite and woodland.",
@@ -162,6 +167,7 @@
       {
         "id": "gashaka-gumti",
         "name": "Gashaka-Gumti",
+        "aliases": ["Gashaka Gumti National Park"],
         "region": "Taraba & Adamawa",
         "eyebrow": "Wildlife encounter",
         "description": "Remote highlands, rivers and Nigeria’s largest national park landscape.",
@@ -181,6 +187,7 @@
       {
         "id": "idane-hills",
         "name": "Idanre Hills",
+        "aliases": ["Idanre", "Oke Idanre"],
         "region": "Ondo State",
         "eyebrow": "Highland adventure",
         "description": "Ancient hillside settlements, stone paths and sweeping forest views.",
@@ -218,6 +225,7 @@
       {
         "id": "amalfi",
         "name": "Amalfi Coast",
+        "aliases": ["Costiera Amalfitana"],
         "region": "Campania",
         "eyebrow": "Coastal escape",
         "description": "Cliffside villages, quiet coves and slow Mediterranean evenings.",
@@ -235,6 +243,7 @@
       {
         "id": "dolomites",
         "name": "The Dolomites",
+        "aliases": ["Dolomiti", "Italian Dolomites"],
         "region": "Northern Italy",
         "eyebrow": "Alpine adventure",
         "description": "Sculpted peaks, mirror lakes and trails that open into impossible views.",
@@ -252,6 +261,7 @@
       {
         "id": "venice",
         "name": "Venice",
+        "aliases": ["Venezia", "City of Canals"],
         "region": "Veneto",
         "eyebrow": "City of water",
         "description": "A maze of canals, hidden courtyards and luminous evenings on the lagoon.",
@@ -269,6 +279,7 @@
       {
         "id": "rome",
         "name": "Rome",
+        "aliases": ["Roma", "Eternal City"],
         "region": "Lazio",
         "eyebrow": "Ancient capital",
         "description": "Layered history, neighbourhood trattorias and monumental streets built for wandering.",
@@ -286,6 +297,7 @@
       {
         "id": "florence",
         "name": "Florence",
+        "aliases": ["Firenze"],
         "region": "Tuscany",
         "eyebrow": "Living heritage",
         "description": "Renaissance art, artisan streets and walkable historic quarters.",
@@ -305,6 +317,7 @@
       {
         "id": "lake-como",
         "name": "Lake Como",
+        "aliases": ["Lago di Como"],
         "region": "Lombardy",
         "eyebrow": "Nature immersion",
         "description": "Mountain-backed water, elegant villages and slow ferry journeys.",
@@ -343,6 +356,7 @@
       {
         "id": "sicily",
         "name": "Sicily",
+        "aliases": ["Sicilia"],
         "region": "Sicily",
         "eyebrow": "Island escape",
         "description": "Layered cities, volcanic landscapes, beaches and exceptional regional food.",
@@ -362,6 +376,7 @@
       {
         "id": "tuscany",
         "name": "Rural Tuscany",
+        "aliases": ["Toscana"],
         "region": "Tuscany",
         "eyebrow": "Nature immersion",
         "description": "Hill towns, cypress roads and vineyard landscapes made for slow travel.",
@@ -381,6 +396,7 @@
       {
         "id": "matera",
         "name": "Matera",
+        "aliases": ["Sassi di Matera"],
         "region": "Basilicata",
         "eyebrow": "Living heritage",
         "description": "Cave dwellings and stone lanes carved into a dramatic ravine.",
@@ -435,6 +451,7 @@
       {
         "id": "fuji",
         "name": "Fuji Five Lakes",
+        "aliases": ["Mt Fuji", "Mount Fuji", "Fujisan", "Mt. Fuji"],
         "region": "Yamanashi",
         "eyebrow": "Nature & stillness",
         "description": "Lake reflections, forest paths and an iconic mountain changing with the light.",
@@ -452,6 +469,7 @@
       {
         "id": "tokyo",
         "name": "Tokyo After Dark",
+        "aliases": ["Tokyo City", "TYO", "Tokyo Metropolis"],
         "region": "Tokyo",
         "eyebrow": "Electric city",
         "description": "Immersive art, tiny listening bars and neighbourhoods that never repeat.",
@@ -505,6 +523,7 @@
       {
         "id": "hiroshima-miyajima",
         "name": "Hiroshima & Miyajima",
+        "aliases": ["Itsukushima"],
         "region": "Chūgoku",
         "eyebrow": "Living heritage",
         "description": "Peace history paired with an island shrine and mountain views.",
@@ -562,6 +581,7 @@
       {
         "id": "nikko",
         "name": "Nikkō",
+        "aliases": ["Nikko National Park"],
         "region": "Tochigi",
         "eyebrow": "Living heritage",
         "description": "Forest shrines, mountain lakes and waterfalls north of Tokyo.",
@@ -618,6 +638,7 @@
       {
         "id": "paris",
         "name": "Paris",
+        "aliases": ["City of Light", "City of Lights", "City of Love"],
         "region": "Île-de-France",
         "eyebrow": "Art & city life",
         "description": "Museum mornings, river evenings and neighbourhoods that reward unhurried exploration.",
@@ -652,6 +673,7 @@
       {
         "id": "mont-saint-michel",
         "name": "Mont-Saint-Michel",
+        "aliases": ["Mont Saint Michel", "Mont St Michel"],
         "region": "Normandy",
         "eyebrow": "Tidal landmark",
         "description": "A medieval abbey rising above vast tidal flats on the Normandy coast.",
@@ -669,6 +691,7 @@
       {
         "id": "annecy",
         "name": "Annecy",
+        "aliases": ["Lake Annecy"],
         "region": "French Alps",
         "eyebrow": "Lake & mountain",
         "description": "Clear alpine water, cycling paths and a compact old town beneath mountain ridges.",
@@ -686,6 +709,7 @@
       {
         "id": "french-riviera",
         "name": "French Riviera",
+        "aliases": ["Côte d'Azur", "Côte d’Azur", "Cote d Azur"],
         "region": "Provence-Alpes-Côte d’Azur",
         "eyebrow": "Coastal escape",
         "description": "Mediterranean towns, coastal paths and art-filled hill villages.",
@@ -705,6 +729,7 @@
       {
         "id": "loire-valley",
         "name": "Loire Valley",
+        "aliases": ["Val de Loire"],
         "region": "Centre-Val de Loire",
         "eyebrow": "Living heritage",
         "description": "River landscapes, grand châteaux and bicycle-friendly countryside.",
@@ -724,6 +749,7 @@
       {
         "id": "normandy",
         "name": "Normandy",
+        "aliases": ["Normandie"],
         "region": "Northern France",
         "eyebrow": "Coastal escape",
         "description": "Clifftop coast, medieval towns and deeply significant modern history.",
@@ -781,6 +807,7 @@
       {
         "id": "corsica",
         "name": "Corsica",
+        "aliases": ["Corse"],
         "region": "Mediterranean",
         "eyebrow": "Island escape",
         "description": "Mountain trails, hidden coves and distinctive island culture.",
@@ -818,6 +845,7 @@
       {
         "id": "maasai-mara",
         "name": "Maasai Mara",
+        "aliases": ["Masai Mara", "The Mara"],
         "region": "Rift Valley",
         "eyebrow": "Classic safari",
         "description": "Big skies, open grasslands and exceptional wildlife viewing with experienced guides.",
@@ -835,6 +863,7 @@
       {
         "id": "diani",
         "name": "Diani Beach",
+        "aliases": ["Diani Kenya"],
         "region": "Kwale Coast",
         "eyebrow": "Indian Ocean",
         "description": "White sand, warm water and reef adventures on Kenya’s relaxed southern coast.",
@@ -852,6 +881,7 @@
       {
         "id": "nairobi",
         "name": "Nairobi",
+        "aliases": ["NBO", "Green City in the Sun"],
         "region": "Nairobi County",
         "eyebrow": "Gateway city",
         "description": "Wildlife encounters, contemporary culture and one of Africa’s most energetic food scenes.",
@@ -886,6 +916,7 @@
       {
         "id": "hells-gate",
         "name": "Hell’s Gate",
+        "aliases": ["Hell's Gate", "Hells Gate National Park"],
         "region": "Nakuru County",
         "eyebrow": "Nature immersion",
         "description": "A dramatic Rift Valley park made for cycling, hiking and geothermal scenery.",
@@ -962,6 +993,7 @@
       {
         "id": "mount-kenya",
         "name": "Mount Kenya",
+        "aliases": ["Mt Kenya"],
         "region": "Central Kenya",
         "eyebrow": "Highland adventure",
         "description": "Alpine valleys, high-altitude trails and equatorial mountain scenery.",
@@ -1018,6 +1050,7 @@
       {
         "id": "cape-town",
         "name": "Cape Town",
+        "aliases": ["CPT", "Mother City", "Kaapstad"],
         "region": "Western Cape",
         "eyebrow": "Mountain & coast",
         "description": "A design-forward coastal city framed by Table Mountain and Atlantic light.",
@@ -1035,6 +1068,7 @@
       {
         "id": "kruger",
         "name": "Kruger",
+        "aliases": ["KNP", "Kruger National Park"],
         "region": "Mpumalanga & Limpopo",
         "eyebrow": "Self-drive safari",
         "description": "A vast reserve with flexible safari styles, rich wildlife and excellent road access.",
@@ -1069,6 +1103,7 @@
       {
         "id": "drakensberg",
         "name": "Drakensberg",
+        "aliases": ["uKhahlamba"],
         "region": "KwaZulu-Natal",
         "eyebrow": "Mountain wilderness",
         "description": "High escarpments, rock art and memorable day hikes through changing mountain weather.",
@@ -1086,6 +1121,7 @@
       {
         "id": "johannesburg-soweto",
         "name": "Johannesburg & Soweto",
+        "aliases": ["Joburg", "Jo'burg", "Jo’burg", "Jozi", "JNB", "Jo burg"],
         "region": "Gauteng",
         "eyebrow": "City discovery",
         "description": "Contemporary culture and essential stories of South Africa’s modern history.",
@@ -1105,6 +1141,7 @@
       {
         "id": "isimangaliso",
         "name": "iSimangaliso Wetland Park",
+        "aliases": ["Greater St Lucia Wetland Park"],
         "region": "KwaZulu-Natal",
         "eyebrow": "Wildlife encounter",
         "description": "Lakes, dunes, beaches and wildlife within a remarkable coastal ecosystem.",
@@ -1124,6 +1161,7 @@
       {
         "id": "stellenbosch",
         "name": "Stellenbosch",
+        "aliases": ["Stellies"],
         "region": "Western Cape",
         "eyebrow": "Living heritage",
         "description": "Cape Dutch streets, mountain scenery and responsible wine estates.",
@@ -1143,6 +1181,7 @@
       {
         "id": "durban",
         "name": "Durban",
+        "aliases": ["Durbs", "eThekwini"],
         "region": "KwaZulu-Natal",
         "eyebrow": "Coastal escape",
         "description": "Warm beaches, Indian Ocean energy and a distinctive food culture.",
@@ -1162,6 +1201,7 @@
       {
         "id": "blyde-river-canyon",
         "name": "Blyde River Canyon",
+        "aliases": ["Motlatse Canyon"],
         "region": "Mpumalanga",
         "eyebrow": "Nature immersion",
         "description": "A vast green canyon with panoramic drives and waterfall walks.",
@@ -1181,6 +1221,7 @@
       {
         "id": "addo",
         "name": "Addo Elephant Park",
+        "aliases": ["Addo Elephant National Park"],
         "region": "Eastern Cape",
         "eyebrow": "Wildlife encounter",
         "description": "Elephant-rich bushland and accessible self-drive wildlife viewing.",
@@ -1218,6 +1259,7 @@
       {
         "id": "dubai",
         "name": "Dubai",
+        "aliases": ["DXB", "City of Gold"],
         "region": "Dubai Emirate",
         "eyebrow": "Future city",
         "description": "Skyline experiences, desert mornings and a remarkably international food culture.",
@@ -1235,6 +1277,7 @@
       {
         "id": "abu-dhabi",
         "name": "Abu Dhabi",
+        "aliases": ["AUH"],
         "region": "Abu Dhabi Emirate",
         "eyebrow": "Culture & coast",
         "description": "Major cultural institutions, calm waterfronts and monumental modern architecture.",
@@ -1252,6 +1295,7 @@
       {
         "id": "ras-al-khaimah",
         "name": "Ras Al Khaimah",
+        "aliases": ["RAK", "Ras al Khaima"],
         "region": "Northern Emirates",
         "eyebrow": "Mountain adventure",
         "description": "Rugged peaks, desert camps and quieter beaches within reach of Dubai.",
@@ -1269,6 +1313,7 @@
       {
         "id": "al-ain",
         "name": "Al Ain",
+        "aliases": ["Al-Ain"],
         "region": "Abu Dhabi Emirate",
         "eyebrow": "Oasis heritage",
         "description": "Palm-shaded oases, archaeological sites and mountain views near the Oman border.",
@@ -1305,6 +1350,7 @@
       {
         "id": "sharjah",
         "name": "Sharjah",
+        "aliases": ["SHJ"],
         "region": "Sharjah",
         "eyebrow": "Living heritage",
         "description": "Museums, restored heritage quarters and a strong arts scene.",
@@ -1324,6 +1370,7 @@
       {
         "id": "umm-al-quwain",
         "name": "Umm Al Quwain",
+        "aliases": ["UAQ", "Umm al Quwain City"],
         "region": "Umm Al Quwain",
         "eyebrow": "Coastal escape",
         "description": "Mangroves, quiet islands and a gentler side of the northern Emirates.",
@@ -1343,6 +1390,7 @@
       {
         "id": "fujairah",
         "name": "Fujairah",
+        "aliases": ["Al Fujairah"],
         "region": "Fujairah",
         "eyebrow": "Coastal escape",
         "description": "East-coast beaches, mountain scenery and historic forts.",
@@ -1362,6 +1410,7 @@
       {
         "id": "liwa-oasis",
         "name": "Liwa Oasis",
+        "aliases": ["Liwa"],
         "region": "Abu Dhabi",
         "eyebrow": "Desert journey",
         "description": "Vast dunes and oasis settlements on the edge of the Empty Quarter.",
@@ -1418,6 +1467,7 @@
       {
         "id": "santorini",
         "name": "Santorini",
+        "aliases": ["Thira", "Thera"],
         "region": "Cyclades",
         "eyebrow": "Volcanic island",
         "description": "Cliffside villages, caldera walks and Aegean evenings shaped by extraordinary light.",
@@ -1435,6 +1485,7 @@
       {
         "id": "athens",
         "name": "Athens",
+        "aliases": ["Athina"],
         "region": "Attica",
         "eyebrow": "Ancient city",
         "description": "Classical landmarks, creative neighbourhoods and food culture beneath the Acropolis.",
@@ -1469,6 +1520,7 @@
       {
         "id": "crete",
         "name": "Crete",
+        "aliases": ["Kriti"],
         "region": "Southern Aegean",
         "eyebrow": "Island journey",
         "description": "Minoan history, mountain villages and beaches that reward a slower road trip.",
@@ -1505,6 +1557,7 @@
       {
         "id": "rhodes",
         "name": "Rhodes",
+        "aliases": ["Rodos"],
         "region": "Dodecanese",
         "eyebrow": "Island escape",
         "description": "A fortified medieval city surrounded by beaches and ancient sites.",
@@ -1524,6 +1577,7 @@
       {
         "id": "corfu",
         "name": "Corfu",
+        "aliases": ["Kerkyra"],
         "region": "Ionian Islands",
         "eyebrow": "Island escape",
         "description": "Venetian architecture, green hills and coves along the Ionian Sea.",
@@ -1581,6 +1635,7 @@
       {
         "id": "zagori",
         "name": "Zagori",
+        "aliases": ["Zagorochoria"],
         "region": "Epirus",
         "eyebrow": "Nature immersion",
         "description": "Stone villages, arched bridges and trails around Vikos Gorge.",
@@ -1618,6 +1673,7 @@
       {
         "id": "marrakech",
         "name": "Marrakech",
+        "aliases": ["Marrakesh", "Red City"],
         "region": "Marrakech-Safi",
         "eyebrow": "Medina energy",
         "description": "Courtyard riads, fragrant markets and a historic city built around colour and craft.",
@@ -1635,6 +1691,7 @@
       {
         "id": "chefchaouen",
         "name": "Chefchaouen",
+        "aliases": ["Chaouen", "Blue Pearl of Morocco"],
         "region": "Rif Mountains",
         "eyebrow": "Blue mountain town",
         "description": "Blue-washed lanes, mountain air and a compact old town made for quiet wandering.",
@@ -1652,6 +1709,7 @@
       {
         "id": "sahara-merzouga",
         "name": "Merzouga",
+        "aliases": ["Erg Chebbi"],
         "region": "Sahara",
         "eyebrow": "Desert horizon",
         "description": "Sculpted dunes, cold clear nights and a slow desert journey beyond the road.",
@@ -1669,6 +1727,7 @@
       {
         "id": "essaouira",
         "name": "Essaouira",
+        "aliases": ["Mogador"],
         "region": "Atlantic Coast",
         "eyebrow": "Coastal medina",
         "description": "Sea walls, blue fishing boats and a breezy creative city on the Atlantic.",
@@ -1686,6 +1745,7 @@
       {
         "id": "fez",
         "name": "Fez",
+        "aliases": ["Fes"],
         "region": "Fès-Meknès",
         "eyebrow": "Living heritage",
         "description": "A dense historic medina shaped by craft, scholarship and living tradition.",
@@ -1705,6 +1765,7 @@
       {
         "id": "tangier",
         "name": "Tangier",
+        "aliases": ["Tanger", "Tangiers"],
         "region": "Northern Morocco",
         "eyebrow": "Coastal escape",
         "description": "A storied port where Atlantic and Mediterranean influences meet.",
@@ -1724,6 +1785,7 @@
       {
         "id": "agadir-taghazout",
         "name": "Agadir & Taghazout",
+        "aliases": ["Taghazout Bay"],
         "region": "Souss-Massa",
         "eyebrow": "Coastal escape",
         "description": "Long Atlantic beaches, surf culture and access to the Anti-Atlas.",
@@ -1781,6 +1843,7 @@
       {
         "id": "ouarzazate",
         "name": "Ouarzazate & Aït Benhaddou",
+        "aliases": ["Ait Ben Haddou", "Aït Ben Haddou"],
         "region": "Drâa-Tafilalet",
         "eyebrow": "Living heritage",
         "description": "Earthen architecture and cinematic desert routes beyond the Atlas.",
@@ -1818,6 +1881,7 @@
       {
         "id": "bangkok",
         "name": "Bangkok",
+        "aliases": ["BKK", "Krung Thep", "Krung Thep Maha Nakhon"],
         "region": "Central Thailand",
         "eyebrow": "River metropolis",
         "description": "Temple mornings, neighbourhood food and a fast-moving city connected by river and rail.",
@@ -1835,6 +1899,7 @@
       {
         "id": "chiang-mai",
         "name": "Chiang Mai",
+        "aliases": ["CNX", "Chiangmai"],
         "region": "Northern Thailand",
         "eyebrow": "Northern culture",
         "description": "Mountain temples, craft communities and a calmer city framed by green hills.",
@@ -1852,6 +1917,7 @@
       {
         "id": "krabi",
         "name": "Krabi",
+        "aliases": ["KBV"],
         "region": "Andaman Coast",
         "eyebrow": "Limestone coast",
         "description": "Towering karsts, island water and beach bases with easy access to the Andaman Sea.",
@@ -1869,6 +1935,7 @@
       {
         "id": "ayutthaya",
         "name": "Ayutthaya",
+        "aliases": ["Phra Nakhon Si Ayutthaya"],
         "region": "Phra Nakhon Si Ayutthaya",
         "eyebrow": "Historic capital",
         "description": "Temple ruins, river landscapes and the remains of a powerful former capital.",
@@ -1886,6 +1953,7 @@
       {
         "id": "phuket",
         "name": "Phuket",
+        "aliases": ["HKT"],
         "region": "Southern Thailand",
         "eyebrow": "Island escape",
         "description": "Andaman beaches, Sino-Portuguese old-town streets and island day trips.",
@@ -1905,6 +1973,7 @@
       {
         "id": "chiang-rai",
         "name": "Chiang Rai",
+        "aliases": ["Chiangrai"],
         "region": "Northern Thailand",
         "eyebrow": "Living heritage",
         "description": "Contemporary temples, mountain landscapes and northern cultural routes.",
@@ -1962,6 +2031,7 @@
       {
         "id": "koh-samui",
         "name": "Koh Samui",
+        "aliases": ["Ko Samui", "Samui"],
         "region": "Gulf of Thailand",
         "eyebrow": "Island escape",
         "description": "Palm beaches, island temples and access to a marine park.",
@@ -2018,6 +2088,7 @@
       {
         "id": "banff",
         "name": "Banff & Lake Louise",
+        "aliases": ["Banff National Park"],
         "region": "Alberta",
         "eyebrow": "Rocky Mountain",
         "description": "Turquoise lakes, alpine roads and trail systems beneath the Canadian Rockies.",
@@ -2035,6 +2106,7 @@
       {
         "id": "vancouver",
         "name": "Vancouver",
+        "aliases": ["YVR", "Van City", "Vancity"],
         "region": "British Columbia",
         "eyebrow": "Pacific city",
         "description": "Coastal neighbourhoods, mountain access and an exceptional mix of global food cultures.",
@@ -2052,6 +2124,7 @@
       {
         "id": "quebec-city",
         "name": "Québec City",
+        "aliases": ["Ville de Québec"],
         "region": "Québec",
         "eyebrow": "Historic winter city",
         "description": "Fortified streets, French-speaking culture and a dramatic setting above the St Lawrence.",
@@ -2069,6 +2142,7 @@
       {
         "id": "niagara-falls",
         "name": "Niagara Falls",
+        "aliases": ["Niagara"],
         "region": "Ontario",
         "eyebrow": "Water & wine country",
         "description": "Immense waterfalls, river viewpoints and an easy route into Ontario wine country.",
@@ -2086,6 +2160,7 @@
       {
         "id": "montreal",
         "name": "Montréal",
+        "aliases": ["MTL", "YUL"],
         "region": "Québec",
         "eyebrow": "City discovery",
         "description": "Neighbourhood food, festivals, design and a strong bilingual cultural life.",
@@ -2124,6 +2199,7 @@
       {
         "id": "vancouver-island",
         "name": "Vancouver Island",
+        "aliases": ["Vancouver Isle"],
         "region": "British Columbia",
         "eyebrow": "Coastal escape",
         "description": "Rainforests, surf towns and wildlife-rich Pacific coastline.",
@@ -2162,6 +2238,7 @@
       {
         "id": "yukon",
         "name": "The Yukon",
+        "aliases": ["Yukon Territory"],
         "region": "Northern Canada",
         "eyebrow": "Nature immersion",
         "description": "Gold-rush history, vast northern landscapes and aurora seasons.",
@@ -2181,6 +2258,7 @@
       {
         "id": "prince-edward-island",
         "name": "Prince Edward Island",
+        "aliases": ["PEI", "P.E.I."],
         "region": "Atlantic Canada",
         "eyebrow": "Coastal escape",
         "description": "Red-cliff shores, small towns and a gentle island food culture.",
@@ -2218,7 +2296,7 @@
       {
         "id": "rio-de-janeiro",
         "name": "Rio de Janeiro",
-        "aliases": ["Rio"],
+        "aliases": ["Rio", "Cidade Maravilhosa"],
         "region": "Rio de Janeiro State",
         "eyebrow": "Ocean metropolis",
         "description": "Mountain viewpoints, long beaches and neighbourhoods shaped by music and movement.",
@@ -2236,6 +2314,7 @@
       {
         "id": "iguacu-falls",
         "name": "Iguaçu Falls",
+        "aliases": ["Iguazu Falls", "Iguassu Falls", "Cataratas do Iguaçu"],
         "region": "Paraná",
         "eyebrow": "Immense waterfalls",
         "description": "A vast system of waterfalls surrounded by subtropical forest and powerful river mist.",
@@ -2270,6 +2349,7 @@
       {
         "id": "amazon-manaus",
         "name": "Amazon from Manaus",
+        "aliases": ["Manaus", "Amazon Rainforest", "Brazilian Amazon"],
         "region": "Amazonas",
         "eyebrow": "Rainforest journey",
         "description": "Immense rivers, flooded forests and wildlife experiences shaped by expert local guides.",
@@ -2287,6 +2367,7 @@
       {
         "id": "pantanal",
         "name": "The Pantanal",
+        "aliases": ["Pantanal Wetlands"],
         "region": "Mato Grosso do Sul",
         "eyebrow": "Wildlife encounter",
         "description": "Seasonal wetlands offering exceptional wildlife and bird observation.",
@@ -2325,6 +2406,7 @@
       {
         "id": "lencois-maranhenses",
         "name": "Lençóis Maranhenses",
+        "aliases": ["Lencois Maranhenses National Park"],
         "region": "Maranhão",
         "eyebrow": "Nature immersion",
         "description": "White dunes filled seasonally with clear freshwater lagoons.",
@@ -2344,6 +2426,7 @@
       {
         "id": "recife-olinda",
         "name": "Recife & Olinda",
+        "aliases": ["Recife and Olinda"],
         "region": "Pernambuco",
         "eyebrow": "Living heritage",
         "description": "Colonial hills, coastal culture, music and vibrant street traditions.",
@@ -2363,6 +2446,7 @@
       {
         "id": "florianopolis",
         "name": "Florianópolis",
+        "aliases": ["Floripa"],
         "region": "Santa Catarina",
         "eyebrow": "Island escape",
         "description": "Surf beaches, lagoons and relaxed neighbourhoods around a southern island.",
@@ -2419,6 +2503,7 @@
       {
         "id": "barcelona",
         "name": "Barcelona",
+        "aliases": ["BCN", "Barna", "Barca", "Barça"],
         "region": "Catalonia",
         "eyebrow": "Architecture by the sea",
         "description": "Gaudí landmarks, neighbourhood markets and Mediterranean afternoons within one walkable city.",
@@ -2436,6 +2521,7 @@
       {
         "id": "seville",
         "name": "Seville",
+        "aliases": ["Sevilla"],
         "region": "Andalusia",
         "eyebrow": "Courtyards & flamenco",
         "description": "Orange-scented streets, royal architecture and evenings shaped by tapas and performance.",
@@ -2470,6 +2556,7 @@
       {
         "id": "mallorca",
         "name": "Mallorca",
+        "aliases": ["Majorca"],
         "region": "Balearic Islands",
         "eyebrow": "Island coves",
         "description": "Stone villages, clear-water calas and mountain roads beyond the busiest resort strips.",
@@ -2525,6 +2612,7 @@
       {
         "id": "bilbao",
         "name": "Bilbao",
+        "aliases": ["Bilbo"],
         "region": "Basque Country",
         "eyebrow": "City discovery",
         "description": "Bold architecture, riverside renewal and a celebrated Basque food scene.",
@@ -2544,6 +2632,7 @@
       {
         "id": "san-sebastian",
         "name": "San Sebastián",
+        "aliases": ["Donostia"],
         "region": "Basque Country",
         "eyebrow": "Coastal escape",
         "description": "A graceful bay, celebrated food culture and green coastal hills.",
@@ -2563,6 +2652,7 @@
       {
         "id": "canary-islands",
         "name": "Canary Islands",
+        "aliases": ["Canaries", "Islas Canarias"],
         "region": "Atlantic Spain",
         "eyebrow": "Island escape",
         "description": "Volcanic landscapes, varied beaches and year-round outdoor weather.",
@@ -2619,6 +2709,7 @@
       {
         "id": "cairo-giza",
         "name": "Cairo & Giza",
+        "aliases": ["Al Qahira", "Cairo and Giza"],
         "region": "Greater Cairo",
         "eyebrow": "Ancient capital",
         "description": "Pyramids, museums and a vast modern city moving around thousands of years of history.",
@@ -2670,6 +2761,7 @@
       {
         "id": "red-sea-egypt",
         "name": "Red Sea Coast",
+        "aliases": ["Egyptian Red Sea"],
         "region": "Hurghada",
         "eyebrow": "Reef escape",
         "description": "Clear-water diving, desert horizons and easy recovery days after a heritage route.",
@@ -2706,6 +2798,7 @@
       {
         "id": "saqqara-dahshur",
         "name": "Saqqara & Dahshur",
+        "aliases": ["Sakkara", "Dahshour"],
         "region": "Giza Governorate",
         "eyebrow": "Living heritage",
         "description": "Early pyramid landscapes that reveal the evolution of ancient engineering.",
@@ -2744,6 +2837,7 @@
       {
         "id": "siwa-oasis",
         "name": "Siwa Oasis",
+        "aliases": ["Siwa"],
         "region": "Western Desert",
         "eyebrow": "Desert journey",
         "description": "Palm groves, salt lakes and distinctive Amazigh heritage far from the Nile.",
@@ -2763,6 +2857,7 @@
       {
         "id": "fayoum",
         "name": "Fayoum & Wadi El Rayan",
+        "aliases": ["Faiyum", "Fayum", "Wadi El Rayyan"],
         "region": "Fayoum",
         "eyebrow": "Nature immersion",
         "description": "Desert lakes, waterfalls, fossils and pottery villages southwest of Cairo.",
@@ -2819,6 +2914,7 @@
       {
         "id": "bali",
         "name": "Bali",
+        "aliases": ["Island of the Gods"],
         "region": "Bali Province",
         "eyebrow": "Island culture",
         "description": "Temple rituals, rice landscapes, surf coasts and creative towns across one varied island.",
@@ -2836,6 +2932,7 @@
       {
         "id": "komodo",
         "name": "Komodo",
+        "aliases": ["Komodo Island"],
         "region": "East Nusa Tenggara",
         "eyebrow": "Wild islands",
         "description": "Dragon encounters, rugged viewpoints and brilliant water reached from Labuan Bajo.",
@@ -2853,6 +2950,7 @@
       {
         "id": "yogyakarta",
         "name": "Yogyakarta",
+        "aliases": ["Jogja", "Yogya", "Jogjakarta"],
         "region": "Java",
         "eyebrow": "Temple heartland",
         "description": "Royal heritage, creative neighbourhoods and monumental temples surrounded by volcanic country.",
@@ -2925,6 +3023,7 @@
       {
         "id": "tana-toraja",
         "name": "Tana Toraja",
+        "aliases": ["Toraja"],
         "region": "South Sulawesi",
         "eyebrow": "Living heritage",
         "description": "Mountain communities, distinctive architecture and living ceremonial traditions.",
@@ -2963,6 +3062,7 @@
       {
         "id": "gili-islands",
         "name": "Gili Islands",
+        "aliases": ["Gilis", "The Gilis"],
         "region": "West Nusa Tenggara",
         "eyebrow": "Island escape",
         "description": "Small car-free islands with beaches and accessible marine life.",
@@ -2982,6 +3082,7 @@
       {
         "id": "bromo",
         "name": "Mount Bromo",
+        "aliases": ["Mt Bromo", "Gunung Bromo"],
         "region": "East Java",
         "eyebrow": "Highland adventure",
         "description": "A smoking volcanic crater rising from a vast sea of sand.",
@@ -3019,6 +3120,7 @@
       {
         "id": "sydney",
         "name": "Sydney",
+        "aliases": ["SYD", "Harbour City"],
         "region": "New South Wales",
         "eyebrow": "Harbour city",
         "description": "World-known harbour architecture, ocean pools and neighbourhoods connected by ferries.",
@@ -3036,6 +3138,7 @@
       {
         "id": "great-barrier-reef",
         "name": "Great Barrier Reef",
+        "aliases": ["GBR"],
         "region": "Queensland",
         "eyebrow": "Living reef",
         "description": "Coral gardens, tropical islands and marine encounters along an immense natural system.",
@@ -3053,6 +3156,7 @@
       {
         "id": "uluru-kata-tjuta",
         "name": "Uluru & Kata Tjuta",
+        "aliases": ["Ayers Rock", "The Olgas"],
         "region": "Northern Territory",
         "eyebrow": "Ancient Country",
         "description": "Monumental desert forms and living Anangu culture under expansive Red Centre skies.",
@@ -3070,6 +3174,7 @@
       {
         "id": "tasmania",
         "name": "Tasmania",
+        "aliases": ["Tassie"],
         "region": "Tasmania",
         "eyebrow": "Wild island",
         "description": "Rugged coast, cool-climate food and wilderness routes anchored by Hobart and Launceston.",
@@ -3087,6 +3192,7 @@
       {
         "id": "melbourne",
         "name": "Melbourne",
+        "aliases": ["Melbs"],
         "region": "Victoria",
         "eyebrow": "City discovery",
         "description": "Laneway culture, design, sport and an excellent regional food gateway.",
@@ -3125,6 +3231,7 @@
       {
         "id": "daintree",
         "name": "Daintree Rainforest",
+        "aliases": ["Daintree"],
         "region": "Queensland",
         "eyebrow": "Nature immersion",
         "description": "Ancient tropical forest meeting the coral-fringed coast of far north Queensland.",
@@ -3163,6 +3270,7 @@
       {
         "id": "great-ocean-road",
         "name": "Great Ocean Road",
+        "aliases": ["Great Ocean Rd"],
         "region": "Victoria",
         "eyebrow": "Coastal escape",
         "description": "Clifftop roads, surf towns and rainforest along Victoria’s coast.",
@@ -3219,6 +3327,7 @@
       {
         "id": "mexico-city",
         "name": "Mexico City",
+        "aliases": ["CDMX", "Mexico D.F.", "Ciudad de México"],
         "region": "CDMX",
         "eyebrow": "Cultural capital",
         "description": "Museum-rich neighbourhoods, layered history and one of the world’s most exciting food scenes.",
@@ -3270,6 +3379,7 @@
       {
         "id": "copper-canyon",
         "name": "Copper Canyon",
+        "aliases": ["Barrancas del Cobre"],
         "region": "Chihuahua",
         "eyebrow": "Rail adventure",
         "description": "Immense canyon country, mountain communities and a remarkable railway journey through the north.",
@@ -3287,6 +3397,7 @@
       {
         "id": "chichen-itza",
         "name": "Chichén Itzá",
+        "aliases": ["Chichen Itza Mexico"],
         "region": "Yucatán",
         "eyebrow": "Living heritage",
         "description": "A monumental Maya city surrounded by cenotes and Yucatecan towns.",
@@ -3325,6 +3436,7 @@
       {
         "id": "puerto-vallarta",
         "name": "Puerto Vallarta",
+        "aliases": ["PVR", "Vallarta"],
         "region": "Jalisco",
         "eyebrow": "Coastal escape",
         "description": "Pacific beaches, mountain-backed bays and an active old town.",
@@ -3382,6 +3494,7 @@
       {
         "id": "baja-california",
         "name": "Baja California Sur",
+        "aliases": ["Baja Sur"],
         "region": "Baja California Sur",
         "eyebrow": "Coastal escape",
         "description": "Desert-meets-sea scenery, whale seasons and long coastal roads.",
@@ -3419,6 +3532,7 @@
       {
         "id": "lisbon",
         "name": "Lisbon",
+        "aliases": ["Lisboa"],
         "region": "Lisbon",
         "eyebrow": "Hillside capital",
         "description": "Tiled streets, river light, neighbourhood cafés and viewpoints above the Tagus.",
@@ -3436,6 +3550,7 @@
       {
         "id": "porto",
         "name": "Porto",
+        "aliases": ["Oporto"],
         "region": "Northern Portugal",
         "eyebrow": "Riverside character",
         "description": "Steep lanes, blue-tiled halls and golden evenings beside the Douro.",
@@ -3470,6 +3585,7 @@
       {
         "id": "algarve",
         "name": "The Algarve",
+        "aliases": ["Algarve Coast"],
         "region": "Southern Portugal",
         "eyebrow": "Atlantic coast",
         "description": "Honey-coloured cliffs, sea caves and quieter fishing towns beyond the resorts.",
@@ -3506,6 +3622,7 @@
       {
         "id": "azores",
         "name": "The Azores",
+        "aliases": ["Açores"],
         "region": "Atlantic Ocean",
         "eyebrow": "Island escape",
         "description": "Volcanic lakes, whale-rich water and green island trails.",
@@ -3544,6 +3661,7 @@
       {
         "id": "evora",
         "name": "Évora",
+        "aliases": ["Evora Portugal"],
         "region": "Alentejo",
         "eyebrow": "Living heritage",
         "description": "Roman remains and whitewashed streets in the Alentejo interior.",
@@ -3563,6 +3681,7 @@
       {
         "id": "douro-valley",
         "name": "Douro Valley",
+        "aliases": ["Douro Wine Valley"],
         "region": "Northern Portugal",
         "eyebrow": "Nature immersion",
         "description": "Terraced river landscapes linked by scenic rail, road and boat.",
@@ -3582,6 +3701,7 @@
       {
         "id": "peneda-geres",
         "name": "Peneda-Gerês",
+        "aliases": ["Peneda Geres National Park"],
         "region": "Northern Portugal",
         "eyebrow": "Highland adventure",
         "description": "Portugal’s mountain national park of granite villages and forest trails.",
@@ -3619,6 +3739,7 @@
       {
         "id": "istanbul",
         "name": "Istanbul",
+        "aliases": ["Constantinople"],
         "region": "Marmara",
         "eyebrow": "Two-continent city",
         "description": "Domes, ferries, bazaars and neighbourhood life across Europe and Asia.",
@@ -3636,6 +3757,7 @@
       {
         "id": "cappadocia",
         "name": "Cappadocia",
+        "aliases": ["Kapadokya"],
         "region": "Central Anatolia",
         "eyebrow": "Surreal landscape",
         "description": "Rock-cut valleys, cave settlements and sunrise skies filled with balloons.",
@@ -3653,6 +3775,7 @@
       {
         "id": "ephesus",
         "name": "Ephesus",
+        "aliases": ["Efes"],
         "region": "İzmir Province",
         "eyebrow": "Classical world",
         "description": "Monumental streets and remarkably preserved ruins near the Aegean coast.",
@@ -3687,6 +3810,7 @@
       {
         "id": "pamukkale",
         "name": "Pamukkale",
+        "aliases": ["Cotton Castle"],
         "region": "Denizli",
         "eyebrow": "Nature immersion",
         "description": "White mineral terraces beside the ruins of ancient Hierapolis.",
@@ -3725,6 +3849,7 @@
       {
         "id": "black-sea-turkiye",
         "name": "Black Sea Highlands",
+        "aliases": ["Turkish Black Sea"],
         "region": "Northeastern Türkiye",
         "eyebrow": "Highland adventure",
         "description": "Green plateaus, tea country and misty mountain villages.",
@@ -3782,6 +3907,7 @@
       {
         "id": "gallipoli",
         "name": "Gallipoli",
+        "aliases": ["Gelibolu"],
         "region": "Çanakkale",
         "eyebrow": "Living heritage",
         "description": "A solemn peninsula of battlefields, memorials and Aegean landscapes.",
@@ -3836,6 +3962,7 @@
       {
         "id": "zanzibar",
         "name": "Zanzibar",
+        "aliases": ["Unguja", "Zanzibar Island"],
         "region": "Zanzibar Archipelago",
         "eyebrow": "Indian Ocean",
         "description": "Coral beaches, spice history and the layered lanes of Stone Town.",
@@ -3853,6 +3980,7 @@
       {
         "id": "kilimanjaro",
         "name": "Mount Kilimanjaro",
+        "aliases": ["Kili", "Mt Kilimanjaro", "Mt. Kilimanjaro"],
         "region": "Kilimanjaro",
         "eyebrow": "High-altitude trek",
         "description": "A multi-day ascent through rainforest, alpine desert and glacial summit terrain.",
@@ -3870,6 +3998,7 @@
       {
         "id": "ngorongoro",
         "name": "Ngorongoro",
+        "aliases": ["Ngorongoro Crater"],
         "region": "Arusha Region",
         "eyebrow": "Crater wilderness",
         "description": "A vast volcanic caldera sheltering dense wildlife and sweeping highland views.",
@@ -3944,6 +4073,7 @@
       {
         "id": "nyerere",
         "name": "Nyerere National Park",
+        "aliases": ["Nyerere NP"],
         "region": "Southern Tanzania",
         "eyebrow": "Wildlife encounter",
         "description": "Vast southern wilderness offering boat, vehicle and walking safaris.",
@@ -4019,6 +4149,7 @@
       {
         "id": "seoul",
         "name": "Seoul",
+        "aliases": ["Seoul Special City"],
         "region": "Seoul",
         "eyebrow": "Future meets tradition",
         "description": "Royal palaces, design districts, mountain trails and food streets that run late.",
@@ -4036,6 +4167,7 @@
       {
         "id": "busan",
         "name": "Busan",
+        "aliases": ["Pusan"],
         "region": "Busan",
         "eyebrow": "Coastal city",
         "description": "Beaches, hillside neighbourhoods, seafood markets and temples above the sea.",
@@ -4053,6 +4185,7 @@
       {
         "id": "jeju",
         "name": "Jeju Island",
+        "aliases": ["Jeju-do", "Jejudo"],
         "region": "Jeju",
         "eyebrow": "Volcanic island",
         "description": "Lava coastlines, waterfalls, forest paths and Korea’s highest mountain.",
@@ -4070,6 +4203,7 @@
       {
         "id": "gyeongju",
         "name": "Gyeongju",
+        "aliases": ["Kyongju"],
         "region": "North Gyeongsang",
         "eyebrow": "Ancient capital",
         "description": "Royal tombs, temple landscapes and centuries of Silla history.",
@@ -4106,6 +4240,7 @@
       {
         "id": "seoraksan",
         "name": "Seoraksan",
+        "aliases": ["Mount Seorak", "Mt Seorak"],
         "region": "Gangwon",
         "eyebrow": "Highland adventure",
         "description": "Granite peaks, forest trails and vivid autumn scenery.",
@@ -4163,6 +4298,7 @@
       {
         "id": "gangneung",
         "name": "Gangneung",
+        "aliases": ["Kangnung"],
         "region": "Gangwon",
         "eyebrow": "Coastal escape",
         "description": "East-coast beaches, coffee culture and nearby cultural estates.",
@@ -4219,6 +4355,7 @@
       {
         "id": "auckland",
         "name": "Auckland",
+        "aliases": ["AKL", "City of Sails", "Tāmaki Makaurau"],
         "region": "North Island",
         "eyebrow": "Harbour gateway",
         "description": "Volcanic viewpoints, island vineyards and a city shaped by two harbours.",
@@ -4253,6 +4390,7 @@
       {
         "id": "queenstown",
         "name": "Queenstown",
+        "aliases": ["ZQN"],
         "region": "Otago",
         "eyebrow": "Alpine energy",
         "description": "A lakeside mountain base for scenic roads, hikes and carefully chosen adventures.",
@@ -4270,6 +4408,7 @@
       {
         "id": "milford-sound",
         "name": "Milford Sound",
+        "aliases": ["Piopiotahi"],
         "region": "Fiordland",
         "eyebrow": "Fiord wilderness",
         "description": "Rain-fed waterfalls, sheer mountain walls and dark water deep in Fiordland.",
@@ -4287,6 +4426,7 @@
       {
         "id": "wellington",
         "name": "Wellington",
+        "aliases": ["Welly", "WLG"],
         "region": "North Island",
         "eyebrow": "City discovery",
         "description": "A compact harbour capital rich in museums, food and creative culture.",
@@ -4306,6 +4446,7 @@
       {
         "id": "christchurch",
         "name": "Christchurch",
+        "aliases": ["Chch", "CHC"],
         "region": "South Island",
         "eyebrow": "City discovery",
         "description": "A renewed garden city and gateway to Canterbury’s alpine landscapes.",
@@ -4382,6 +4523,7 @@
       {
         "id": "waitomo",
         "name": "Waitomo",
+        "aliases": ["Waitomo Caves"],
         "region": "Waikato",
         "eyebrow": "Nature immersion",
         "description": "Limestone cave systems illuminated by remarkable glowworm colonies.",

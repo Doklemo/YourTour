@@ -6,7 +6,6 @@ import { marked, type MarkedToken, type Token, type Tokens } from "marked";
 const aliases = new Map<string, string>();
 for (const place of destinations) {
   const names = [place.name, place.id.replaceAll("-", " "), ...place.name.split(" & "), ...place.aliases ?? []];
-  if (place.id === "amazon-manaus") names.push("Manaus");
   for (const name of names) {
     aliases.set(name.toLowerCase(), place.id);
     aliases.set(name.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase(), place.id);

@@ -119,3 +119,24 @@ test("compare a Paris plan with Rio and keep alternatives separate", () => {
   check("Fly from Rio to Paris", [], "paris");
   check("Tell me about the historic period", history, "paris");
 });
+
+test("every catalogue alias resolves to its destination regardless of case", () => {
+  for (const country of catalogue) {
+    assert.ok(country.destinations.some(place => place.aliases?.length), country.name);
+    for (const place of country.destinations) {
+      for (const alias of place.aliases ?? []) {
+        check("Tell me about " + alias.toLowerCase(), [], place.id);
+      }
+    }
+  }
+});
+
+test("aliases preserve comparison order, follow-ups and departure cities", () => {
+  const message = "Compare Jozi vs CPT vs Johannesburg";
+  const result = conversationIntent(message, [], places);
+  assert.deepEqual(result.comparisonPlaces.map(place => place.id), ["johannesburg-soweto", "cape-town"]);
+  check("Plan the second one", [user(message), assistant("Jozi and CPT")], "cape-town", "plan");
+  check("Fly from DXB to CDMX", [], "mexico-city");
+  check("Tell me about the city of light", [], "paris");
+  check("What about captions and hobbies?", kyoto, "kyoto");
+});
